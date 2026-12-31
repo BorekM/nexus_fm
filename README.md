@@ -1,6 +1,7 @@
 # NFM 0.9.1
 
 Český vícepanelový správce místních souborů pro Windows a Linux. Jeden program nabízí grafické okno i režim pro terminál. Obě rozhraní používají společné souborové operace a většinu klávesových zkratek.
+Vytvořen s AI.
 
 ## Spuštění
 
