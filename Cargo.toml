@@ -1,0 +1,35 @@
+[package]
+name = "NFM"
+version = "0.9.1"
+edition = "2021"
+rust-version = "1.88"
+description = "Dvoupanelový správce souborů pro Windows a Linux"
+
+[[bin]]
+name = "NFM"
+path = "src/main.rs"
+
+[dependencies]
+image = {version = "0.25", default-features=false, features=["jpeg","png","webp","gif"], optional=true}
+fs2 = {version="0.4",optional=true}
+portable-pty = {version="0.9",optional=true}
+vt100 = {version="0.15",optional=true}
+chrono = {version="0.4",default-features=false,features=["clock"],optional=true}
+eframe = { version = "=0.31.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"], optional = true }
+crossterm = { version = "0.29", default-features = false, features = ["events", "windows", "bracketed-paste"] }
+unicode-width = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { version = "1", features = ["fs"] }
+
+[profile.release]
+strip = true
+opt-level = 2
+codegen-units = 32
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe","dep:image","dep:fs2","dep:portable-pty","dep:vt100","dep:chrono"]
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "=0.58.0", features = ["Win32_UI_Shell", "Win32_System_Com"] }

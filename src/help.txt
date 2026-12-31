@@ -1,0 +1,105 @@
+RYCHLÝ PŘÍSTUP
+Ctrl+K          Příkazy, soubory a oblíbené
+                > jen příkazy, @ jen oblíbené
+Ctrl+F nebo /   Najít název v aktuální složce
+Ctrl+L          Zadat cestu (~ je domovská složka)
+Alt+B           Přejít do postranního panelu
+                ↑ ↓ vybrat, Enter otevřít, Esc zpět
+Ctrl+D          Přidat nebo odebrat oblíbenou složku
+Ctrl+H          Zobrazit nebo skrýt skryté soubory
+Ctrl+R          Obnovit výpisy
+Alt+T           Terminál (exit ukončí shell)
+F1 nebo ?       Nápověda
+F11             Nastavení · Relace a předvolby
+q nebo F10      Ukončit správce z hlavní obrazovky
+
+POHYB A ZÁLOŽKY
+Tab / Shift+Tab Další / předchozí panel
+Ctrl+1, 2, 4    Jeden, dva nebo čtyři panely
+Ctrl+3          Náhled vedle seznamu
+Ctrl+T / Ctrl+W Nová záložka / zavřít záložku
+Ctrl+Shift+T    Obnovit zavřenou záložku
+Ctrl+Tab        Další záložka (také Alt+N)
+Ctrl+Shift+Tab  Předchozí záložka
+Alt+← / Alt+→   Zpět / vpřed
+↑ ↓ nebo k j    Pohyb ve výpisu
+Home / End      První / poslední
+PgUp / PgDn     O stránku
+Enter           Otevřít složku nebo soubor ve výchozí aplikaci
+Ctrl+O          Otevřít v… (vybrat aplikaci)
+                F2  Vždy používat tento program v NFM
+                    Platí pro stejnou příponu i po restartu.
+                F4  Zrušit uložené přiřazení pro příponu
+                Bez zaškrtnutí platí volba jen jednou.
+Alt+O           Kontextová nabídka vybrané položky
+F3 / mezerník   Náhled souboru, ← → procházejí soubory
+Backspace       O úroveň výš (také Alt+↑)
+Alt+Enter       Vlastnosti
+
+VÝBĚR A SOUBORY
+Insert          Přepnout označení a přejít dál
+Shift+↑ / ↓     Označit rozsah
+Ctrl+A / Ctrl+I Označit vše / obrátit výběr
+Ctrl+M          Vybrat podle masky, např. *.jpg
+Ctrl+C / Ctrl+X Kopírovat / vyjmout v NFM
+Ctrl+V          Vložit do aktivní složky po potvrzení
+Ctrl+Z          Vrátit přesun, přejmenování či koš po jedné položce
+F2              Přejmenovat jednu položku
+F4              Nový prázdný soubor
+F5 / F6         Kopírovat / přesunout do protějšího panelu
+F7              Nová složka (také Ctrl+Shift+N)
+F8 nebo Delete  Do .NFM-trash po zadání ANO
+F9              Vrátit poslední odložení v této relaci
+Esc             Zrušit výběr a vyčistit schránku NFM
+
+ZOBRAZENÍ
+Alt+S           Řadit podle názvu, velikosti nebo data
+Ctrl+G          Seznam / mřížka
+Ctrl+J          Světlý / tmavý motiv
+Ctrl+B          Skrýt nebo zobrazit postranní panel
+
+GRAFICKÉ OKNO
+Ctrl + kolečko  Změnit velikost dlaždic (také Ctrl +/−)
+Ctrl+0          Výchozí velikost dlaždic
+
+TERMINÁL
+1 / 2 / 3 / 4   Panely jako u Ctrl+1 až Ctrl+4
+F12             Paleta příkazů (také Ctrl+K)
+Alt+J           Přepnout světlý a tmavý motiv
+Alt+M / I / H   Maska / obrátit výběr / skryté soubory
+Alt+N / P / R   Další / předchozí / obnovit záložku
+Pravé tlačítko  Označit nebo odznačit položku
+Alt + pravé     Kontextová nabídka
+Dvojklik        Otevřít položku
+Kolečko         Pohyb po třech řádcích
+Stálá lišta od 106 × 16, Alt+B funguje i v menším okně.
+
+NASTAVENÍ   F11
+← →             Změnit sekci
+↑ ↓             Vybrat položku
+Enter           Změnit nebo potvrdit
+Tab             Přejít do editoru zkratek a zpět
+Esc             Zrušit potvrzení nebo zavřít
+Obecné          Obnovit poslední relaci, výchozí složky
+Vzhled          Motiv, lišta, písmo a hustota v okně
+Panely          Rozložení, mřížka, řazení, sloupec data
+Aplikace        Zobrazit a zrušit uložená přiřazení
+Terminál        Vybrat shell pro příští spuštění
+Operace         Název kopie a ochrana koše
+Profily         Přenos vzhledu, panelů a operací (.nfm)
+
+NASTAVENÍ ZKRATEK   F11 a potom Tab
+Piš název akce nebo zkratku. Ctrl+U vyčistí hledání.
+↑ ↓             Vybrat akci
+Enter           Začít změnu, stiskni novou kombinaci
+Enter / Esc     Uložit / zrušit návrh
+F2 / Delete     Obnovit výchozí / odebrat zkratku
+F9              Obnovit vše po potvrzení
+Esc             Zavřít nastavení
+
+DIALOGY
+Ctrl+U          Vyčistit vstup
+Enter / Esc     Potvrdit / zrušit
+Esc při kopii   Zastavit, pracovní kopie může zůstat
+
+Pokud terminál zachytí zkratku, vyhledej akci přes Ctrl+K.
