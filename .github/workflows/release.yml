@@ -1,0 +1,78 @@
+name: Release Windows and Linux
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          version=$(python3 scripts/prepare-release.py --print-version)
+          if [ "$EVENT" = push ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+  quality:
+    needs: validate
+    uses: ./.github/workflows/test.yml
+  windows:
+    needs: validate
+    uses: ./.github/workflows/windows-installer.yml
+  linux:
+    needs: validate
+    uses: ./.github/workflows/linux-packages.yml
+  assemble:
+    needs: [validate, quality, windows, linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: NexusFM-linux-x86_64
+          path: dist/linux
+      - uses: actions/download-artifact@v4
+        with:
+          name: NexusFM-windows-x64-installer
+          path: dist/windows
+      - name: Validate and assemble release
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: python3 scripts/prepare-release.py --tag "v$VERSION"
+      - run: python3 scripts/prepare-release.py --verify dist/release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusFM-release
+          path: dist/release/
+  draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [validate, assemble]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: NexusFM-release
+          path: dist/release
+      - run: python3 scripts/prepare-release.py --verify dist/release
+      - name: Create a draft for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.validate.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to replace its attachments.' >&2
+            exit 1
+          fi
+          gh release create "v$VERSION" dist/release/* --verify-tag --draft --title "Nexus FM $VERSION" --notes-file dist/release/RELEASE-NOTES.md

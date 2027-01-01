@@ -1,5 +1,7 @@
 # Nexus FM – uživatelská příručka
 
+**F11 → Aktualizace** nabízí ruční kontrolu verze, odkaz na vydání a volitelné upozornění při spuštění. Upozornění je zpočátku vypnuté. **F11 → Profily → Zálohovat konfiguraci** vytvoří ruční zálohu; před migrací do nové verze vzniká záloha automaticky. [Podrobný postup včetně ověření stažených souborů a obnovy](AKTUALIZACE.md).
+
 Nexus FM spravuje místní soubory v jednom až čtyřech panelech. Stejný program umí grafické okno i terminál a sdílí mezi nimi nastavení. Nejdřív si operace vyzkoušej ve složce s kopiemi souborů.
 
 ## Spuštění
@@ -65,7 +67,7 @@ Při problému s obnovou spusť program s explicitními cestami a přes F11 vypn
 
 ## Nabídka aplikací a kontextové nabídky Linuxu
 
-DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `nexus` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./nexus --integrate`; u AppImage použij `./NexusFM-0.9.4-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
+DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `nexus` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./nexus --integrate`; u AppImage použij `./NexusFM-0.9.6-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
 
 Uživatelskou integraci odebere `nexus --unintegrate` (u přenosné verze příslušná cesta k programu). Změněné soubory ponechá. Nastavení aplikace a cizí akce Thunaru zůstanou zachované. [Podrobný postup pro každý formát](DISTRIBUCE-LINUX.md).
 

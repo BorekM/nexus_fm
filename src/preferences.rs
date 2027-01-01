@@ -10,9 +10,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const FILE: &str = "preferences.v1";
+const FILE: &str = "preferences.v2";
+const LEGACY: &str = "preferences.v1";
 const PROFILE: &str = "NFM-profile.nfm";
-pub const SECTIONS: [&str; 7] = [
+pub const SECTIONS: [&str; 8] = [
     "Obecné",
     "Vzhled",
     "Panely",
@@ -20,6 +21,7 @@ pub const SECTIONS: [&str; 7] = [
     "Terminál",
     "Operace",
     "Profily",
+    "Aktualizace",
 ];
 #[cfg(unix)]
 const SHELLS: [&str; 4] = ["Výchozí", "/bin/sh", "/bin/bash", "/bin/zsh"];
@@ -41,6 +43,7 @@ pub struct Prefs {
     shell: usize,
     pub number_copies: bool,
     pub protect_trash: bool,
+    pub update_notifications: bool,
 }
 impl Default for Prefs {
     fn default() -> Self {
@@ -59,6 +62,7 @@ impl Default for Prefs {
             shell: 0,
             number_copies: false,
             protect_trash: false,
+            update_notifications: false,
         }
     }
 }
@@ -136,7 +140,10 @@ impl Prefs {
     }
     fn save(&self, dir: &Path) -> io::Result<()> {
         let mut data = self.profile();
-        data.push_str(&format!("{} {}\n", self.restore as u8, self.shell));
+        data.push_str(&format!(
+            "{} {} {}\n",
+            self.restore as u8, self.shell, self.update_notifications as u8
+        ));
         for p in &self.folders {
             data.push_str(&session::encode(p));
             data.push('\n');
@@ -146,16 +153,35 @@ impl Prefs {
     pub fn load(dir: Option<&Path>) -> io::Result<Self> {
         let mut p = Self::default();
         let Some(dir) = dir else { return Ok(p) };
-        let data = match crate::storage::read(&dir.join(FILE)) {
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(p),
-            r => r?,
+        let (data, legacy) = match crate::storage::read(&dir.join(FILE)) {
+            Ok(data) => (data, false),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => {
+                match crate::storage::read(&dir.join(LEGACY)) {
+                    Ok(data) => (data, true),
+                    Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(p),
+                    Err(e) => return Err(e),
+                }
+            }
+            Err(e) => return Err(e),
         };
         let mut lines = data.lines();
         p.import(lines.next().ok_or_else(invalid)?)?;
-        let (restore, shell) = lines
+        let options: Vec<_> = lines
             .next()
-            .and_then(|s| s.split_once(' '))
-            .ok_or_else(invalid)?;
+            .ok_or_else(invalid)?
+            .split_ascii_whitespace()
+            .collect();
+        if options.len() != if legacy { 2 } else { 3 } {
+            return Err(invalid());
+        }
+        let (restore, shell) = (options[0], options[1]);
+        if !legacy {
+            p.update_notifications = match options[2] {
+                "0" => false,
+                "1" => true,
+                _ => return Err(invalid()),
+            };
+        }
         p.restore = match restore {
             "0" => false,
             "1" => true,
@@ -171,6 +197,13 @@ impl Prefs {
             return Err(invalid());
         }
         Ok(p)
+    }
+    pub fn migrate(dir: &Path) -> io::Result<()> {
+        let prefs = Self::load(Some(dir))?;
+        if !dir.join(FILE).try_exists()? && dir.join(LEGACY).try_exists()? {
+            prefs.save(dir)?;
+        }
+        Ok(())
     }
 }
 pub fn free_name(dest: &Path, name: &str) -> io::Result<String> {
@@ -218,6 +251,10 @@ enum OptionId {
     Export,
     Import,
     Info,
+    AutoUpdates,
+    CheckUpdates,
+    ReleasePage,
+    Backup,
 }
 pub struct Row {
     id: OptionId,
@@ -389,7 +426,7 @@ impl App {
                     "Blokování zakáže přesun do .NFM-trash. Obnovení zůstane dostupné.",
                 );
             }
-            _ => {
+            6 => {
                 row(
                     Export,
                     "Exportovat předvolby",
@@ -401,6 +438,31 @@ impl App {
                     "Importovat předvolby",
                     "Vybraný soubor .nfm",
                     "Použije vzhled, panely a operace. Cesty, aplikace a klávesy nezmění.",
+                );
+                row(
+                    Backup,
+                    "Zálohovat konfiguraci",
+                    "Vytvořit zálohu",
+                    "Uloží nastavení, klávesy, přiřazení a relaci do složky backups v konfiguraci.",
+                );
+            }
+            _ => {
+                row(AutoUpdates, "Upozorňovat na aktualizace", yes(p.update_notifications), "Při spuštění ověří stabilní vydání na GitHubu. Odesílá jen běžný HTTPS požadavek bez cest či nastavení.");
+                row(
+                    CheckUpdates,
+                    "Zkontrolovat novou verzi",
+                    if self.updates.pending() {
+                        "Kontroluji…"
+                    } else {
+                        "Zkontrolovat nyní"
+                    },
+                    &self.updates.message,
+                );
+                row(
+                    ReleasePage,
+                    "Otevřít stránku vydání",
+                    "Webový prohlížeč",
+                    &self.updates.message,
                 );
             }
         }
@@ -451,6 +513,42 @@ impl App {
                 self.pref_section(next)
             }
             "Enter" | "Space" => {
+                if id == CheckUpdates {
+                    self.updates.start(false);
+                    panel.message = self.updates.message.clone();
+                    return;
+                }
+                if id == ReleasePage {
+                    let url = self
+                        .updates
+                        .latest
+                        .as_ref()
+                        .map(|r| r.url())
+                        .unwrap_or_else(|| crate::updates::RELEASES.into());
+                    match self.opener.release_page(&url) {
+                        Ok(()) => panel.message = "Stránka vydání předána prohlížeči.".into(),
+                        Err(e) => {
+                            panel.failed = true;
+                            panel.message = e.to_string();
+                        }
+                    }
+                    return;
+                }
+                if id == Backup {
+                    let result = self
+                        .settings_dir
+                        .as_deref()
+                        .ok_or_else(|| error("Chybí složka nastavení."))
+                        .and_then(crate::configuration::backup);
+                    match result {
+                        Ok(path) => panel.message = format!("Záloha: {}", path.display()),
+                        Err(e) => {
+                            panel.failed = true;
+                            panel.message = e.to_string();
+                        }
+                    }
+                    return;
+                }
                 if id == Keys {
                     self.options = None;
                     self.open_settings();
@@ -553,6 +651,7 @@ impl App {
             Date => p.date = !p.date,
             Copies => p.number_copies = !p.number_copies,
             Trash => p.protect_trash = !p.protect_trash,
+            AutoUpdates => p.update_notifications = !p.update_notifications,
             Shell => {
                 for _ in 0..SHELLS.len() {
                     p.shell = (p.shell + 1) % SHELLS.len();

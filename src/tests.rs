@@ -675,7 +675,7 @@ fn shortcut_external_change_is_not_overwritten() {
     assert!(a.editor.as_ref().unwrap().warning);
     a.key(KeyEvent::new(Char('d'), KeyModifiers::ALT), 10)
         .unwrap();
-    fs::create_dir(file.parent().unwrap()).unwrap();
+    fs::create_dir_all(file.parent().unwrap()).unwrap();
     fs::write(&file, "Alt+D=Ctrl+F\n").unwrap();
     press(&mut a, Enter);
     assert!(a.editor.as_ref().unwrap().warning);

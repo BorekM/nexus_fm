@@ -1,4 +1,4 @@
-# Nexus FM 0.9.4
+# Nexus FM 0.9.6
 
 <img src="assets/nexus-fm.svg" width="96" height="96" alt="Logo Nexus FM">
 
@@ -8,6 +8,16 @@ Vytvořen s AI.
 [Rychlá uživatelská příručka](docs/UZIVATELSKA-PRIRUCKA.md) · [Licence](LICENSE) · [Přehled licencí knihoven](notices/README.md) · [Identita a ikony](docs/IDENTITA.md) · [Postup vydání](docs/VYDANI.md)
 
 Zobrazovaný název je **Nexus FM**. Na Linuxu se aplikace spouští příkazem **`nexus`**, pro kompatibilitu zůstává také `NFM`. Vnitřní binárka a program Windows mají stále název `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+
+## 0.9.6 – Aktualizace a distribuce
+
+- [x] Společný workflow pro sestavení a testy Windows a Linuxu, příprava konceptu vydání z tagu.
+- [x] Ruční kontrola nové stabilní verze a volitelné upozornění při spuštění, ve výchozím stavu vypnuté.
+- [x] Ověřování velikosti a SHA-256 stažených souborů proti GitHub Release.
+- [x] Zálohy konfigurace a migrace předvoleb se zachováním původních dat.
+- [x] [Historie změn – CHANGELOG](CHANGELOG.md).
+
+Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zálohu vytvoříš přes **F11 → Profily → Zálohovat konfiguraci**. [Podrobný postup aktualizace, integrity a obnovy konfigurace](docs/AKTUALIZACE.md).
 
 ## 0.9.4 – Distribuce pro Linux
 
@@ -52,7 +62,7 @@ Rozbal archiv pro svůj systém. Hotový program nepotřebuje Rust ani oprávně
 
 ### Windows 10 nebo 11, x64
 
-Spusť `NexusFM-0.9.3-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\Nexus FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení Nexus FM se zachová.
+Spusť `NexusFM-0.9.6-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\Nexus FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení Nexus FM se zachová.
 
 U přenosného archivu otevřeš grafické okno dvojklikem na NFM.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
 
@@ -74,7 +84,7 @@ Přenosný archiv rozbal, otevři v něm terminál a spusť:
 ./nexus --tui
 ```
 
-Pro práci přes SSH použij `nexus --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.4 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
+Pro práci přes SSH použij `nexus --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.6 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
 
 ### Volba složek a režimu
 
@@ -229,7 +239,8 @@ Panely          Rozložení, mřížka, řazení, sloupec data
 Aplikace        Zobrazit a zrušit uložená přiřazení
 Terminál        Vybrat shell pro příští spuštění
 Operace         Název kopie a ochrana koše
-Profily         Přenos vzhledu, panelů a operací (.nfm)
+Profily         Přenos předvoleb (.nfm), záloha konfigurace
+Aktualizace     Kontrola verze a volitelné upozornění
 
 NASTAVENÍ ZKRATEK   F11 a potom Tab
 Piš název akce nebo zkratku. Ctrl+U vyčistí hledání.
@@ -260,7 +271,7 @@ Obnova relace je při prvním spuštění zapnutá. Při běžném ukončení p�
 
 Při spuštění s jednou nebo dvěma cestami mají zadané složky přednost před relací. Nedostupné záložky se přeskočí. Pokud pro panel žádná nezbývá, použije se jeho výchozí složka nebo pracovní adresář. Volba **Nastavit výchozí složky** si po potvrzení zapamatuje první dva panely.
 
-**F11 → Obecné → Obnovit poslední relaci** umožní obnovu vypnout. Po potvrzení se odstraní uložená relace. Výchozí složky lze smazat zvlášť. Soubor session.v1 obsahuje místní cesty a názvy vybraných položek v nešifrované podobě. Neobsahuje obsah souborů, schránku, označené skupiny, dialogy, historii shellu ani rozpracované operace. Předvolby se ukládají do preferences.v1 ve stejné složce jako keys.txt.
+**F11 → Obecné → Obnovit poslední relaci** umožní obnovu vypnout. Po potvrzení se odstraní uložená relace. Výchozí složky lze smazat zvlášť. Soubor session.v1 obsahuje místní cesty a názvy vybraných položek v nešifrované podobě. Neobsahuje obsah souborů, schránku, označené skupiny, dialogy, historii shellu ani rozpracované operace. Předvolby se ukládají do preferences.v2 ve stejné složce jako keys.txt.
 
 ### Další sekce
 

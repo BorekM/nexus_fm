@@ -29,6 +29,8 @@ REVIEWED = {
     "BSD-2-Clause OR Apache-2.0", "BSD-2-Clause OR Apache-2.0 OR MIT",
     "BSD-3-Clause OR Apache-2.0", "Unlicense OR MIT", "ISC", "BSL-1.0",
     "Unicode-3.0",
+    # 0.9.6: ring, rustls, subtle and the Mozilla root certificate data.
+    "Apache-2.0 AND ISC", "Apache-2.0 OR ISC OR MIT", "BSD-3-Clause", "CDLA-Permissive-2.0",
     "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
     "(MIT OR Apache-2.0) AND Unicode-3.0",
     "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",

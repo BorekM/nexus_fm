@@ -4,9 +4,9 @@ Vlastní kód, dokumentace a nová značka Nexus FM jsou pod **GPL-3.0-only**. C
 
 Program lze šířit a upravovat za podmínek této licence a je poskytován bez záruky. Při vydávání binárního balíčku zpřístupni také odpovídající zdroje a postup sestavení. Konkrétní podmínky distribuce stanoví zejména oddíl 6 GPL; postup projektu je v [dokumentu o vydání](../docs/VYDANI.md).
 
-## Rozsah kontroly pro 0.9.4
+## Rozsah kontroly pro 0.9.6
 
-Inventář [dependencies.json](dependencies.json) zachycuje **203 různých kombinací knihovny a verze** v zapnutém stromu běžných a sestavovacích závislostí:
+Inventář [dependencies.json](dependencies.json) zachycuje **232 různých kombinací knihovny a verze** v zapnutém stromu běžných a sestavovacích závislostí:
 
 | Sestavení s výchozími funkcemi | Počet knihoven |
 | --- | ---: |

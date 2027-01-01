@@ -1812,7 +1812,7 @@ impl Desktop {
         });
         let copying = self.app.busy();
         self.app.poll();
-        if self.app.opener.pending() {
+        if self.app.opener.pending() || self.app.updates.pending() {
             ctx.request_repaint_after(Duration::from_millis(200))
         }
         if copying && !self.app.busy() {
@@ -2284,9 +2284,10 @@ impl Desktop {
                     ui.horizontal_top(|ui| {
                         ui.vertical(|ui| {
                             ui.set_width(142.);
+                            ui.spacing_mut().item_spacing.y = 4.;
                             for (i, name) in SECTIONS.iter().enumerate() {
                                 let (area, resp) =
-                                    ui.allocate_exact_size(vec2(142., 33.), Sense::click());
+                                    ui.allocate_exact_size(vec2(142., 28.), Sense::click());
                                 let on = panel.section == i;
                                 if on || resp.hovered() {
                                     fill(ui, area, 7., if on { t.sel } else { t.field });

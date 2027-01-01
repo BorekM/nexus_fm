@@ -1,5 +1,6 @@
 name: Linux packages
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:
@@ -8,8 +9,13 @@ on:
       - 'tests/linux_*.py'
       - '.github/workflows/linux-packages.yml'
       - 'Cargo.*'
-  push:
-    tags: ['v*']
+      - 'src/**'
+      - 'assets/**'
+      - 'notices/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'build.rs'
 permissions:
   contents: read
 jobs:

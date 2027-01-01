@@ -67,7 +67,7 @@ try {
     $IsccPath = (Resolve-Path -LiteralPath $IsccPath).Path
     New-Item -ItemType Directory -Path $stage, $compiled, $signCache, $output -Force | Out-Null
     Copy-Item -LiteralPath $binary -Destination (Join-Path $stage 'NFM.exe')
-    foreach ($name in @('README.md', 'LICENSE', 'docs', 'notices')) {
+    foreach ($name in @('README.md', 'CHANGELOG.md', 'LICENSE', 'docs', 'notices')) {
         Copy-Item -LiteralPath (Join-Path $repoRoot $name) -Destination $stage -Recurse
     }
     $compilerLicense = Join-Path (Split-Path $IsccPath) 'license.txt'

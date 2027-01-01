@@ -14,6 +14,24 @@ pub struct Opener {
     pub alternate: Vec<(PathBuf, crate::chooser::Program)>,
 }
 impl Opener {
+    pub fn release_page(&mut self, url: &str) -> io::Result<()> {
+        if url != crate::updates::RELEASES
+            && !url.strip_prefix(crate::updates::RELEASES).is_some_and(|s| {
+                s.starts_with("/tag/v") && s[6..].bytes().all(|b| b.is_ascii_digit() || b == b'.')
+            })
+        {
+            return Err(error("Neplatná stránka vydání."));
+        }
+        #[cfg(test)]
+        {
+            self.requested.push(PathBuf::from(url));
+        }
+        #[cfg(not(test))]
+        if let Some(child) = start(Path::new(url))? {
+            self.pending.push((PathBuf::from(url), child));
+        }
+        Ok(())
+    }
     pub fn open(&mut self, path: &Path) -> io::Result<()> {
         if !std::fs::metadata(path)?.is_file() {
             return Err(error("Otevřít lze jen běžný soubor."));

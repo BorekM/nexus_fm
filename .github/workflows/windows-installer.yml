@@ -1,5 +1,6 @@
 name: Windows installer
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:
@@ -9,8 +10,13 @@ on:
       - '.github/workflows/windows-installer.yml'
       - 'Cargo.*'
       - 'src/windows_instance.rs'
-  push:
-    tags: ['v*']
+      - 'src/**'
+      - 'assets/**'
+      - 'notices/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'CHANGELOG.md'
+      - 'build.rs'
 permissions:
   contents: read
 jobs:
@@ -54,7 +60,7 @@ jobs:
           $name = "NexusFM-$version-source"
           $parent = Join-Path $repo 'target/installer-source'
           $source = New-Item -ItemType Directory -Path (Join-Path $parent $name) -Force
-          foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', 'tests', 'docs', 'README.md', 'LICENSE', 'notices')) {
+          foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', '.gitattributes', 'tests', 'docs', 'README.md', 'CHANGELOG.md', 'LICENSE', 'notices')) {
             Copy-Item -LiteralPath (Join-Path $repo $entry) -Destination $source.FullName -Recurse
           }
           Push-Location $source.FullName

@@ -88,7 +88,13 @@ Panely          Rozložení, mřížka, řazení, sloupec data
 Aplikace        Zobrazit a zrušit uložená přiřazení
 Terminál        Vybrat shell pro příští spuštění
 Operace         Název kopie a ochrana koše
-Profily         Přenos vzhledu, panelů a operací (.nfm)
+Profily         Přenos předvoleb (.nfm), záloha konfigurace
+Aktualizace     Kontrola verze, volitelné upozornění, stránka vydání
+
+AKTUALIZACE A ZÁLOHY Z PŘÍKAZOVÉ ŘÁDKY
+--check-update           Zkontrolovat zveřejněnou stabilní verzi
+--verify-download SOUBOR Ověřit SHA-256 a velikost přes GitHub Release
+--backup-config          Vytvořit zálohu konfigurace a vypsat její cestu
 
 NASTAVENÍ ZKRATEK   F11 a potom Tab
 Piš název akce nebo zkratku. Ctrl+U vyčistí hledání.

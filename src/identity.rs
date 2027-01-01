@@ -19,6 +19,7 @@ pub fn about() -> Vec<String> {
         "Použité knihovny a fonty mají vlastní licence.".into(),
         "Jejich texty a přehled najdeš ve složce notices/.".into(),
         "Návod: README.md · docs/UZIVATELSKA-PRIRUCKA.md".into(),
+        "Aktualizace: F11 → Aktualizace · Historie: CHANGELOG.md".into(),
         "Vytvořeno s pomocí AI.".into(),
     ]
     .into()

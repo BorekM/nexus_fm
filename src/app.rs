@@ -292,6 +292,7 @@ pub struct App {
     pub editor: Option<crate::shortcuts::Editor>,
     pub visual: bool,
     pub columns: usize,
+    pub updates: crate::updates::State,
 }
 pub fn config() -> Option<PathBuf> {
     let root = if cfg!(windows) {
@@ -426,6 +427,7 @@ impl App {
             editor: None,
             visual: false,
             columns: 1,
+            updates: Default::default(),
         };
         if let Some(dir) = dir {
             if let Ok(data) = crate::storage::read(&dir.join("favorites.txt")) {
@@ -486,6 +488,20 @@ impl App {
         self.status = e.to_string()
     }
     pub fn poll(&mut self) -> bool {
+        let update_changed = self.updates.poll();
+        if update_changed {
+            if let Some(panel) = self.options.as_mut().filter(|p| p.section == 7) {
+                panel.message = self.updates.message.clone();
+                panel.failed = self.updates.failed;
+            }
+        }
+        if !self.busy() && !self.failed {
+            if let Some(notice) = self.updates.take_notice() {
+                if self.prefs.update_notifications {
+                    self.status = notice;
+                }
+            }
+        }
         if let Some(j) = &self.job {
             if !j.handle.is_finished() {
                 self.status = format!(
@@ -509,7 +525,7 @@ impl App {
             self.fail(e);
             return true;
         }
-        false
+        update_changed
     }
     pub fn ask(&mut self, action: Action) -> io::Result<()> {
         use Action::*;

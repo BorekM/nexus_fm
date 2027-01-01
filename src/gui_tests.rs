@@ -49,10 +49,50 @@ fn properties_render_all_rows_inside_the_viewport() {
     }
 }
 
+#[test]
+fn update_preferences_fit_the_minimum_window_and_toggle_notifications() {
+    let f = Fixture::new();
+    let mut d = Driver::new(&f);
+    d.screen_size = vec2(840., 510.);
+    d.key(Key::F11);
+    for _ in 0..7 {
+        d.key(Key::ArrowRight);
+    }
+    assert_eq!(d.desktop.app.options.as_ref().unwrap().section, 7);
+    let frame = d.frame(vec![]);
+    for label in [
+        "Aktualizace",
+        "Upozorňovat na aktualizace",
+        "Zkontrolovat novou verzi",
+        "Otevřít stránku vydání",
+    ] {
+        let text = frame
+            .shapes
+            .iter()
+            .find_map(|s| match &s.shape {
+                eg::Shape::Text(text) if text.galley.text() == label => {
+                    Some((s.clip_rect, text.visual_bounding_rect()))
+                }
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("Chybí {label}"));
+        assert!(
+            text.0.expand(1.).contains_rect(text.1),
+            "Oříznuté {label}: {text:?}"
+        );
+        assert!(Rect::from_min_size(eg::Pos2::ZERO, d.screen_size).contains_rect(text.1));
+    }
+    d.key(Key::Enter);
+    assert!(d.desktop.app.prefs.update_notifications);
+    d.key(Key::Escape);
+    assert!(f.app().prefs.update_notifications);
+}
+
 struct Driver {
     ctx: Context,
     desktop: Desktop,
     time: f64,
+    screen_size: eg::Vec2,
 }
 impl Driver {
     fn new(f: &Fixture) -> Self {
@@ -62,6 +102,7 @@ impl Driver {
             ctx,
             desktop: Desktop::new(f.app()),
             time: 0.,
+            screen_size: vec2(1130., 700.),
         };
         d.frame(vec![]);
         d.frame(vec![]);
@@ -70,7 +111,7 @@ impl Driver {
     fn frame(&mut self, events: Vec<Event>) -> eg::FullOutput {
         self.time += 0.03;
         let input = eg::RawInput {
-            screen_rect: Some(r(0., 0., 1130., 700.)),
+            screen_rect: Some(Rect::from_min_size(eg::Pos2::ZERO, self.screen_size)),
             events,
             time: Some(self.time),
             ..Default::default()

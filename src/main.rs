@@ -1,6 +1,7 @@
 mod app;
 mod associations;
 mod chooser;
+mod configuration;
 mod files;
 #[cfg(feature = "gui")]
 mod gui;
@@ -23,6 +24,7 @@ mod storage;
 #[cfg(test)]
 mod tests;
 mod ui;
+mod updates;
 #[cfg(windows)]
 mod windows_apps;
 #[cfg(windows)]
@@ -121,7 +123,7 @@ fn run(mut app: App) -> io::Result<()> {
         if (app.busy() || screen.preview.waiting) && !event::poll(Duration::from_millis(50))? {
             continue;
         }
-        if app.opener.pending()
+        if (app.opener.pending() || app.updates.pending())
             && !app.busy()
             && !screen.preview.waiting
             && !event::poll(Duration::from_millis(200))?
@@ -169,10 +171,25 @@ fn run(mut app: App) -> io::Result<()> {
     app.save_session()
 }
 fn start() -> io::Result<()> {
+    let args: Vec<_> = env::args_os().skip(1).collect();
+    if args.first().is_some_and(|s| s == "--check-update") && args.len() == 1 {
+        println!("{}", updates::fetch(None)?.message());
+        return Ok(());
+    }
+    if args.first().is_some_and(|s| s == "--verify-download") && args.len() == 2 {
+        updates::verify_download(std::path::Path::new(&args[1]))?;
+        println!("OK: SHA-256 a velikost souhlasí s přílohou GitHub Release.");
+        return Ok(());
+    }
+    if args.first().is_some_and(|s| s == "--backup-config") && args.len() == 1 {
+        let dir = app::config().ok_or_else(|| files::error("Chybí složka nastavení."))?;
+        println!("{}", configuration::backup(&dir)?.display());
+        return Ok(());
+    }
     let mut paths = Vec::new();
     let mut flags = true;
     let mut mode = None;
-    for arg in env::args_os().skip(1) {
+    for arg in args {
         if flags {
             if arg == "--" {
                 flags = false;

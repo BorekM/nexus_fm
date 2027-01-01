@@ -71,6 +71,11 @@ fn flag(s: &str) -> io::Result<bool> {
 impl App {
     pub fn startup(paths: &[PathBuf], dir: Option<PathBuf>) -> io::Result<Self> {
         use crate::preferences::Prefs;
+        let backup = dir
+            .as_deref()
+            .map(crate::configuration::prepare)
+            .transpose()?
+            .flatten();
         let prefs = Prefs::load(dir.as_deref());
         let mut warning = prefs.is_err();
         let prefs = prefs.unwrap_or_default();
@@ -118,6 +123,12 @@ impl App {
             app.failed = true;
             app.status =
                 "Část nastavení nebo relace nebyla dostupná. Používám náhradní hodnoty.".into()
+        } else if let Some(backup) = backup {
+            app.status = format!("Konfigurace převedena. Záloha: {}", backup.display());
+        }
+        #[cfg(not(test))]
+        if app.prefs.update_notifications {
+            app.updates.start(true);
         }
         Ok(app)
     }

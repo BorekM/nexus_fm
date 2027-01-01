@@ -1,13 +1,13 @@
 # Distribuce Nexus FM pro Linux
 
-Balíčky 0.9.4 jsou pro **x86-64 s glibc 2.35 nebo novější**: například Debian 12+, Ubuntu 22.04+ a Mint 21+. Fedora a openSUSE musí splňovat stejné minimum glibc. Čistý Alpine/musl a jiné architektury nejsou tímto sestavením pokryté.
+Balíčky 0.9.6 jsou pro **x86-64 s glibc 2.35 nebo novější**: například Debian 12+, Ubuntu 22.04+ a Mint 21+. Fedora a openSUSE musí splňovat stejné minimum glibc. Čistý Alpine/musl a jiné architektury nejsou tímto sestavením pokryté.
 
 ## Instalace DEB a RPM
 
 Debian, Ubuntu, Mint:
 
 ```sh
-sudo apt install ./nexus-fm_0.9.4_amd64.deb
+sudo apt install ./nexus-fm_0.9.6_amd64.deb
 nexus --version
 nexus --gui
 ```
@@ -15,13 +15,13 @@ nexus --gui
 Fedora:
 
 ```sh
-sudo dnf install ./nexus-fm-0.9.4-1.x86_64.rpm
+sudo dnf install ./nexus-fm-0.9.6-1.x86_64.rpm
 ```
 
 openSUSE:
 
 ```sh
-sudo zypper install ./nexus-fm-0.9.4-1.x86_64.rpm
+sudo zypper install ./nexus-fm-0.9.6-1.x86_64.rpm
 ```
 
 Správce balíčků zajistí závislosti, ikony, nabídku aplikací a příkazy `nexus` i kompatibilní `NFM`. Novější balíček instaluj stejným příkazem. Odstranění provede `sudo apt remove nexus-fm`, `sudo dnf remove nexus-fm` nebo `sudo zypper remove nexus-fm`. Uživatelská nastavení v `$XDG_CONFIG_HOME/NFM` (obvykle `~/.config/NFM`) i místní koše `.NFM-trash` zůstanou zachované. Výchozí správce a asociace souborů se nemění.
@@ -31,23 +31,23 @@ Lokální balíčky nejsou podepsané produkčním distribučním klíčem. Sou�
 ## AppImage
 
 ```sh
-chmod +x NexusFM-0.9.4-x86_64.AppImage
-./NexusFM-0.9.4-x86_64.AppImage --gui
-./NexusFM-0.9.4-x86_64.AppImage --tui
+chmod +x NexusFM-0.9.6-x86_64.AppImage
+./NexusFM-0.9.6-x86_64.AppImage --gui
+./NexusFM-0.9.6-x86_64.AppImage --tui
 ```
 
 AppImage nevyžaduje instalaci do systému. Pro nabídku aplikací a uživatelské kontextové nabídky spusť:
 
 ```sh
-./NexusFM-0.9.4-x86_64.AppImage --integrate
+./NexusFM-0.9.6-x86_64.AppImage --integrate
 # Volitelně také akce pro Thunar:
-./NexusFM-0.9.4-x86_64.AppImage --integrate --thunar
+./NexusFM-0.9.6-x86_64.AppImage --integrate --thunar
 ```
 
 Integrace odkazuje na skutečný soubor AppImage, nikoliv na dočasný připojený adresář. Pokud soubor přesuneš nebo přejmenuješ, spusť integraci znovu. Když systém neumožňuje FUSE, podporuje runtime spuštění přes rozbalení:
 
 ```sh
-APPIMAGE_EXTRACT_AND_RUN=1 ./NexusFM-0.9.4-x86_64.AppImage --version
+APPIMAGE_EXTRACT_AND_RUN=1 ./NexusFM-0.9.6-x86_64.AppImage --version
 ```
 
 Před odstraněním souboru můžeš odebrat jeho nabídky stejným příkazem s `--unintegrate`.
@@ -55,8 +55,8 @@ Před odstraněním souboru můžeš odebrat jeho nabídky stejným příkazem s
 ## Přenosný TAR.GZ a příkaz nexus
 
 ```sh
-tar -xzf NexusFM-0.9.4-linux-x86_64.tar.gz
-cd NexusFM-0.9.4-linux-x86_64
+tar -xzf NexusFM-0.9.6-linux-x86_64.tar.gz
+cd NexusFM-0.9.6-linux-x86_64
 ./nexus --gui "$HOME" /tmp
 ./nexus --tui
 ./nexus --integrate
@@ -104,9 +104,9 @@ python3 scripts/build-linux-packages.py
 
 Skript přečte verzi z Cargo, sestaví aplikaci, zkontroluje x86-64 ELF, verzi a povinné symboly glibc. Vyšší požadavek než 2.35 odmítne. Pro každý formát připraví kompletní dokumentaci a licence. Přenosné knihovny se berou z Debian/Ubuntu základu, včetně jejich copyright souborů. AppImage nástroje mají pevné verze a SHA-256 v `packaging/linux/tools.json` (appimagetool 1.9.1 a runtime 20251108).
 
-Výsledky jsou `nexus-fm_0.9.4_amd64.deb`, `nexus-fm-0.9.4-1.x86_64.rpm`, `NexusFM-0.9.4-x86_64.AppImage`, `NexusFM-0.9.4-linux-x86_64.tar.gz`, `SHA256SUMS` a `build-info.json`. Pro vlastní odpovídající binárku lze použít `--skip-build --binary CESTA`; jednotlivé formáty vybere `--formats deb rpm`, případně `tar appimage`.
+Výsledky jsou `nexus-fm_0.9.6_amd64.deb`, `nexus-fm-0.9.6-1.x86_64.rpm`, `NexusFM-0.9.6-x86_64.AppImage`, `NexusFM-0.9.6-linux-x86_64.tar.gz`, `SHA256SUMS` a `build-info.json`. Pro vlastní odpovídající binárku lze použít `--skip-build --binary CESTA`; jednotlivé formáty vybere `--formats deb rpm`, případně `tar appimage`.
 
-Volba `--source-archive` navíc připraví vlastní zdroje, skripty a knihovny Cargo ve `NexusFM-0.9.4-source.tar.gz` a ověří jejich rozlišení bez sítě. Při veřejném vydání udržuj odpovídající zdroje dostupné vedle binárek podle [postupu vydání](VYDANI.md); zkontroluj také podmínky samostatného AppImage runtime a přibalených systémových knihoven.
+Volba `--source-archive` navíc připraví vlastní zdroje, skripty a knihovny Cargo ve `NexusFM-0.9.6-source.tar.gz` a ověří jejich rozlišení bez sítě. Při veřejném vydání udržuj odpovídající zdroje dostupné vedle binárek podle [postupu vydání](VYDANI.md); zkontroluj také podmínky samostatného AppImage runtime a přibalených systémových knihoven.
 
 ## Ověření a CI
 
