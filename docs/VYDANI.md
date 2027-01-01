@@ -26,13 +26,31 @@ cargo build --release --locked
 .\target\release\NFM.exe --about
 ```
 
-V Průzkumníku ověř ikonu EXE a ve vlastnostech podrobnosti **ProductName = Nexus FM**, **FileVersion = 0.9.2**, **OriginalFilename = NFM.exe**. Spusť GUI a ověř ikonu okna, značku a dialog O aplikaci přes kliknutí i Alt+F1. Tyto nativní kontroly nelze nahradit testy egui bez okna. Program zůstává nepodepsaný, dokud není samostatně zaveden podpis vydání.
+V Průzkumníku ověř ikonu EXE a ve vlastnostech podrobnosti **ProductName = Nexus FM**, **FileVersion podle Cargo.toml**, **OriginalFilename = NFM.exe**. Spusť GUI a ověř ikonu okna, značku a dialog O aplikaci přes kliknutí i Alt+F1. Tyto nativní kontroly nelze nahradit testy egui bez okna.
+
+Pro instalátor potřebuješ PowerShell 7 a Inno Setup 7. Sestavení, testy a přípravu podpisů popisuje [Instalátor pro Windows](INSTALATOR-WINDOWS.md):
+
+```powershell
+pwsh -File scripts/build-windows-installer.ps1
+# S nakonfigurovaným podpisovým certifikátem:
+pwsh -File scripts/build-windows-installer.ps1 -Sign
+```
+
+Skript vytvoří instalační EXE, SHA-256 součet a záznam o sestavení v `dist/windows/`. Před zabalením podepisuje pracovní kopii aplikace; Inno Setup podepisuje svůj instalátor i odinstalátor. Bez `-Sign` vznikne nepodepsané sestavení. Při `-SkipBuild -BinaryPath` používej binárku sestavenou právě z těchto zdrojů a aktuálním Rust toolchainem, jehož oznámení skript přibaluje.
 
 ## Linux
 
-Použij sestavení pro `x86_64-unknown-linux-gnu`. Vedle programu přibal složky `assets/` a `packaging/linux/` pro volitelnou instalaci ikony podle [uživatelské příručky](UZIVATELSKA-PRIRUCKA.md). `nexus-fm.desktop` spouští `NFM --gui` z PATH. Ověř ikonu nabídky i okna a přiřazení běžícího okna k položce nabídky na X11 a Waylandu (`app_id` / `StartupWMClass` je `nexus-fm`).
+Linuxové balíčky sestavuj na Ubuntu 22.04 nebo jiném základě s glibc nejvýše 2.35. Postup a závislosti jsou v [Distribuci pro Linux](DISTRIBUCE-LINUX.md).
 
-Neodvozuj minimální glibc od staršího vydání. Pro konkrétní sestavení ji zjisti například pomocí `objdump -T target/release/NFM` a zkontroluj symboly `GLIBC_*`; výsledek uveď do poznámek balíčku.
+```sh
+python3 scripts/build-linux-packages.py --source-archive
+python3 tests/linux_integration.py
+python3 tests/linux_packages.py --gui-smoke
+```
+
+Skript vytvoří DEB, RPM, AppImage a TAR.GZ v `dist/linux/`. Ve všech variantách poskytuje příkaz `nexus`; binárka `NFM` zůstává v soukromé složce aplikace. Ověř ikonu nabídky i okna a přiřazení běžícího okna na X11 a Waylandu (`app_id` / `StartupWMClass` je `nexus-fm`). Přenosné formáty přibalují knihovny běžných grafických protokolů a jejich oznámení, systémové grafické ovladače a glibc se nepřibalují.
+
+Skript ověřuje minimální glibc z povinných ELF verzí (`Flags: none` v `readelf --version-info`); nepovinné slabé odkazy novější minimum neurčují. Přibalené knihovny kontroluje stejným způsobem. Výsledek a kontrolní součty jsou v `build-info.json` a `SHA256SUMS`.
 
 ## Obsah distribučního balíčku
 
@@ -42,4 +60,4 @@ Ke stažení binárního balíčku nabídni ze stejného místa také archiv odp
 
 Při distribuci přes síť udržuj odpovídající zdroje dostupné spolu s binárkou podle [GPL verze 3, oddílu 6](https://spdx.org/licenses/GPL-3.0-only.html). Pouhý odkaz na pohyblivou hlavní větev neoznačuje zdroje konkrétní binárky. Archiv neplň soukromými cestami z testovacího nastavení, adresářem `.git` ani build cache `target/`.
 
-Tag, publikování vydání a odeslání změn do repozitáře jsou samostatné kroky. Lokální příprava 0.9.2 je sama neprovádí.
+Tag, publikování vydání a odeslání změn do repozitáře jsou samostatné kroky. Lokální příprava 0.9.4 je sama neprovádí.

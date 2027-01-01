@@ -5,10 +5,16 @@ GenericName=File Manager
 GenericName[cs]=Správce souborů
 Comment=Manage local files in graphical or terminal mode
 Comment[cs]=Správa místních souborů v okně i terminálu
-Exec=NFM --gui
-TryExec=NFM
+Exec=nexus --gui
+TryExec=nexus
 Icon=nexus-fm
 Terminal=false
 Categories=System;FileTools;FileManager;
 Keywords=files;folders;panels;soubory;složky;
 StartupWMClass=nexus-fm
+Actions=OpenHere;
+
+[Desktop Action OpenHere]
+Name=Open here in Nexus FM
+Name[cs]=Otevřít zde v Nexus FM
+Exec=nexus --open-here %u

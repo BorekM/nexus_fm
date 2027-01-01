@@ -1542,12 +1542,19 @@ impl Desktop {
                     ui.spacing_mut().item_spacing.y = 0.;
                     let output = scroll.show_rows(ui, 20., view.lines.len(), |ui, range| {
                         for i in range {
-                            ui.add_sized(
-                                [0., 20.],
-                                eg::Label::new(
-                                    RichText::new(clean(&view.lines[i])).monospace().size(14.),
-                                )
-                                .extend(),
+                            ui.allocate_ui_with_layout(
+                                vec2(ui.available_width(), 20.),
+                                eg::Layout::left_to_right(eg::Align::Center),
+                                |ui| {
+                                    ui.add(
+                                        eg::Label::new(
+                                            RichText::new(clean(&view.lines[i]))
+                                                .monospace()
+                                                .size(14.),
+                                        )
+                                        .extend(),
+                                    );
+                                },
                             );
                         }
                     });

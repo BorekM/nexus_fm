@@ -1,4 +1,4 @@
-# Nexus FM 0.9.2
+# Nexus FM 0.9.4
 
 <img src="assets/nexus-fm.svg" width="96" height="96" alt="Logo Nexus FM">
 
@@ -7,7 +7,30 @@ Vytvořen s AI.
 
 [Rychlá uživatelská příručka](docs/UZIVATELSKA-PRIRUCKA.md) · [Licence](LICENSE) · [Přehled licencí knihoven](notices/README.md) · [Identita a ikony](docs/IDENTITA.md) · [Postup vydání](docs/VYDANI.md)
 
-Zobrazovaný název je **Nexus FM**. Spustitelný soubor se kvůli kompatibilitě dál jmenuje `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+Zobrazovaný název je **Nexus FM**. Na Linuxu se aplikace spouští příkazem **`nexus`**, pro kompatibilitu zůstává také `NFM`. Vnitřní binárka a program Windows mají stále název `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+
+## 0.9.4 – Distribuce pro Linux
+
+- [x] DEB pro Debian, Ubuntu a Mint, RPM pro Fedoru a openSUSE.
+- [x] AppImage a přenosný TAR.GZ pro Linux x86-64 s glibc 2.35 nebo novější.
+- [x] Položka Nexus FM v nabídce aplikací a příkaz `nexus`.
+- [x] Kontextové nabídky Dolphin a Nemo; uživatelská integrace Nautilu a Thunaru.
+- [x] Správa integrace pomocí `nexus --integrate`, volitelně `--thunar`, a `nexus --unintegrate`.
+
+[Instalace, podporovaná prostředí a sestavení Linux balíčků](docs/DISTRIBUCE-LINUX.md). Výstupy sestavení jsou v `dist/linux/` včetně kontrolních součtů. Instalace DEB/RPM zachová nastavení a nemění výchozí správce souborů.
+
+## 0.9.3 – Instalátor pro Windows
+
+- [x] EXE průvodce v češtině a angličtině s výběrem adresáře.
+- [x] Instalace pro aktuálního uživatele bez požadavku na administrátorská práva.
+- [x] Zástupce v nabídce Start a volitelně na ploše.
+- [x] Volitelné přidání do uživatelského PATH.
+- [x] Volitelná kontextová nabídka **Otevřít v Nexus FM** pro složky, disky a pozadí Průzkumníka.
+- [x] Aktualizace se zachováním nastavení a ochrana před přepsáním běžící aplikace.
+- [x] Odinstalátor se zachováním uživatelských dat.
+- [x] Příprava podepisování aplikace, instalátoru a odinstalátoru přes Windows SDK SignTool.
+
+[Instalace, sestavení a podepisování Windows balíčku](docs/INSTALATOR-WINDOWS.md). Běžné sestavení instalátoru je nepodepsané; podepsání vyžaduje dostupný certifikát. Nativní ověření instalace provádí samostatný workflow `Windows installer`.
 
 ## 0.9.2 – Identita aplikace
 
@@ -29,7 +52,9 @@ Rozbal archiv pro svůj systém. Hotový program nepotřebuje Rust ani oprávně
 
 ### Windows 10 nebo 11, x64
 
-Dvojklikem na NFM.exe otevřeš grafické okno. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
+Spusť `NexusFM-0.9.3-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\Nexus FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení Nexus FM se zachová.
+
+U přenosného archivu otevřeš grafické okno dvojklikem na NFM.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
 
 ```powershell
 .\NFM.exe --gui "$HOME" "$HOME"
@@ -40,14 +65,16 @@ Program není digitálně podepsaný. Pokud máš vypnutou podporu OpenGL nebo s
 
 ### Linux, x86-64 s glibc
 
-Otevři terminál v rozbalené složce a spusť
+Pro Debian, Ubuntu a Mint nainstaluj DEB; pro Fedoru nebo openSUSE použij RPM. Po instalaci spusť aplikaci z nabídky nebo příkazem `nexus`. Podrobný postup je v [linuxové příručce](docs/DISTRIBUCE-LINUX.md).
+
+Přenosný archiv rozbal, otevři v něm terminál a spusť:
 
 ```sh
-chmod +x ./NFM
-./NFM --gui "$HOME" /tmp
+./nexus --gui "$HOME" /tmp
+./nexus --tui
 ```
 
-Pro práci v terminálu nebo přes SSH použij `./NFM --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. V Ubuntu vyžaduje režim X11 také balíček `libxkbcommon-x11-0`. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY. Jinak spustí terminálový režim. Linuxové sestavení používá glibc; minimální verzi určuje konkrétní distribuční balíček. Nepoužívej jej na čistém systému s musl.
+Pro práci přes SSH použij `nexus --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.4 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
 
 ### Volba složek a režimu
 

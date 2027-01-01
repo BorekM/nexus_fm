@@ -25,6 +25,8 @@ mod tests;
 mod ui;
 #[cfg(windows)]
 mod windows_apps;
+#[cfg(windows)]
+mod windows_instance;
 
 use app::App;
 use crossterm::{
@@ -185,9 +187,14 @@ fn start() -> io::Result<()> {
             }
             if arg == "--help" || arg == "-h" {
                 println!(
-                    "{} {}\nNFM [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
+                    "{} {}\n{} [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
                     identity::NAME,
                     identity::VERSION,
+                    if cfg!(target_os = "linux") {
+                        "nexus"
+                    } else {
+                        "NFM"
+                    },
                     include_str!("help.txt")
                 );
                 return Ok(());
@@ -209,6 +216,8 @@ fn start() -> io::Result<()> {
     if paths.len() > 2 {
         return Err(files::error("Zadej nejvýše dvě složky."));
     }
+    #[cfg(windows)]
+    let _running = windows_instance::Running::new()?;
     let app = App::startup(&paths, app::config())?;
     let desktop = cfg!(windows)
         || ["DISPLAY", "WAYLAND_DISPLAY"]

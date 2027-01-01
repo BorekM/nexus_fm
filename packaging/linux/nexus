@@ -1,0 +1,19 @@
+#!/bin/sh
+# Resolve symlinks so a portable installation can be linked from ~/.local/bin.
+set -eu
+launcher=$(readlink -f -- "$0")
+prefix=$(dirname -- "$(dirname -- "$launcher")")
+case "${1-}" in
+    --help|-h)
+        "$prefix/lib/nexus-fm/NFM" "$@"
+        printf '\nLinux: nexus --integrate [--thunar] | --unintegrate | --open-here CESTA_NEBO_FILE_URI\n'
+        exit 0
+        ;;
+    --integrate|--unintegrate|--open-here|--nautilus)
+        action=$1
+        shift
+        exec python3 "$prefix/share/nexus-fm/integrate.py" "$action" \
+            --launcher "${APPIMAGE:-$launcher}" --prefix "$prefix" "$@"
+        ;;
+esac
+exec "$prefix/lib/nexus-fm/NFM" "$@"

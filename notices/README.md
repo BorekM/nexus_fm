@@ -4,7 +4,7 @@ Vlastní kód, dokumentace a nová značka Nexus FM jsou pod **GPL-3.0-only**. C
 
 Program lze šířit a upravovat za podmínek této licence a je poskytován bez záruky. Při vydávání binárního balíčku zpřístupni také odpovídající zdroje a postup sestavení. Konkrétní podmínky distribuce stanoví zejména oddíl 6 GPL; postup projektu je v [dokumentu o vydání](../docs/VYDANI.md).
 
-## Rozsah kontroly pro 0.9.2
+## Rozsah kontroly pro 0.9.4
 
 Inventář [dependencies.json](dependencies.json) zachycuje **203 různých kombinací knihovny a verze** v zapnutém stromu běžných a sestavovacích závislostí:
 
@@ -28,6 +28,9 @@ U kontrolovaného stromu nebyla nalezena chybějící deklarace licence ani nezn
 | Unicode data | `Unicode-3.0` a kombinované výrazy v `crates.txt` |
 | Standardní knihovna Rust | `COPYRIGHT-library.html`, původ zaznamenává `RUST-TOOLCHAIN.txt`; při vydání ověřit podle použitého toolchainu |
 | Runtime sestavení MinGW | `mingw.txt`, `gcc-mingw.txt`; posuzovat podle skutečně použitého linkeru a přibalených DLL |
+| Windows instalátor a odinstalátor | Inno Setup 7.1.1, vlastní licence v `InnoSetup.txt`; nejde o Cargo závislost |
+| AppImage runtime | `AppImage-runtime.txt`, verze a otisk v `packaging/linux/tools.json` |
+| Přibalené knihovny přenosného Linuxu | `linux-libraries/*.txt` a `manifest.json` v notices výsledného AppImage/TAR.GZ; nejde o Cargo závislosti |
 
 Fonty se nepřelicencovávají na GPL: jejich vlastní licence zůstávají zachované. U výrazů `A OR B` lze zvolit jednu alternativu, u `A AND B` platí obě části. Starší zápis `MIT/Apache-2.0` je v inventáři zachován podle upstream metadat. U Apache-2.0 zachovej také případné soubory NOTICE. Přehled v `crates.txt` může obsahovat i původní nadbytečné záznamy; to neznamená, že jsou tyto knihovny vloženy do programu.
 

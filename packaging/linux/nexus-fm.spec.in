@@ -1,0 +1,56 @@
+Name: nexus-fm
+Version: @VERSION@
+Release: 1
+Summary: Graphical and terminal file manager
+License: GPL-3.0-only
+URL: https://github.com/BorekM/nexus_fm
+BuildArch: x86_64
+AutoReqProv: no
+Requires: glibc >= @GLIBC@
+Requires: libgcc_s.so.1()(64bit)
+Requires: libX11.so.6()(64bit), libX11-xcb.so.1()(64bit)
+Requires: libXcursor.so.1()(64bit), libXrandr.so.2()(64bit), libXi.so.6()(64bit)
+Requires: libxkbcommon.so.0()(64bit), libxkbcommon-x11.so.0()(64bit)
+Requires: libwayland-client.so.0()(64bit), libwayland-cursor.so.0()(64bit), libwayland-egl.so.1()(64bit)
+Requires: libGL.so.1()(64bit), libEGL.so.1()(64bit)
+Requires: python3 >= 3.9, xdg-utils
+%global debug_package %{nil}
+# The payload is already stripped by Cargo. Preserve its checked bytes.
+%global __os_install_post %{nil}
+
+%description
+Nexus FM is a Czech multi-panel local file manager with a shared GUI and TUI.
+
+%prep
+%build
+%install
+mkdir -p "%{buildroot}"
+cp -a @PAYLOAD@ "%{buildroot}/"
+
+%post
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database /usr/share/applications >/dev/null 2>&1 || :
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -q -t /usr/share/icons/hicolor >/dev/null 2>&1 || :
+fi
+
+%postun
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database /usr/share/applications >/dev/null 2>&1 || :
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -q -t /usr/share/icons/hicolor >/dev/null 2>&1 || :
+fi
+
+%files
+%defattr(-,root,root,-)
+/usr/bin/nexus
+/usr/bin/NFM
+/usr/lib/nexus-fm
+/usr/share/nexus-fm
+/usr/share/doc/nexus-fm
+/usr/share/applications/nexus-fm.desktop
+/usr/share/icons/hicolor/*/apps/nexus-fm.*
+/usr/share/kio/servicemenus/nexus-fm.desktop
+/usr/share/nemo/actions/nexus-fm*.nemo_action

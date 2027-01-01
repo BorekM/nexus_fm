@@ -1,0 +1,10 @@
+[Nemo Action]
+Name=Open here in Nexus FM
+Name[cs]=Otevřít zde v Nexus FM
+Exec=nexus --gui -- %P
+Icon-Name=nexus-fm
+Selection=none
+Extensions=any;
+UriScheme=file
+Quote=double
+Dependencies=nexus;

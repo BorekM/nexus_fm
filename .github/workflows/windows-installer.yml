@@ -1,0 +1,79 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'packaging/windows/**'
+      - 'scripts/build-windows-installer.ps1'
+      - 'tests/windows_installer.ps1'
+      - '.github/workflows/windows-installer.yml'
+      - 'Cargo.*'
+      - 'src/windows_instance.rs'
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.88.0
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustup toolchain install 1.88.0 --profile minimal
+          rustup component add rust-docs --toolchain 1.88.0
+      - name: Install pinned Inno Setup
+        shell: pwsh
+        run: |
+          $download = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe' -OutFile $download
+          if ((Get-FileHash $download -Algorithm SHA256).Hash -ne '8A5A6711C3766A6E5FB74F280BA0E3551E719CE94538D901FDBD1F8F9920B3F0') {
+            throw 'Inno Setup checksum mismatch'
+          }
+          $compiler = Join-Path $env:RUNNER_TEMP 'InnoSetup7'
+          $process = Start-Process $download -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$compiler`"") -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Inno Setup installation failed' }
+          "NEXUS_ISCC=$compiler\ISCC.exe" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Build Windows release
+        run: cargo +1.88.0 build --release --locked --target x86_64-pc-windows-msvc --config "target.x86_64-pc-windows-msvc.rustflags=['-C','target-feature=+crt-static']"
+      - name: Build installer
+        shell: pwsh
+        run: ./scripts/build-windows-installer.ps1 -SkipBuild -IsccPath $env:NEXUS_ISCC
+      - name: Test installation and uninstall
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem dist/windows/*-setup.exe)
+          if ($installer.Count -ne 1) { throw 'Expected one installer' }
+          ./tests/windows_installer.ps1 -InstallerPath $installer[0].FullName
+      - name: Package corresponding sources
+        shell: pwsh
+        run: |
+          $repo = $PWD.Path
+          $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].version
+          $name = "NexusFM-$version-source"
+          $parent = Join-Path $repo 'target/installer-source'
+          $source = New-Item -ItemType Directory -Path (Join-Path $parent $name) -Force
+          foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', 'tests', 'docs', 'README.md', 'LICENSE', 'notices')) {
+            Copy-Item -LiteralPath (Join-Path $repo $entry) -Destination $source.FullName -Recurse
+          }
+          Push-Location $source.FullName
+          try {
+            $config = cargo vendor --locked vendor
+            if ($LASTEXITCODE -ne 0) { throw 'Vendoring sources failed' }
+            Add-Content -LiteralPath .cargo/config.toml -Value (@('') + @($config)) -Encoding utf8NoBOM
+            cargo metadata --locked --offline --format-version 1 --filter-platform x86_64-pc-windows-msvc > $null
+            if ($LASTEXITCODE -ne 0) { throw 'Vendored sources do not resolve offline' }
+          } finally { Pop-Location }
+          & "$env:SystemRoot\System32\tar.exe" -a -cf (Join-Path $repo "dist/windows/$name.zip") -C $parent $name
+          if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusFM-windows-x64-installer
+          path: dist/windows/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installer-test-logs
+          path: '${{ runner.temp }}/Nexus installer test */*.log'
+          if-no-files-found: ignore

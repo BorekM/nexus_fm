@@ -4,19 +4,20 @@ Nexus FM spravuje místní soubory v jednom až čtyřech panelech. Stejný prog
 
 ## Spuštění
 
-Na Windows rozbal celý distribuční archiv a spusť `NFM.exe`. V PowerShellu:
+Na Windows spusť instalační EXE. Bez administrátorských práv nainstaluje Nexus FM pro tvůj účet. Můžeš změnit cílovou složku a zapnout zástupce na ploše, uživatelský PATH nebo nabídku **Otevřít v Nexus FM**. Start zástupce vznikne automaticky. V systému Windows 11 může být kontextová nabídka pod **Zobrazit další možnosti**. [Podrobnosti instalace a aktualizací](INSTALATOR-WINDOWS.md).
+
+Pokud používáš přenosný archiv, rozbal ho a spusť `NFM.exe`. V PowerShellu:
 
 ```powershell
 .\NFM.exe --gui "$HOME" "$HOME"
 .\NFM.exe --tui
 ```
 
-Na Linuxu rozbal archiv pro x86-64 s glibc:
+Na Linuxu nainstaluj DEB nebo RPM a spusť `nexus`. Přenosný archiv pro x86-64 s glibc 2.35+ lze spustit přímo po rozbalení:
 
 ```sh
-chmod +x ./NFM
-./NFM --gui "$HOME" /tmp
-./NFM --tui
+./nexus --gui "$HOME" /tmp
+./nexus --tui
 ```
 
 Grafický režim potřebuje OpenGL a X11 nebo Wayland. Bez grafického prostředí použij `--tui`. Program nepotřebuje oprávnění správce. Bez cest obnoví poslední relaci; jedna cesta otevře stejnou složku v obou panelech, dvě cesty otevřou každou zvlášť. `--help` zobrazí klávesy, `--version` verzi a `--about` údaje o aplikaci a licenci.
@@ -62,20 +63,11 @@ Na Windows jsou soubory obvykle v `%APPDATA%\NFM`, na Linuxu v `$XDG_CONFIG_HOME
 
 Při problému s obnovou spusť program s explicitními cestami a přes F11 vypni **Obnovit poslední relaci**. Před ručními změnami nastavení ukonči všechny instance a složku nastavení zálohuj. Odinstalování programu samo o sobě neodstraní nastavení ani lokální koše.
 
-## Ikona v nabídce Linuxu
+## Nabídka aplikací a kontextové nabídky Linuxu
 
-Ze zdrojové složky po sestavení lze nainstalovat program a značku pro aktuálního uživatele:
+DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `nexus` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./nexus --integrate`; u AppImage použij `./NexusFM-0.9.4-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
 
-```sh
-install -Dm755 target/release/NFM "$HOME/.local/bin/NFM"
-install -Dm644 packaging/linux/nexus-fm.desktop "${XDG_DATA_HOME:-$HOME/.local/share}/applications/nexus-fm.desktop"
-install -Dm644 assets/nexus-fm.svg "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/scalable/apps/nexus-fm.svg"
-for size in 16 24 32 48 64 128 256 512; do
-    install -Dm644 "assets/nexus-fm-$size.png" "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/${size}x${size}/apps/nexus-fm.png"
-done
-```
-
-`$HOME/.local/bin` musí být v `PATH` grafické relace. Pokud se položka nezobrazí hned, odhlas se a přihlas. Nainstalovanou kopii používej spolu s dostupnou dokumentací, licencí a notices z původního balíčku.
+Uživatelskou integraci odebere `nexus --unintegrate` (u přenosné verze příslušná cesta k programu). Změněné soubory ponechá. Nastavení aplikace a cizí akce Thunaru zůstanou zachované. [Podrobný postup pro každý formát](DISTRIBUCE-LINUX.md).
 
 ## Řešení problémů a hlášení chyb
 

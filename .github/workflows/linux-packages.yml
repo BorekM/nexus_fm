@@ -1,0 +1,105 @@
+name: Linux packages
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'packaging/linux/**'
+      - 'scripts/build-linux-packages.py'
+      - 'tests/linux_*.py'
+      - '.github/workflows/linux-packages.yml'
+      - 'Cargo.*'
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ubuntu:22.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install build and graphics tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git curl ca-certificates build-essential pkg-config python3 rpm patchelf desktop-file-utils libglib2.0-bin squashfs-tools file libx11-6 libx11-xcb1 libxcursor1 libxrandr2 libxi6 libxkbcommon0 libxkbcommon-x11-0 libwayland-client0 libwayland-cursor0 libwayland-egl1 libgl1 libegl1 libgl1-mesa-dri xdg-utils xvfb xauth xdotool
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs -o /tmp/rustup-init.sh
+          sh /tmp/rustup-init.sh -y --profile minimal --default-toolchain 1.88.0
+          "$HOME/.cargo/bin/rustup" component add rust-docs
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: python3 tests/linux_integration.py
+      - run: python3 scripts/build-linux-packages.py --source-archive
+      - run: python3 tests/linux_packages.py --gui-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusFM-linux-x86_64
+          path: dist/linux/
+  install:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:22.04
+            format: deb
+          - image: debian:12
+            format: deb
+          - image: fedora:latest
+            format: rpm
+          - image: opensuse/tumbleweed:latest
+            format: rpm
+    container: ${{ matrix.image }}
+    steps:
+      - name: Prepare artifact tools
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update && apt-get install -y ca-certificates libstdc++6 python3 tar gzip
+          elif command -v dnf >/dev/null; then
+            dnf -y install ca-certificates libstdc++ python3 tar gzip rpm-sign gnupg2
+          else
+            zypper --non-interactive install ca-certificates libstdc++6 python3 tar gzip rpm-build gpg2
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: NexusFM-linux-x86_64
+          path: packages
+      - name: Install native package and check public command
+        run: |
+          cd packages
+          sha256sum -c SHA256SUMS
+          cd ..
+          if ! command -v apt-get >/dev/null; then
+            export GNUPGHOME="$(mktemp -d)"
+            gpg --batch --passphrase '' --quick-generate-key 'Nexus FM CI <ci@example.invalid>' rsa3072 sign 1d
+            key=$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" { print $10; exit }')
+            gpg --armor --export "$key" > "$GNUPGHOME/test-public.asc"
+            rpm --import "$GNUPGHOME/test-public.asc"
+            rpmsign --define "_openpgp_sign gpg" --define "_gpg_name $key" --define "_openpgp_sign_id $key" --define "_gpg_path $GNUPGHOME" --addsign ./packages/*.rpm
+            rpm --checksig ./packages/*.rpm
+          fi
+          if command -v apt-get >/dev/null; then
+            apt-get install -y ./packages/*.deb
+          elif command -v dnf >/dev/null; then
+            dnf -y install ./packages/*.rpm
+          else
+            zypper --non-interactive install ./packages/*.rpm
+          fi
+          nexus --version
+          nexus --about
+      - name: Remove package while retaining user settings
+        run: |
+          mkdir -p "$HOME/.config/NFM"
+          printf 'retain my settings\n' > "$HOME/.config/NFM/package-test.txt"
+          if command -v apt-get >/dev/null; then
+            apt-get remove -y nexus-fm
+          elif command -v dnf >/dev/null; then
+            dnf -y remove nexus-fm
+          else
+            zypper --non-interactive remove nexus-fm
+          fi
+          test -f "$HOME/.config/NFM/package-test.txt"
+          test ! -e /usr/bin/nexus

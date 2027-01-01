@@ -22,6 +22,33 @@ fn branding_opens_about_and_closes_without_changing_panels() {
     assert!(d.desktop.app.view.is_none());
 }
 
+#[test]
+fn properties_render_all_rows_inside_the_viewport() {
+    let f = Fixture::new();
+    fs::write(f.0.join("L/záloha_flashky.img"), b"image").unwrap();
+    let mut d = Driver::new(&f);
+    d.modified(Key::Enter, Modifiers::ALT);
+    let lines = d.desktop.app.view.as_ref().unwrap().lines.clone();
+    assert_eq!(lines.len(), 4);
+    let frame = d.frame(vec![]);
+    let mut previous_bottom = 0.;
+    for line in &lines {
+        let shape = frame.shapes.iter().find_map(|s| match &s.shape {
+            eg::Shape::Text(text) if text.galley.text() == clean(line) => {
+                Some((s.clip_rect, text.visual_bounding_rect()))
+            }
+            _ => None,
+        });
+        let (clip, rect) = shape.unwrap_or_else(|| panic!("Chybí řádek: {line}"));
+        assert!(
+            clip.expand(1.).contains_rect(rect),
+            "Oříznutý řádek {line}: {rect:?}, výřez {clip:?}"
+        );
+        assert!(rect.top() >= previous_bottom, "Překryté řádky: {line}");
+        previous_bottom = rect.bottom();
+    }
+}
+
 struct Driver {
     ctx: Context,
     desktop: Desktop,
