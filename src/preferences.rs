@@ -357,7 +357,7 @@ impl App {
                         Remove,
                         &format!(".{ext}"),
                         app,
-                        &format!("{app}  ·  Enter zruší přiřazení v NFM."),
+                        &format!("{app}  ·  Enter zruší přiřazení v Nexus FM."),
                     )
                 }
             }
@@ -599,7 +599,7 @@ impl App {
             _ => return Ok(()),
         }
         if Prefs::load(Some(&dir)).is_ok_and(|stored| stored != self.prefs) {
-            return Err(error("Nastavení změnilo jiné okno. Spusť NFM znovu."));
+            return Err(error("Nastavení změnilo jiné okno. Spusť Nexus FM znovu."));
         }
         p.save(&dir)?;
         self.prefs = p;

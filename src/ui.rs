@@ -882,14 +882,14 @@ impl Screen {
             return out.flush();
         }
         let title = if w >= 86 {
-            concat!("  NFM   ", env!("CARGO_PKG_VERSION"), "  ")
+            concat!("  Nexus FM   ", env!("CARGO_PKG_VERSION"), "  ")
         } else {
-            "  NFM  "
+            "  Nexus FM  "
         };
         let brand = title.len();
         block(out, 0, 0, w, t.muted, t.side, "")?;
         block(out, 0, 0, brand, t.bg, t.accent, title)?;
-        self.hit(0, 0, brand, Target::Key("Ctrl+B"));
+        self.hit(0, 0, brand, Target::Key(crate::identity::ABOUT_KEY));
         let palette = app.shortcuts.label("Ctrl+K");
         let text = if w >= 132 {
             format!("  Hledat soubory a příkazy   {palette}  ")

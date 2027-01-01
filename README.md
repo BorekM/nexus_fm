@@ -1,7 +1,27 @@
-# NFM 0.9.1
+# Nexus FM 0.9.2
+
+<img src="assets/nexus-fm.svg" width="96" height="96" alt="Logo Nexus FM">
 
 Český vícepanelový správce místních souborů pro Windows a Linux. Jeden program nabízí grafické okno i režim pro terminál. Obě rozhraní používají společné souborové operace a většinu klávesových zkratek.
 Vytvořen s AI.
+
+[Rychlá uživatelská příručka](docs/UZIVATELSKA-PRIRUCKA.md) · [Licence](LICENSE) · [Přehled licencí knihoven](notices/README.md) · [Identita a ikony](docs/IDENTITA.md) · [Postup vydání](docs/VYDANI.md)
+
+Zobrazovaný název je **Nexus FM**. Spustitelný soubor se kvůli kompatibilitě dál jmenuje `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+
+## 0.9.2 – Identita aplikace
+
+- [x] Logo Nexus FM a společná ikona okna i záhlaví.
+- [x] Ikony Windows ICO a Linux SVG/PNG včetně souboru `.desktop`.
+- [x] Dialog **O aplikaci Nexus FM** přes Alt+F1, kliknutí na značku nebo paletu příkazů. Pro příkazový řádek slouží `--about`.
+- [x] Vlastní kód, dokumentace a nové logo pod licencí **GPL-3.0-only**, úplný text v `LICENSE`.
+- [x] Inventář a kontrola deklarovaných licencí používaných knihoven pro Linux a Windows; postup a rozsah v `notices/README.md`.
+- [x] Verze 0.9.2, společný zobrazovaný název a metadata Windows odvozená z Cargo.toml.
+- [x] Česká uživatelská příručka a dokumentovaný postup sestavení a vydání.
+
+Nativní ověření ikony a vlastností EXE na Windows je součástí [postupu vydání](docs/VYDANI.md). Tato verze nemění formát uložených dat.
+
+Copyright (C) 2026–2027 přispěvatelé Nexus FM. Program můžeš šířit a upravovat podle GPL verze 3. Je poskytován bez záruky. Knihovny a fonty si zachovávají své vlastní licence uvedené v `notices/`.
 
 ## Spuštění
 
@@ -27,11 +47,11 @@ chmod +x ./NFM
 ./NFM --gui "$HOME" /tmp
 ```
 
-Pro práci v terminálu nebo přes SSH použij `./NFM --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. V Ubuntu vyžaduje režim X11 také balíček `libxkbcommon-x11-0`. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY. Jinak spustí terminálový režim. Linuxový balíček používá glibc, nejvyšší vyžadovaná verze symbolů je 2.29. Nepoužívej jej na čistém systému s musl.
+Pro práci v terminálu nebo přes SSH použij `./NFM --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. V Ubuntu vyžaduje režim X11 také balíček `libxkbcommon-x11-0`. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY. Jinak spustí terminálový režim. Linuxové sestavení používá glibc; minimální verzi určuje konkrétní distribuční balíček. Nepoužívej jej na čistém systému s musl.
 
 ### Volba složek a režimu
 
-Bez zadaných cest se obnoví poslední relace, případně výchozí složky. Při prvním spuštění se otevře aktuální složka. S jedním argumentem se oba otevřou v zadané složce. Můžeš také uvést dvě různé existující složky. Například `.\NFM.exe --gui "C:\Prace" "D:\Zalohy"`. K dispozici jsou i přepínače `--help` a `--version`. Pro terminál použij alespoň 54 sloupců a 11 řádků.
+Bez zadaných cest se obnoví poslední relace, případně výchozí složky. Při prvním spuštění se otevře aktuální složka. S jedním argumentem se oba otevřou v zadané složce. Můžeš také uvést dvě různé existující složky. Například `.\NFM.exe --gui "C:\Prace" "D:\Zalohy"`. K dispozici jsou i přepínače `--help`, `--version` a `--about`. Pro terminál použij alespoň 54 sloupců a 11 řádků.
 
 ## Otevřít v…
 
@@ -105,6 +125,7 @@ Ctrl+H          Zobrazit nebo skrýt skryté soubory
 Ctrl+R          Obnovit výpisy
 Alt+T           Terminál (exit ukončí shell)
 F1 nebo ?       Nápověda
+Alt+F1          O aplikaci Nexus FM (také kliknutí na název)
 F11             Nastavení · Relace a předvolby
 q nebo F10      Ukončit správce z hlavní obrazovky
 

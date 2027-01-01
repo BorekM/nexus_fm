@@ -1,4 +1,4 @@
-name: NFM
+name: Nexus FM
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -15,10 +15,20 @@ jobs:
       - run: cargo +1.88.0 test --locked --no-default-features
       - run: cargo +1.88.0 test --locked large_file_and_directory -- --ignored --nocapture
       - run: cargo +1.88.0 build --release --locked
+      - run: python scripts/audit-licenses.py --check
       - if: runner.os == 'Linux'
         run: |
           python3 tests/terminal.py
           python3 tests/session.py
           python3 tests/association.py
       - if: runner.os == 'Windows'
-        run: .\target\release\NFM.exe --version
+        shell: pwsh
+        run: |
+          .\target\release\NFM.exe --version
+          $expected = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].version
+          $info = (Get-Item .\target\release\NFM.exe).VersionInfo
+          if ($info.ProductName -ne 'Nexus FM' -or $info.FileVersion -ne $expected -or $info.ProductVersion -ne $expected) {
+            throw 'Windows metadata does not match Cargo.toml'
+          }
+          $about = .\target\release\NFM.exe --about | Out-String
+          if ($about -notmatch 'GPL-3.0-only') { throw 'Missing license in --about' }

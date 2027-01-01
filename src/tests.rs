@@ -160,9 +160,38 @@ fn draw_at_minimum_size() {
         let mut out = Vec::new();
         ui::draw(&mut out, &mut app, w, h).unwrap();
         if w >= 54 {
-            assert!(String::from_utf8_lossy(&out).contains("NFM"))
+            assert!(String::from_utf8_lossy(&out).contains(crate::identity::NAME))
         }
     }
+}
+#[test]
+fn about_dialog_preserves_session_and_can_be_found_in_palette() {
+    let f = Fixture::new();
+    let mut app = f.app();
+    let path = app.pane().path.clone();
+    app.command("Ctrl+K", 20).unwrap();
+    app.paste(">O aplikaci");
+    assert_eq!(app.choices().len(), 1);
+    press(&mut app, Enter);
+    let view = app.view.as_ref().unwrap();
+    assert_eq!(view.title, "O aplikaci Nexus FM");
+    assert!(view
+        .lines
+        .iter()
+        .any(|l| l.contains(crate::identity::VERSION)));
+    assert!(view.lines.iter().any(|l| l.contains("GPL-3.0-only")));
+    assert!(view.file.is_none());
+    let mut screen = Vec::new();
+    ui::draw(&mut screen, &mut app, 80, 24).unwrap();
+    assert!(String::from_utf8_lossy(&screen).contains("O aplikaci Nexus FM"));
+    press(&mut app, Esc);
+    assert!(app.view.is_none());
+    assert_eq!(app.pane().path, path);
+    app.shortcut(crate::identity::ABOUT_KEY, 20).unwrap();
+    assert!(app.view.is_some());
+    press(&mut app, Enter);
+    assert!(app.view.is_none());
+    assert!(!app.quit);
 }
 #[test]
 fn batch_copy_conflict() {

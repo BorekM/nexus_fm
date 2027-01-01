@@ -1,0 +1,9 @@
+COPYRIGHT-library.html
+Source: installed Rust toolchain, share/doc/rust/COPYRIGHT-library.html
+Toolchain: rustc 1.101.0 (4fe83d837 2026-12-22)
+Updated: 2027-01-01
+
+Replace with notices from the actual compiler used to build a distributed binary.
+This record does not describe the MinGW runtime or external system libraries.
+
+Trailing whitespace in the upstream HTML has been normalized.

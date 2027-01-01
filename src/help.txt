@@ -10,6 +10,8 @@ Ctrl+H          Zobrazit nebo skrýt skryté soubory
 Ctrl+R          Obnovit výpisy
 Alt+T           Terminál (exit ukončí shell)
 F1 nebo ?       Nápověda
+Alt+F1          O aplikaci Nexus FM (také kliknutí na název)
+                Příkazový řádek: --help, --version, --about
 F11             Nastavení · Relace a předvolby
 q nebo F10      Ukončit správce z hlavní obrazovky
 

@@ -3,6 +3,25 @@ use crate::tests::Fixture;
 use eg::{Event, Modifiers, PointerButton};
 use std::fs;
 
+#[test]
+fn branding_opens_about_and_closes_without_changing_panels() {
+    let f = Fixture::new();
+    let mut d = Driver::new(&f);
+    let before = d.desktop.app.pane().path.clone();
+    d.click(85., 30.);
+    assert_eq!(
+        d.desktop.app.view.as_ref().unwrap().title,
+        "O aplikaci Nexus FM"
+    );
+    d.key(Key::Escape);
+    assert!(d.desktop.app.view.is_none());
+    assert_eq!(d.desktop.app.pane().path, before);
+    d.modified(Key::F1, Modifiers::ALT);
+    assert!(d.desktop.app.view.is_some());
+    d.key(Key::Enter);
+    assert!(d.desktop.app.view.is_none());
+}
+
 struct Driver {
     ctx: Context,
     desktop: Desktop,

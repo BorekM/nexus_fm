@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Nexus FM
+GenericName=File Manager
+GenericName[cs]=Správce souborů
+Comment=Manage local files in graphical or terminal mode
+Comment[cs]=Správa místních souborů v okně i terminálu
+Exec=NFM --gui
+TryExec=NFM
+Icon=nexus-fm
+Terminal=false
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;panels;soubory;složky;
+StartupWMClass=nexus-fm

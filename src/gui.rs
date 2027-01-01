@@ -18,36 +18,26 @@ use std::{
 };
 
 fn logo() -> eg::IconData {
-    let mut rgba = Vec::new();
-    for y in 0..64 {
-        for x in 0..64 {
-            let bar = ((14..28).contains(&x) || (36..50).contains(&x)) && (14..50).contains(&y);
-            rgba.extend_from_slice(
-                &if bar {
-                    C::from_rgb(12, 46, 43)
-                } else {
-                    C::from_rgb(102, 231, 201)
-                }
-                .to_array(),
-            );
-        }
-    }
+    let image = image::load_from_memory(include_bytes!("../assets/nexus-fm-256.png"))
+        .expect("Přibalená ikona Nexus FM musí být platný PNG")
+        .into_rgba8();
     eg::IconData {
-        rgba,
-        width: 64,
-        height: 64,
+        width: image.width(),
+        height: image.height(),
+        rgba: image.into_raw(),
     }
 }
 pub fn run(app: App) -> io::Result<()> {
     let opts = eframe::NativeOptions {
         viewport: eg::ViewportBuilder::default()
             .with_icon(logo())
+            .with_app_id("nexus-fm")
             .with_inner_size([1410., 868.])
             .with_min_inner_size([840., 510.]),
         ..Default::default()
     };
     eframe::run_native(
-        "NFM",
+        crate::identity::NAME,
         opts,
         Box::new(move |cc| {
             configure(&cc.egui_ctx);
@@ -262,6 +252,7 @@ enum Cmd {
 use Cmd::*;
 struct Desktop {
     app: App,
+    logo: Option<eg::TextureHandle>,
     photos: Photos,
     reveal: [bool; 4],
     offset: [f32; 4],
@@ -336,6 +327,7 @@ impl Desktop {
         }
         Self {
             app,
+            logo: None,
             photos: Photos::new(),
             reveal: [true; 4],
             offset: [0.; 4],
@@ -1132,19 +1124,34 @@ impl Desktop {
         let bottom = 66.;
         fill(ui, r(0., 0., w, top), 0., t.side);
         fill(ui, r(0., top - 1., w, 1.), 0., t.line);
-        fill(ui, r(18., 15., 32., 32.), 9., rgb(0x66e8c8));
-        let p = ui.painter();
-        for (a, b) in [
-            ((28., 39.), (28., 23.)),
-            ((28., 23.), (40., 39.)),
-            ((40., 39.), (40., 23.)),
-        ] {
-            p.line_segment(
-                [pos2(a.0, a.1), pos2(b.0, b.1)],
-                Stroke::new(4_f32, rgb(0x133b34)),
-            );
+        let logo = self.logo.get_or_insert_with(|| {
+            let icon = logo();
+            ui.ctx().load_texture(
+                "nexus-fm-logo",
+                eg::ColorImage::from_rgba_unmultiplied(
+                    [icon.width as usize, icon.height as usize],
+                    &icon.rgba,
+                ),
+                eg::TextureOptions::LINEAR,
+            )
+        });
+        ui.painter().image(
+            logo.id(),
+            r(16., 11., 40., 40.),
+            r(0., 0., 1., 1.),
+            C::WHITE,
+        );
+        txt(
+            ui,
+            r(61., 0., 105., top),
+            crate::identity::NAME,
+            20.,
+            t.ink,
+            L,
+        );
+        if hit(ui, r(16., 11., 147., 40.), "O aplikaci Nexus FM").clicked() {
+            cmd = Some(Run(crate::identity::ABOUT_KEY));
         }
-        txt(ui, r(61., 0., 105., top), "NFM", 20., t.ink, L);
         let sidebar_hint = format!(
             "Postranní panel  {}   ·   Přejít do panelu  {}",
             self.app.shortcuts.label("Ctrl+B"),
@@ -1621,7 +1628,7 @@ impl Desktop {
                             self.focus = true;
                         }
                         let hint = match &p.extension {
-                            Some(ext) => format!("F2   ·   pro .{ext} v NFM"),
+                            Some(ext) => format!("F2   ·   pro .{ext} v Nexus FM"),
                             None => "Soubor nemá příponu".into(),
                         };
                         ui.add(eg::Label::new(RichText::new(hint).color(t.muted)).truncate());
@@ -1982,7 +1989,7 @@ impl Desktop {
 impl eframe::App for Desktop {
     fn on_exit(&mut self, _: Option<&eframe::glow::Context>) {
         if let Err(e) = self.app.save_session() {
-            eprintln!("NFM – Relaci se nepodařilo uložit. {e}");
+            eprintln!("Nexus FM – Relaci se nepodařilo uložit. {e}");
         }
     }
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {

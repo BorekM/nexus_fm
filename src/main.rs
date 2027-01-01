@@ -6,6 +6,7 @@ mod files;
 mod gui;
 #[cfg(feature = "gui")]
 mod icons;
+mod identity;
 mod navigation;
 mod opener;
 mod peek;
@@ -62,7 +63,7 @@ fn restore() {
 
 fn run(mut app: App) -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
-        return Err(files::error("Spusť NFM v interaktivním terminálu."));
+        return Err(files::error("Spusť Nexus FM v interaktivním terminálu."));
     }
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
@@ -184,14 +185,19 @@ fn start() -> io::Result<()> {
             }
             if arg == "--help" || arg == "-h" {
                 println!(
-                    "NFM {}\nNFM [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
-                    env!("CARGO_PKG_VERSION"),
+                    "{} {}\nNFM [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
+                    identity::NAME,
+                    identity::VERSION,
                     include_str!("help.txt")
                 );
                 return Ok(());
             }
             if arg == "--version" || arg == "-V" {
-                println!("NFM {}", env!("CARGO_PKG_VERSION"));
+                println!("{} {}", identity::NAME, identity::VERSION);
+                return Ok(());
+            }
+            if arg == "--about" {
+                println!("{}", identity::about().join("\n"));
                 return Ok(());
             }
             if arg.to_string_lossy().starts_with('-') {
@@ -220,7 +226,7 @@ fn start() -> io::Result<()> {
 }
 fn main() {
     if let Err(e) = start() {
-        eprintln!("NFM – {}", ui::clean(&e.to_string()));
+        eprintln!("Nexus FM – {}", ui::clean(&e.to_string()));
         std::process::exit(1)
     }
 }
