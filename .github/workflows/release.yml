@@ -66,6 +66,8 @@ jobs:
           name: NexusFM-release
           path: dist/release
       - run: python3 scripts/prepare-release.py --verify dist/release
+      - name: Export public downloads
+        run: python3 scripts/prepare-release.py --export-public dist/release --output dist/release-public
       - name: Create a draft for review
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,4 +77,4 @@ jobs:
             echo 'Release already exists; refusing to replace its attachments.' >&2
             exit 1
           fi
-          gh release create "v$VERSION" dist/release/* --verify-tag --draft --title "Nexus FM $VERSION" --notes-file dist/release/RELEASE-NOTES.md
+          gh release create "v$VERSION" dist/release-public/* --verify-tag --draft --title "Nexus FM $VERSION" --notes-file dist/release/RELEASE-NOTES.md

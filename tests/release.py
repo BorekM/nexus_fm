@@ -26,6 +26,7 @@ class ReleaseTests(unittest.TestCase):
         self.linux = self.root / "linux"
         self.windows = self.root / "windows"
         self.output = self.root / "output"
+        self.public = self.root / "public"
         self.linux.mkdir()
         self.windows.mkdir()
         v = self.version
@@ -63,6 +64,61 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("Nexus FM " + self.version, (self.output / "RELEASE-NOTES.md").read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             self.prepare()
+
+    def test_public_downloads_contain_packages_sources_and_matching_checksums(self):
+        self.prepare()
+        release.export_public(self.output, self.public)
+        expected = set(self.info["artifacts"]) | {
+            f"NexusFM-{self.version}-windows-x64-setup.exe", f"NexusFM-{self.version}-source.zip"}
+        self.assertEqual({path.name for path in self.public.iterdir()}, expected | {"SHA256SUMS"})
+        sums = (self.public / "SHA256SUMS").read_text(encoding="ascii").splitlines()
+        self.assertEqual({line.split("  ")[1] for line in sums}, expected)
+        for line in sums:
+            sha, name = line.split("  ")
+            self.assertEqual(sha, release.digest(self.public / name))
+            self.assertEqual((self.public / name).read_bytes(), (self.output / name).read_bytes())
+        release.verify(self.public)
+        release.verify(self.output)
+        notes = (self.output / "RELEASE-NOTES.md").read_text(encoding="utf-8")
+        for name in expected:
+            if "-source." in name:
+                self.assertIn(f"{release.DOWNLOADS}/v{self.version}/{name}", notes)
+        with self.assertRaises(ValueError):
+            release.export_public(self.output, self.public)
+
+    def test_public_export_requires_both_corresponding_source_archives(self):
+        self.prepare()
+        manifest_path = self.output / "release-manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        for extension in ("zip", "tar.gz"):
+            with self.subTest(extension=extension):
+                changed = dict(manifest, artifacts=[entry for entry in manifest["artifacts"]
+                    if entry["name"] != f"NexusFM-{self.version}-source.{extension}"])
+                manifest_path.write_text(json.dumps(changed))
+                release.write_checksums(self.output)
+                with self.assertRaises(ValueError):
+                    release.export_public(self.output, self.public)
+                self.assertFalse(self.public.exists())
+
+    def test_public_export_rejects_internal_files_and_manifest_checksum_mismatches(self):
+        self.prepare()
+        manifest_path = self.output / "release-manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        internal = self.output / "windows-build-info.json"
+        extra = {"name": internal.name, "bytes": internal.stat().st_size, "sha256": release.digest(internal)}
+        manifest["artifacts"].append(extra)
+        manifest_path.write_text(json.dumps(manifest))
+        release.write_checksums(self.output)
+        with self.assertRaises(ValueError):
+            release.export_public(self.output, self.public)
+        self.assertFalse(self.public.exists())
+        manifest["artifacts"].pop()
+        manifest["artifacts"][0]["sha256"] = "0" * 64
+        manifest_path.write_text(json.dumps(manifest))
+        release.write_checksums(self.output)
+        with self.assertRaises(ValueError):
+            release.export_public(self.output, self.public)
+        self.assertFalse(self.public.exists())
 
     def test_modified_build_file_prevents_assembly(self):
         next(self.linux.glob("*.deb")).write_bytes(b"modified")

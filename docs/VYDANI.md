@@ -62,14 +62,20 @@ Po lokálním sestavení obou platforem včetně zdrojových archivů lze připr
 ```sh
 python3 scripts/prepare-release.py --tag v0.9.6
 python3 scripts/prepare-release.py --verify dist/release
+python3 scripts/prepare-release.py --export-public dist/release --output dist/release-public
+python3 scripts/prepare-release.py --verify dist/release-public
 ```
 
-Workflow `Release Windows and Linux` provádí stejný postup. Ruční běh jen ukládá artifact, tag po úspěšných testech navíc vytvoří koncept GitHub Release. Zveřejnění konceptu je samostatný krok. Podmínkou je shoda tagu s Cargo.toml, oba platformní výstupy a odpovídající zdroje.
+Workflow `Release Windows and Linux` při ručním běhu připraví pouze úplný artifact. Tag po úspěšných testech navíc exportuje veřejné přílohy a vytvoří koncept GitHub Release. Zveřejnění konceptu je samostatný krok. Podmínkou je shoda tagu s Cargo.toml, oba platformní výstupy a odpovídající zdroje.
+
+Do GitHub Release se přikládá pouze obsah `dist/release-public/`: Windows instalátor, Linux DEB, RPM, AppImage a TAR.GZ, zdrojové archivy ZIP a TAR.GZ a `SHA256SUMS`. Veřejné součty zahrnují přesně těchto sedm balíčků. Export ověřuje úplnost seznamu včetně obou zdrojových archivů a shodu velikostí i součtů s manifestem sestavení. Interní JSON soubory a `RELEASE-NOTES.md` zůstávají v úplném CI artifactu `NexusFM-release`; soubor s poznámkami se použije pouze jako text popisu vydání.
 
 Vedle `NFM` nebo `NFM.exe` přibal `README.md`, `docs/`, `LICENSE`, celé `notices/` a platformní ikony. Zkontroluj oznámení standardní knihovny podle **skutečně použitého Rust toolchainu**: zdroj je v jeho `share/doc/rust/COPYRIGHT-library.html`. MinGW texty platí pro příslušný toolchain; při distribuci runtime DLL doplň jejich konkrétní oznámení. MSVC sestavení nevydávej s tvrzením, že obsahuje MinGW runtime.
 
 Ke stažení binárního balíčku nabídni ze stejného místa také archiv odpovídajících zdrojů včetně použitých závislostí, licencí a skriptů pro sestavení. Závislosti lze připravit příkazem `cargo vendor --locked vendor` a konfigurací zdrojů, kterou příkaz vypíše. Konfiguraci připoj k `.cargo/config.toml` ve **zdrojovém balíčku**; zachovej jeho dosavadní nastavení. Z takto připravené kopie ověř `cargo build --release --locked --offline`.
 
 Při distribuci přes síť udržuj odpovídající zdroje dostupné spolu s binárkou podle [GPL verze 3, oddílu 6](https://spdx.org/licenses/GPL-3.0-only.html). Pouhý odkaz na pohyblivou hlavní větev neoznačuje zdroje konkrétní binárky. Archiv neplň soukromými cestami z testovacího nastavení, adresářem `.git` ani build cache `target/`.
+
+Popis releasu automaticky odkazuje na oba přiložené zdrojové archivy konkrétní verze. Tyto archivy obsahují i knihovny Cargo připravené přes `cargo vendor`, licence a skripty sestavení. Zachovej je veřejně dostupné po celou dobu, kdy nabízíš příslušné binární balíčky. Dočasné CI artifacty ani samotné automatické archivy GitHubu bez přibalených závislostí je nenahrazují.
 
 Tag, publikování vydání a odeslání změn do repozitáře jsou samostatné kroky. Lokální příprava 0.9.6 je sama neprovádí.

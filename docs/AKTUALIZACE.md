@@ -26,7 +26,7 @@ nexus --verify-download ./nexus-fm_0.9.6_amd64.deb
 
 Ponech původní jméno souboru. Podle něj program vybere konkrétní stabilní vydání a ověří přesnou velikost i SHA-256 proti údaji `digest` v GitHub API. Soubory pouze čte. Neznámé jméno, chybějící součet, nesprávná verze nebo neshoda znamenají neúspěch a nenulový návratový kód. Příkaz funguje až pro **zveřejněné vydání** s nahranou přílohou a SHA-256 údajem; místní sestavení a neveřejný koncept tímto způsobem ověřit nelze.
 
-Společná distribuce má také `SHA256SUMS`, `release-manifest.json`, záznamy sestavení a odpovídající zdroje. Celou staženou složku ze stejného důvěryhodného vydání lze ověřit bez sítě:
+Veřejné přílohy vydání obsahují instalační a přenosné balíčky, oba odpovídající zdrojové archivy a `SHA256SUMS`. Tento soubor zahrnuje pouze veřejné balíčky a zdroje. `release-manifest.json`, záznamy sestavení a soubor s poznámkami vydání zůstávají v úplném artifactu `NexusFM-release` v GitHub Actions. Poznámky se zobrazují přímo v popisu releasu spolu s odkazy na zdroje. Celou staženou složku veřejných příloh ze stejného důvěryhodného vydání lze ověřit bez sítě:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -64,7 +64,7 @@ Obnova je ruční, se zavřenou aplikací:
 
 Workflow [Release Windows and Linux](../.github/workflows/release.yml) spouští společné testy, sestavení Windows MSVC instalátoru a Linux balíčků v Ubuntu 22.04. Linux workflow zahrnuje instalační matici Ubuntu, Debian, Fedora a openSUSE. Zdrojové archivy obsahují uzamčené knihovny Cargo, skripty, licence i CHANGELOG.
 
-Po úspěchu všech částí skript `scripts/prepare-release.py` ověří verze, kontrolní součty sestavení, odpovídající zdroje a poznámky v CHANGELOG. Vytvoří úplnou složku vydání. Chybějící platforma nebo neshoda vytvoření zastaví. Existující složku vydání ani již existující GitHub Release nepřepisuje.
+Po úspěchu všech částí skript `scripts/prepare-release.py` ověří verze, kontrolní součty sestavení, odpovídající zdroje a poznámky v CHANGELOG. Vytvoří úplnou složku vydání pro CI. Před vytvořením konceptu se z ní exportuje pouze sedm veřejných balíčků včetně obou zdrojových archivů a nový `SHA256SUMS`. Chybějící platforma, zdrojový archiv nebo neshoda vytvoření zastaví. Existující složky ani již existující GitHub Release se nepřepisují.
 
 Ruční spuštění workflow připraví pouze artifact `NexusFM-release`. Push tagu `v0.9.6` odpovídajícího `Cargo.toml` navíc založí **koncept** GitHub Release se všemi přílohami. Koncept po nativním ověření a případném podepsání zveřejňuje správce repozitáře; do té doby ho veřejná kontrola aktualizací nenabízí. Podpisové certifikáty nejsou potřebné pro nepodepsané zkušební sestavení.
 

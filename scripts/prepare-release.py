@@ -11,6 +11,22 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+DOWNLOADS = "https://github.com/BorekM/nexus_fm/releases/download"
+
+
+def artifact_names(version):
+    return {
+        "linux-x86_64": [f"nexus-fm_{version}_amd64.deb", f"nexus-fm-{version}-1.x86_64.rpm",
+                         f"NexusFM-{version}-x86_64.AppImage", f"NexusFM-{version}-linux-x86_64.tar.gz",
+                         f"NexusFM-{version}-source.tar.gz"],
+        "windows-x64": [f"NexusFM-{version}-windows-x64-setup.exe", f"NexusFM-{version}-source.zip"],
+    }
+
+
+def write_checksums(directory):
+    files = sorted(path for path in directory.iterdir() if path.name != "SHA256SUMS")
+    (directory / "SHA256SUMS").write_text(
+        "".join(f"{digest(path)}  {path.name}\n" for path in files), encoding="ascii")
 
 
 def version_from_cargo(path):
@@ -34,7 +50,13 @@ def release_notes(changelog, version):
     match = re.search(r"^## \[" + re.escape(version) + r"\][^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     if not match or not match[1].strip():
         raise ValueError("CHANGELOG is missing release notes for " + version)
-    return f"# Nexus FM {version}\n\n" + match[1].strip() + "\n"
+    downloads = f"{DOWNLOADS}/v{version}"
+    return (f"# Nexus FM {version}\n\n" + match[1].strip() + "\n\n"
+            "## Zdrojový kód\n\n"
+            "Odpovídající zdroje tohoto vydání včetně knihoven Cargo, licencí a skriptů sestavení:\n\n"
+            f"- [Windows – zdrojový archiv ZIP]({downloads}/NexusFM-{version}-source.zip)\n"
+            f"- [Linux – zdrojový archiv TAR.GZ]({downloads}/NexusFM-{version}-source.tar.gz)\n\n"
+            f"[Kontrolní součty všech balíčků a zdrojů]({downloads}/SHA256SUMS)\n")
 
 
 def validate_source(path, version, root):
@@ -57,18 +79,16 @@ def prepare(linux, windows, output, root=ROOT, tag=None):
     version = version_from_cargo(root / "Cargo.toml")
     if tag is not None and tag != "v" + version:
         raise ValueError("Tag does not match Cargo.toml: " + tag)
-    linux_names = [f"nexus-fm_{version}_amd64.deb", f"nexus-fm-{version}-1.x86_64.rpm",
-                   f"NexusFM-{version}-x86_64.AppImage", f"NexusFM-{version}-linux-x86_64.tar.gz",
-                   f"NexusFM-{version}-source.tar.gz"]
+    names_by_platform = artifact_names(version)
     installer = f"NexusFM-{version}-windows-x64-setup.exe"
-    windows_names = [installer, f"NexusFM-{version}-source.zip"]
     linux_info = json.loads((linux / "build-info.json").read_text())
     windows_info = json.loads((windows / (installer + ".json")).read_text())
     if linux_info["version"] != version or windows_info["version"] != version:
         raise ValueError("Build output version differs from Cargo.toml")
     entries = []
     sources = []
-    for platform, directory, names in [("linux-x86_64", linux, linux_names), ("windows-x64", windows, windows_names)]:
+    for platform, directory in [("linux-x86_64", linux), ("windows-x64", windows)]:
+        names = names_by_platform[platform]
         for name in names:
             path = directory / name
             if not path.is_file() or path.is_symlink():
@@ -102,10 +122,37 @@ def prepare(linux, windows, output, root=ROOT, tag=None):
         (stage / "RELEASE-NOTES.md").write_text(notes, encoding="utf-8")
         (stage / "release-manifest.json").write_text(json.dumps({"schema": 1, "product": "Nexus FM",
             "version": version, "tag": "v" + version, "artifacts": entries}, indent=2) + "\n", encoding="utf-8")
-        files = sorted(stage.iterdir())
-        (stage / "SHA256SUMS").write_text("".join(f"{digest(path)}  {path.name}\n" for path in files), encoding="ascii")
+        write_checksums(stage)
         stage.rename(output)
     verify(output)
+    return output
+
+
+def export_public(directory, output):
+    """Export only downloads and their checksums from a verified CI bundle."""
+    verify(directory)
+    manifest = json.loads((directory / "release-manifest.json").read_text(encoding="utf-8"))
+    version = manifest["version"]
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Invalid release version")
+    expected = sorted(name for names in artifact_names(version).values() for name in names)
+    entries = manifest["artifacts"]
+    if sorted(entry["name"] for entry in entries) != expected:
+        raise ValueError("Release manifest must include all packages and both corresponding source archives")
+    if output.exists():
+        raise ValueError("Public output already exists; choose an empty destination")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="nexus-downloads-", dir=output.parent) as tmp:
+        stage = Path(tmp) / "downloads"
+        stage.mkdir()
+        for entry in entries:
+            path = stage / entry["name"]
+            shutil.copyfile(directory / path.name, path)
+            if path.stat().st_size != entry["bytes"] or digest(path) != entry["sha256"]:
+                raise ValueError("Release file differs from manifest: " + path.name)
+        write_checksums(stage)
+        verify(stage)
+        stage.rename(output)
     return output
 
 
@@ -132,9 +179,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--linux", type=Path, default=ROOT / "dist/linux")
     parser.add_argument("--windows", type=Path, default=ROOT / "dist/windows")
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/release")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--tag")
     parser.add_argument("--verify", type=Path)
+    parser.add_argument("--export-public", type=Path, help="Export downloads from a verified release bundle")
     parser.add_argument("--print-version", action="store_true")
     args = parser.parse_args()
     if args.print_version:
@@ -142,8 +190,11 @@ def main():
     elif args.verify:
         verify(args.verify)
         print("OK: all release checksums")
+    elif args.export_public:
+        output = args.output or ROOT / "dist/release-public"
+        print(export_public(args.export_public, output))
     else:
-        print(prepare(args.linux, args.windows, args.output, tag=args.tag))
+        print(prepare(args.linux, args.windows, args.output or ROOT / "dist/release", tag=args.tag))
 
 
 if __name__ == "__main__":
