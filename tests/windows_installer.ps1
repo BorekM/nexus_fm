@@ -76,8 +76,20 @@ try {
     Assert-True ($environmentKey.GetValueKind('Path') -eq 'ExpandString') 'PATH type changed.'
     Assert-True (Test-Path -LiteralPath $desktop) 'Desktop shortcut missing.'
     Assert-True (Test-Path -LiteralPath $start) 'Start shortcut missing.'
-    $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($start)
-    Assert-True ($shortcut.TargetPath -eq $exe -and $shortcut.Arguments -eq '--gui') 'Incorrect shortcut target.'
+    # WScript.Shell can lose characters outside the system ANSI code page when
+    # reading TargetPath. Keep the Unicode install path and inspect the Shell
+    # property store instead; otherwise a valid shortcut fails on English CI.
+    $shell = New-Object -ComObject Shell.Application
+    foreach ($shortcutPath in @($start, $desktop)) {
+        $folder = $shell.NameSpace((Split-Path -LiteralPath $shortcutPath))
+        Assert-True ($null -ne $folder) "Cannot read shortcut folder: $shortcutPath"
+        $item = $folder.ParseName([IO.Path]::GetFileName($shortcutPath))
+        Assert-True ($null -ne $item) "Cannot read shortcut: $shortcutPath"
+        $target = $item.ExtendedProperty('System.Link.TargetParsingPath')
+        $arguments = $item.GetLink.Arguments
+        Assert-True ($target -eq $exe) "Incorrect shortcut target in '${shortcutPath}': expected '$exe', got '$target'."
+        Assert-True ($arguments -eq '--gui') "Incorrect shortcut arguments in '${shortcutPath}': expected '--gui', got '$arguments'."
+    }
     foreach ($menu in $menus) {
         $command = (Get-Item -LiteralPath "$menu\command").GetValue('')
         $token = if ($menu -like '*Background*') { '%V' } else { '%1' }
