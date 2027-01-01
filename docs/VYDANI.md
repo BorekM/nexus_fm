@@ -6,7 +6,7 @@ Zdrojové vydání musí obsahovat `Cargo.toml`, `Cargo.lock`, `build.rs`, `src/
 
 Verze 0.9.6 přidává [společný workflow vydání a pravidla aktualizací](AKTUALIZACE.md). Každé vydání musí mít vlastní oddíl `## [VERZE]` v [CHANGELOG](../CHANGELOG.md); text tohoto oddílu se použije jako poznámky vydání. Zdrojové i binární balíčky přibalují CHANGELOG.
 
-Verzi změň v `Cargo.toml`, obnov `Cargo.lock` přes `cargo check` a aktualizuj titulek a popis vydání v README. Kód i Windows prostředky přebírají verzi automaticky. Při změně SVG obnov ikony příkazem `sh scripts/generate-icons.sh` (ImageMagick 7), prohlédni 16px i 256px variantu a ulož všechny výstupy do zdrojů.
+Verzi změň v `Cargo.toml`, obnov `Cargo.lock` přes `cargo check` a aktualizuj titulek a popis vydání v README. Potom zkontroluj změny závislostí a obnov licenční inventář příkazem `python3 scripts/audit-licenses.py --write`. Je potřeba i při samotné změně verze aplikace: inventář ukládá SHA-256 celého `Cargo.lock`. Společně commitni `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md`, aktualizovanou dokumentaci a `notices/dependencies.json`, případně změněné `notices/crates.txt`. Tag vytvoř až na commitu, který prošel níže uvedenými kontrolami. Kód i Windows prostředky přebírají verzi automaticky. Při změně SVG obnov ikony příkazem `sh scripts/generate-icons.sh` (ImageMagick 7), prohlédni 16px i 256px variantu a ulož všechny výstupy do zdrojů.
 
 ```sh
 cargo fmt --check
