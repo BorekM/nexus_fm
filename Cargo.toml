@@ -1,6 +1,6 @@
 [package]
 name = "NFM"
-version = "0.9.6"
+version = "0.9.8"
 edition = "2021"
 rust-version = "1.88"
 description = "Vícepanelový správce souborů Nexus FM pro Windows a Linux"

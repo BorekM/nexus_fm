@@ -1,5 +1,9 @@
 # Historie změn Nexus FM
 
+## [0.9.8]
+
+- Test
+
 ## [0.9.6]
 
 ### Přidáno
