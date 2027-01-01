@@ -5,6 +5,29 @@ param([Parameter(Mandatory)][string]$InstallerPath)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if (-not $IsWindows -or $env:CI -ne 'true') { throw 'Use an isolated Windows CI account.' }
+Add-Type -TypeDefinition @'
+using System;
+using System.ComponentModel;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace NexusInstallerTests {
+    public static class Paths {
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        private static extern uint GetLongPathNameW(string path, StringBuilder buffer, uint size);
+
+        public static string LongPath(string path) {
+            var buffer = new StringBuilder(32768);
+            uint length = GetLongPathNameW(path, buffer, (uint)buffer.Capacity);
+            if (length == 0)
+                throw new Win32Exception(Marshal.GetLastWin32Error(), "Cannot expand path: " + path);
+            if (length >= buffer.Capacity)
+                throw new InvalidOperationException("Expanded path is too long: " + path);
+            return buffer.ToString();
+        }
+    }
+}
+'@
 $installer = (Resolve-Path -LiteralPath $InstallerPath).Path
 $state = 'HKCU:\Software\Nexus FM\Installer'
 $appId = '{8E73292D-4EB4-4708-AE86-498B8AD53891}_is1'
@@ -76,9 +99,10 @@ try {
     Assert-True ($environmentKey.GetValueKind('Path') -eq 'ExpandString') 'PATH type changed.'
     Assert-True (Test-Path -LiteralPath $desktop) 'Desktop shortcut missing.'
     Assert-True (Test-Path -LiteralPath $start) 'Start shortcut missing.'
-    # WScript.Shell can lose characters outside the system ANSI code page when
-    # reading TargetPath. Keep the Unicode install path and inspect the Shell
-    # property store instead; otherwise a valid shortcut fails on English CI.
+    # Read the Unicode target from the Shell property store. The runner's TEMP
+    # can use RUNNER~1 while the Shell returns runneradmin: expand 8.3 aliases
+    # before comparing, without weakening checks for the file or its arguments.
+    $expectedTarget = [NexusInstallerTests.Paths]::LongPath($exe)
     $shell = New-Object -ComObject Shell.Application
     foreach ($shortcutPath in @($start, $desktop)) {
         $folder = $shell.NameSpace((Split-Path -LiteralPath $shortcutPath))
@@ -87,7 +111,10 @@ try {
         Assert-True ($null -ne $item) "Cannot read shortcut: $shortcutPath"
         $target = $item.ExtendedProperty('System.Link.TargetParsingPath')
         $arguments = $item.GetLink.Arguments
-        Assert-True ($target -eq $exe) "Incorrect shortcut target in '${shortcutPath}': expected '$exe', got '$target'."
+        $sameTarget = -not [string]::IsNullOrWhiteSpace($target) -and
+            (Test-Path -LiteralPath $target -PathType Leaf) -and
+            [string]::Equals([NexusInstallerTests.Paths]::LongPath($target), $expectedTarget, [StringComparison]::OrdinalIgnoreCase)
+        Assert-True $sameTarget "Incorrect shortcut target in '${shortcutPath}': expected '$exe' (long form '$expectedTarget'), got '$target'."
         Assert-True ($arguments -eq '--gui') "Incorrect shortcut arguments in '${shortcutPath}': expected '--gui', got '$arguments'."
     }
     foreach ($menu in $menus) {
