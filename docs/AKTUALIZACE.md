@@ -1,4 +1,4 @@
-# Aktualizace a distribuce N+1 FM 0.9.6
+# Aktualizace a distribuce N+1 FM 1.0.0
 
 [English](UPDATES.md) | **Čeština**
 
@@ -20,10 +20,10 @@ Aplikace aktualizaci nestahuje ani sama neinstaluje. Před instalací zavři vš
 ## Ověření staženého souboru
 
 ```sh
-n1fm --verify-download ./n1fm-0.9.6-x86_64.AppImage
-n1fm --verify-download ./n1fm_0.9.6_amd64.deb
+n1fm --verify-download ./n1fm-1.0.0-x86_64.AppImage
+n1fm --verify-download ./n1fm_1.0.0_amd64.deb
 # Windows:
-# .\n1fm.exe --verify-download .\n1fm-0.9.6-windows-x64-setup.exe
+# .\n1fm.exe --verify-download .\n1fm-1.0.0-windows-x64-setup.exe
 ```
 
 Ponech původní jméno souboru. Podle něj program vybere konkrétní stabilní vydání a ověří přesnou velikost i SHA-256 proti údaji `digest` v GitHub API. Soubory pouze čte. Neznámé jméno, chybějící součet, nesprávná verze nebo neshoda znamenají neúspěch a nenulový návratový kód. Příkaz funguje až pro **zveřejněné vydání** s nahranou přílohou a SHA-256 údajem; místní sestavení a neveřejný koncept tímto způsobem ověřit nelze.
@@ -68,6 +68,6 @@ Workflow [Release Windows and Linux](../.github/workflows/release.yml) spouští
 
 Po úspěchu všech částí skript `scripts/prepare-release.py` ověří verze, kontrolní součty sestavení, odpovídající zdroje a poznámky v CHANGELOG. Vytvoří úplnou složku vydání pro CI. Před vytvořením konceptu se z ní exportuje pouze sedm veřejných balíčků včetně obou zdrojových archivů a nový `SHA256SUMS`. Chybějící platforma, zdrojový archiv nebo neshoda vytvoření zastaví. Existující složky ani již existující GitHub Release se nepřepisují.
 
-Ruční spuštění workflow připraví pouze artifact `n1fm-release`. Push tagu `v0.9.6` odpovídajícího `Cargo.toml` navíc založí **koncept** GitHub Release se všemi přílohami. Koncept po nativním ověření a případném podepsání zveřejňuje správce repozitáře; do té doby ho veřejná kontrola aktualizací nenabízí. Podpisové certifikáty nejsou potřebné pro nepodepsané zkušební sestavení.
+Ruční spuštění workflow připraví pouze artifact `n1fm-release`. Push tagu `v1.0.0` odpovídajícího `Cargo.toml` navíc založí **koncept** GitHub Release se všemi přílohami. Koncept po nativním ověření a případném podepsání zveřejňuje správce repozitáře; do té doby ho veřejná kontrola aktualizací nenabízí. Podpisové certifikáty nejsou potřebné pro nepodepsané zkušební sestavení.
 
 Lokální sestavení a úprava workflow nevytvářejí tag a nic neposílají na GitHub. Přesný postup a požadované kontroly jsou v [postupu vydání](VYDANI.md).

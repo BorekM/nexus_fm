@@ -1,4 +1,4 @@
-# N+1 FM 0.9.9
+# N+1 FM 1.0.0
 
 **English** | [Čeština](README.cs.md)
 
@@ -76,7 +76,7 @@ Extract the archive for your system. The built program requires neither Rust nor
 
 ### Windows 10 or 11, x64
 
-Run `n1fm-0.9.6-windows-x64-setup.exe`. The wizard defaults to `%LOCALAPPDATA%\Programs\N+1 FM`, lets you choose another writable folder and does not require administrator rights. A Start menu shortcut is created; desktop, PATH and folder menus are wizard options. Run newer installers over the existing installation. Uninstall using Windows Settings → Apps; N+1 FM settings are preserved.
+Run `n1fm-1.0.0-windows-x64-setup.exe`. The wizard defaults to `%LOCALAPPDATA%\Programs\N+1 FM`, lets you choose another writable folder and does not require administrator rights. A Start menu shortcut is created; desktop, PATH and folder menus are wizard options. Run newer installers over the existing installation. Uninstall using Windows Settings → Apps; N+1 FM settings are preserved.
 
 For a portable archive, double click n1fm.exe to open the graphical window. A console may appear alongside it; leave it open. In PowerShell, use either command:
 
@@ -98,7 +98,7 @@ Extract the portable archive, open a terminal there and run:
 ./n1fm --tui
 ```
 
-Use `n1fm --tui` over SSH. The graphical window needs X11 or Wayland and working OpenGL. DEB/RPM installs libraries through the package manager; AppImage and TAR.GZ bundle common X11, Wayland and xkbcommon libraries. Graphics drivers remain system-provided. Without a mode option, the program selects the graphical interface when DISPLAY or WAYLAND_DISPLAY is set, otherwise terminal mode. Version 0.9.6 packages require glibc 2.35 or newer and do not target pure musl.
+Use `n1fm --tui` over SSH. The graphical window needs X11 or Wayland and working OpenGL. DEB/RPM installs libraries through the package manager; AppImage and TAR.GZ bundle common X11, Wayland and xkbcommon libraries. Graphics drivers remain system-provided. Without a mode option, the program selects the graphical interface when DISPLAY or WAYLAND_DISPLAY is set, otherwise terminal mode. Version 1.0.0 packages require glibc 2.35 or newer and do not target pure musl.
 
 ### Choosing folders and mode
 
@@ -380,4 +380,4 @@ Build a lighter terminal variant without image loading or date columns with `car
 
 `src/files.rs` implements file operations; `src/app.rs` controls panels and keys; `src/gui.rs` renders the egui window; `src/ui.rs` renders the terminal interface; `src/main.rs` runs the terminal; `src/shell.rs` provides the command line; and `src/photos.rs` loads images. `shortcuts` edits and stores shortcuts. `chooser`, `windows_apps` and `opener` select and launch applications. `associations` stores application associations. `i18n` provides the shared language setting and translations. Dependency license notices are in `notices`.
 
-Prepare a new version using `python3 scripts/prepare-version.py 0.9.9 --notes "- Changes." --notes-cs "- Popis změn."`. It updates the version, lockfile, license inventory, both README headings and both CHANGELOG files and verifies consistency. Without a version, it synchronizes current files. See the [release guide](docs/RELEASING.md) for checks and tag creation.
+Prepare a new version using `python3 scripts/prepare-version.py 1.0.0 --notes "- Changes." --notes-cs "- Popis změn."`. It updates the version, lockfile, license inventory, both README headings and both CHANGELOG files and verifies consistency. Without a version, it synchronizes current files. See the [release guide](docs/RELEASING.md) for checks and tag creation.

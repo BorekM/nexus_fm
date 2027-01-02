@@ -4,7 +4,7 @@
 
 ## Installation and updates
 
-Run `n1fm-0.9.6-windows-x64-setup.exe` on Windows 10 or 11, x64. The wizard offers Czech and English, displays the license and lets you select an installation folder. The default is `%LOCALAPPDATA%\Programs\N+1 FM`. Your account must be able to write to the selected folder. The installer does not request elevation and only uses current-user settings. The wizard language and application language are separate: switch the application under **F11 → General → Language / Jazyk**.
+Run `n1fm-1.0.0-windows-x64-setup.exe` on Windows 10 or 11, x64. The wizard offers Czech and English, displays the license and lets you select an installation folder. The default is `%LOCALAPPDATA%\Programs\N+1 FM`. Your account must be able to write to the selected folder. The installer does not request elevation and only uses current-user settings. The wizard language and application language are separate: switch the application under **F11 → General → Language / Jazyk**.
 
 | Option | Default | Result |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ The script reads the version from Cargo metadata. The default MSVC build uses a 
 
 Outputs in `dist/windows/`:
 
-- `n1fm-0.9.6-windows-x64-setup.exe` — installer.
+- `n1fm-1.0.0-windows-x64-setup.exe` — installer.
 - The same name with `.sha256` — checksum.
 - The same name with `.json` — version, architecture, toolchain and signature information.
 
@@ -68,7 +68,7 @@ The staging copy of `n1fm.exe` is signed first. Inno Setup's signing hook then s
 
 ```powershell
 # Only in an isolated Windows CI account:
-pwsh -File tests/windows_installer.ps1 -InstallerPath dist\windows\n1fm-0.9.6-windows-x64-setup.exe
+pwsh -File tests/windows_installer.ps1 -InstallerPath dist\windows\n1fm-1.0.0-windows-x64-setup.exe
 ```
 
 Before a public release, manually verify the wizard in a normal account without administrator rights, both languages, actual Explorer folder opening, and upgrades from the previous released installer. Signed releases also require checking the publisher and timestamp on both the final EXE and uninstaller. Provide corresponding sources with the binary following the [release procedure](RELEASING.md).

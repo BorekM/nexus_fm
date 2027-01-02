@@ -10,12 +10,19 @@ fn release(version: &str) -> Release {
     )
     .unwrap()
 }
+
+fn next_release() -> Release {
+    let current = Version::parse(identity::VERSION).unwrap();
+    release(&Version::new(current.major, current.minor + 1, 0).to_string())
+}
+
 #[test]
 fn stable_versions_are_compared_numerically() {
-    assert!(release("0.10.0").newer());
+    let newer = next_release();
+    assert!(newer.newer());
     assert!(!release(identity::VERSION).newer());
     assert!(!release("0.9.4").newer());
-    assert_eq!(release("0.10.0").url(), format!("{RELEASES}/tag/v0.10.0"));
+    assert_eq!(newer.url(), format!("{RELEASES}/tag/v{}", newer.version));
     for tag in ["v0.9.6-rc.1", "v0.9.6+build", "v9", "../latest", "0.9.6"] {
         let text =
             serde_json::json!({"tag_name": tag, "draft": false, "prerelease": false, "assets": []})
@@ -77,7 +84,9 @@ fn digest_and_size_are_both_required_and_tampering_is_rejected() {
 #[test]
 fn background_checks_report_results_without_changing_user_preferences() {
     let mut state = State::default();
-    state.start_with(true, || Ok(release("0.10.0")));
+    let newer = next_release();
+    let expected_version = newer.version.to_string();
+    state.start_with(true, move || Ok(newer));
     for _ in 0..100 {
         if state.poll() {
             break;
@@ -85,7 +94,7 @@ fn background_checks_report_results_without_changing_user_preferences() {
         std::thread::sleep(Duration::from_millis(5));
     }
     assert!(!state.pending());
-    assert!(state.take_notice().unwrap().contains("0.10.0"));
+    assert!(state.take_notice().unwrap().contains(&expected_version));
     assert!(state.take_notice().is_none());
     state.start_with(true, || Err("offline".into()));
     for _ in 0..100 {

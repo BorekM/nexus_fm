@@ -74,7 +74,7 @@ If session restoration causes trouble, start with explicit paths and disable **R
 
 ## Linux application and context menus
 
-DEB/RPM adds the application menu entry, the `n1fm` command, and folder menus in Dolphin and Nemo. For a portable archive, run `./n1fm --integrate`; for AppImage, use `./n1fm-0.9.6-x86_64.AppImage --integrate`. In Nautilus, the action appears under **Scripts**. Add Thunar using `--integrate --thunar`; close it before the change and reopen it afterward.
+DEB/RPM adds the application menu entry, the `n1fm` command, and folder menus in Dolphin and Nemo. For a portable archive, run `./n1fm --integrate`; for AppImage, use `./n1fm-1.0.0-x86_64.AppImage --integrate`. In Nautilus, the action appears under **Scripts**. Add Thunar using `--integrate --thunar`; close it before the change and reopen it afterward.
 
 `n1fm --unintegrate` removes user integration (use the corresponding program path for portable versions). Modified files are kept. Application settings and other Thunar actions are preserved. [Detailed instructions for each format](LINUX-DISTRIBUTION.md).
 

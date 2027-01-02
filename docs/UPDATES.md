@@ -1,4 +1,4 @@
-# Updates and distribution in N+1 FM 0.9.6
+# Updates and distribution in N+1 FM 1.0.0
 
 **English** | [Čeština](AKTUALIZACE.md)
 
@@ -20,10 +20,10 @@ The application does not download or install updates itself. Close all windows b
 ## Verifying a downloaded file
 
 ```sh
-n1fm --verify-download ./n1fm-0.9.6-x86_64.AppImage
-n1fm --verify-download ./n1fm_0.9.6_amd64.deb
+n1fm --verify-download ./n1fm-1.0.0-x86_64.AppImage
+n1fm --verify-download ./n1fm_1.0.0_amd64.deb
 # Windows:
-# .\n1fm.exe --verify-download .\n1fm-0.9.6-windows-x64-setup.exe
+# .\n1fm.exe --verify-download .\n1fm-1.0.0-windows-x64-setup.exe
 ```
 
 Keep the original filename. It identifies the stable release used to verify the exact size and SHA-256 against the GitHub API `digest`. Files are only read. An unknown name, missing checksum, wrong version or mismatch causes failure and a nonzero exit code. This works only for a **published release** with the uploaded asset and SHA-256 metadata; it cannot verify local builds or private drafts.
@@ -68,6 +68,6 @@ The [Release Windows and Linux workflow](../.github/workflows/release.yml) runs 
 
 After all stages succeed, `scripts/prepare-release.py` verifies versions, build checksums, corresponding sources and CHANGELOG notes. It creates a complete release folder for CI. Before creating a draft, it exports only the seven public packages, including both source archives, and a new `SHA256SUMS`. A missing platform, source archive or mismatch stops creation. Existing folders and GitHub Releases are not overwritten.
 
-A manual workflow run prepares only the `n1fm-release` artifact. Pushing a `v0.9.6` tag matching `Cargo.toml` also creates a **draft** GitHub Release with all assets. The repository maintainer publishes the draft after native testing and any signing; public update checks exclude it until then. Signing certificates are not needed for unsigned test builds.
+A manual workflow run prepares only the `n1fm-release` artifact. Pushing a `v1.0.0` tag matching `Cargo.toml` also creates a **draft** GitHub Release with all assets. The repository maintainer publishes the draft after native testing and any signing; public update checks exclude it until then. Signing certificates are not needed for unsigned test builds.
 
 Building locally and editing workflows do not create tags or send anything to GitHub. See the [release procedure](RELEASING.md) for exact steps and required checks.

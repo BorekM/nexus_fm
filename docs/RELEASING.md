@@ -11,7 +11,7 @@ Version 0.9.6 adds the [shared release workflow and update rules](UPDATES.md). E
 Prepare a new version with one command (Python 3 and Cargo, no additional Python packages):
 
 ```sh
-python3 scripts/prepare-version.py 0.9.9 --notes "- Changes in the new release." --notes-cs "- Popis změn nového vydání."
+python3 scripts/prepare-version.py 1.0.0 --notes "- Changes in the new release." --notes-cs "- Popis změn nového vydání."
 ```
 
 The script updates `Cargo.toml` and both README headings, adds CHANGELOG sections from `--notes` (English) and `--notes-cs` (Czech), refreshes `Cargo.lock` using Cargo metadata and automatically refreshes and verifies the license inventory. It uses existing locked dependency versions rather than running a broad `cargo update`. Omit a notes option if its language's section is already written. Supplying it replaces that section. Older sections and historical version numbers in documentation are preserved. When adding a new release, provide both translations or prepare both sections manually.
@@ -85,7 +85,7 @@ The script checks minimum glibc from required ELF versions (`Flags: none` in `re
 After building both platforms locally, including source archives, prepare a complete distribution:
 
 ```sh
-python3 scripts/prepare-release.py --tag v0.9.6
+python3 scripts/prepare-release.py --tag v1.0.0
 python3 scripts/prepare-release.py --verify dist/release
 python3 scripts/prepare-release.py --export-public dist/release --output dist/release-public
 python3 scripts/prepare-release.py --verify dist/release-public
@@ -103,4 +103,4 @@ For network distribution, keep corresponding sources available with binaries und
 
 The release description automatically links to both attached source archives for the exact version. These archives include Cargo libraries prepared by `cargo vendor`, licenses and build scripts. Keep them publicly available as long as the corresponding binaries are offered. Temporary CI artifacts and automatic GitHub source archives without bundled dependencies do not replace them.
 
-Tags, release publication and pushing repository changes are separate steps. Local preparation of 0.9.6 does not perform them.
+Tags, release publication and pushing repository changes are separate steps. Local preparation of 1.0.0 does not perform them.

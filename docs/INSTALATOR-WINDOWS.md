@@ -4,7 +4,7 @@
 
 ## Instalace a aktualizace
 
-Spusť `n1fm-0.9.6-windows-x64-setup.exe` na Windows 10 nebo 11, x64. Průvodce nabídne češtinu a angličtinu, zobrazí licenci a dovolí vybrat instalační adresář. Výchozí umístění je `%LOCALAPPDATA%\Programs\N+1 FM`. Vybraný adresář musí být zapisovatelný tvým účtem. Instalátor nežádá zvýšení oprávnění a používá pouze nastavení aktuálního uživatele.
+Spusť `n1fm-1.0.0-windows-x64-setup.exe` na Windows 10 nebo 11, x64. Průvodce nabídne češtinu a angličtinu, zobrazí licenci a dovolí vybrat instalační adresář. Výchozí umístění je `%LOCALAPPDATA%\Programs\N+1 FM`. Vybraný adresář musí být zapisovatelný tvým účtem. Instalátor nežádá zvýšení oprávnění a používá pouze nastavení aktuálního uživatele.
 
 | Volba | Výchozí stav | Výsledek |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Verzi čte skript z Cargo metadat. Výchozí MSVC sestavení používá statick�
 
 Výsledky v `dist/windows/`:
 
-- `n1fm-0.9.6-windows-x64-setup.exe` – instalátor.
+- `n1fm-1.0.0-windows-x64-setup.exe` – instalátor.
 - Stejný název s příponou `.sha256` – kontrolní součet.
 - Stejný název s příponou `.json` – verze, architektura, toolchain a údaj o podpisu.
 
@@ -68,7 +68,7 @@ Test `tests/windows_installer.ps1` odmítne existující instalaci nebo profil N
 
 ```powershell
 # Pouze v izolovaném účtu Windows CI:
-pwsh -File tests/windows_installer.ps1 -InstallerPath dist\windows\n1fm-0.9.6-windows-x64-setup.exe
+pwsh -File tests/windows_installer.ps1 -InstallerPath dist\windows\n1fm-1.0.0-windows-x64-setup.exe
 ```
 
 Před veřejným vydáním ověř průvodce ručně v běžném účtu bez administrátorských práv, české texty, skutečné otevření složky z Průzkumníka a aktualizaci z předchozího vydaného instalátoru. Podepsané vydání vyžaduje také kontrolu vydavatele a časového razítka finálního EXE i odinstalátoru. Odpovídající zdroje poskytni společně s binárkou podle [postupu vydání](VYDANI.md).

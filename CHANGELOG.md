@@ -2,6 +2,12 @@
 
 **English** | [Čeština](CHANGELOG.cs.md)
 
+## [1.0.0]
+
+- First 1.0 release under the N+1 FM identity, with the N+1FM wordmark and full name N+1 File Manager.
+- Unified `n1fm` executable, Rust crate, Linux packages, release artifacts and GitHub references. Windows uses `n1fm.exe`; terminal mode starts with `n1fm --tui`.
+- Existing configuration, profiles, sessions and local trash remain compatible.
+
 ## [0.9.9]
 
 - English and Czech interfaces with an immediate, saved language switch and `--lang en|cs`.

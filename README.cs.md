@@ -1,4 +1,4 @@
-# N+1 FM 0.9.9
+# N+1 FM 1.0.0
 
 [English](README.md) | **Čeština**
 
@@ -70,7 +70,7 @@ Rozbal archiv pro svůj systém. Hotový program nepotřebuje Rust ani oprávně
 
 ### Windows 10 nebo 11, x64
 
-Spusť `n1fm-0.9.6-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\N+1 FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení N+1 FM se zachová.
+Spusť `n1fm-1.0.0-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\N+1 FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení N+1 FM se zachová.
 
 U přenosného archivu otevřeš grafické okno dvojklikem na n1fm.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
 
@@ -92,7 +92,7 @@ Přenosný archiv rozbal, otevři v něm terminál a spusť:
 ./n1fm --tui
 ```
 
-Pro práci přes SSH použij `n1fm --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.6 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
+Pro práci přes SSH použij `n1fm --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 1.0.0 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
 
 ### Volba složek a režimu
 
@@ -374,4 +374,4 @@ Odlehčenou terminálovou variantu bez načítání obrázků a bez sloupce s da
 
 Soubor `src/files.rs` obsahuje operace se soubory, `src/app.rs` řídí panely a klávesy, `src/gui.rs` vykresluje okno pomocí egui, `src/ui.rs` vykresluje terminálové rozhraní, `src/main.rs` obsluhuje terminál, `src/shell.rs` zajišťuje příkazový řádek a `src/photos.rs` načítá obrázky. Editor a ukládání zkratek zajišťuje modul shortcuts. Výběr aplikace řeší moduly chooser, windows_apps a opener. Přiřazení ukládá modul associations. Přehled licencí závislostí je ve složce notices.
 
-Novou verzi připravíš příkazem `python3 scripts/prepare-version.py 0.9.9 --notes "- Changes." --notes-cs "- Popis změn."`. Aktualizuje číslo verze, lockfile, licenční inventář, oba titulky README a obě verze CHANGELOG a ověří jejich konzistenci. Bez čísla verze synchronizuje současné soubory. Podrobný postup včetně kontrol a vytvoření tagu je v [příručce vydání](docs/VYDANI.md).
+Novou verzi připravíš příkazem `python3 scripts/prepare-version.py 1.0.0 --notes "- Changes." --notes-cs "- Popis změn."`. Aktualizuje číslo verze, lockfile, licenční inventář, oba titulky README a obě verze CHANGELOG a ověří jejich konzistenci. Bez čísla verze synchronizuje současné soubory. Podrobný postup včetně kontrol a vytvoření tagu je v [příručce vydání](docs/VYDANI.md).

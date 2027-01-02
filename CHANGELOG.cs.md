@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) | **Čeština**
 
+## [1.0.0]
+
+- První vydání řady 1.0 pod názvem N+1 FM, s grafickým zápisem N+1FM a plným názvem N+1 File Manager.
+- Jednotný název `n1fm` pro binárku, Rust crate, balíčky Linuxu, soubory vydání a odkazy GitHub. Windows používá `n1fm.exe`; terminálový režim spouští `n1fm --tui`.
+- Zachovaná kompatibilita dosavadního nastavení, profilů, relací a místních košů.
+
 ## [0.9.9]
 
 - Anglické a české rozhraní s okamžitým, uloženým přepnutím jazyka a `--lang en|cs`.

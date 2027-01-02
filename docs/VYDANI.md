@@ -11,7 +11,7 @@ Verze 0.9.6 přidává [společný workflow vydání a pravidla aktualizací](AK
 Novou verzi připrav jedním příkazem (Python 3 a Cargo, bez dalších Python balíčků):
 
 ```sh
-python3 scripts/prepare-version.py 0.9.9 --notes "- Changes in the new release." --notes-cs "- Popis změn nového vydání."
+python3 scripts/prepare-version.py 1.0.0 --notes "- Changes in the new release." --notes-cs "- Popis změn nového vydání."
 ```
 
 Skript nastaví verzi v `Cargo.toml` a titulku README, doplní oddíl CHANGELOG z `--notes`, obnoví `Cargo.lock` přes Cargo metadata a automaticky obnoví i ověří licenční inventář. Použije stávající uzamčené verze závislostí; neprovádí hromadný `cargo update`. Pokud už máš pro tuto verzi napsaný CHANGELOG, vynech odpovídající volbu `--notes` nebo `--notes-cs`. Při jeho uvedení se text daného oddílu nahradí. Starší oddíly a historická čísla verzí v dokumentaci zůstávají zachovaná.
@@ -85,7 +85,7 @@ Skript ověřuje minimální glibc z povinných ELF verzí (`Flags: none` v `rea
 Po lokálním sestavení obou platforem včetně zdrojových archivů lze připravit úplnou distribuci:
 
 ```sh
-python3 scripts/prepare-release.py --tag v0.9.6
+python3 scripts/prepare-release.py --tag v1.0.0
 python3 scripts/prepare-release.py --verify dist/release
 python3 scripts/prepare-release.py --export-public dist/release --output dist/release-public
 python3 scripts/prepare-release.py --verify dist/release-public
@@ -103,4 +103,4 @@ Při distribuci přes síť udržuj odpovídající zdroje dostupné spolu s bin
 
 Popis releasu automaticky odkazuje na oba přiložené zdrojové archivy konkrétní verze. Tyto archivy obsahují i knihovny Cargo připravené přes `cargo vendor`, licence a skripty sestavení. Zachovej je veřejně dostupné po celou dobu, kdy nabízíš příslušné binární balíčky. Dočasné CI artifacty ani samotné automatické archivy GitHubu bez přibalených závislostí je nenahrazují.
 
-Tag, publikování vydání a odeslání změn do repozitáře jsou samostatné kroky. Lokální příprava 0.9.6 je sama neprovádí.
+Tag, publikování vydání a odeslání změn do repozitáře jsou samostatné kroky. Lokální příprava 1.0.0 je sama neprovádí.

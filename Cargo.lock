@@ -3,28 +3,6 @@
 version = 4
 
 [[package]]
-name = "n1fm"
-version = "0.9.9"
-dependencies = [
- "chrono",
- "crossterm",
- "eframe",
- "fs2",
- "image",
- "portable-pty",
- "rustix 1.1.7",
- "rustls",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "unicode-width 0.2.3",
- "ureq",
- "vt100",
- "windows",
-]
-
-[[package]]
 name = "ab_glyph"
 version = "0.2.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1535,6 +1513,28 @@ checksum = "c43bc72de2af4ccf9054523f29f90a5d5358c7fa55b10cbed92de2208ba71191"
 dependencies = [
  "num-traits",
  "pxfm",
+]
+
+[[package]]
+name = "n1fm"
+version = "1.0.0"
+dependencies = [
+ "chrono",
+ "crossterm",
+ "eframe",
+ "fs2",
+ "image",
+ "portable-pty",
+ "rustix 1.1.7",
+ "rustls",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "unicode-width 0.2.3",
+ "ureq",
+ "vt100",
+ "windows",
 ]
 
 [[package]]

@@ -73,7 +73,7 @@ Při problému s obnovou spusť program s explicitními cestami a přes F11 vypn
 
 ## Nabídka aplikací a kontextové nabídky Linuxu
 
-DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `n1fm` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./n1fm --integrate`; u AppImage použij `./n1fm-0.9.6-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
+DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `n1fm` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./n1fm --integrate`; u AppImage použij `./n1fm-1.0.0-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
 
 Uživatelskou integraci odebere `n1fm --unintegrate` (u přenosné verze příslušná cesta k programu). Změněné soubory ponechá. Nastavení aplikace a cizí akce Thunaru zůstanou zachované. [Podrobný postup pro každý formát](DISTRIBUCE-LINUX.md).
 

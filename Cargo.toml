@@ -1,6 +1,6 @@
 [package]
 name = "n1fm"
-version = "0.9.9"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.88"
 description = "N+1 FM multi-panel file manager for Windows and Linux"
