@@ -98,8 +98,9 @@ jobs:
           n1fm --about
       - name: Remove package while retaining user settings
         run: |
-          mkdir -p "$HOME/.config/n1fm"
-          printf 'retain my settings\n' > "$HOME/.config/NFM/package-test.txt"
+          config_dir="$HOME/.config/NFM"
+          mkdir -p "$config_dir"
+          printf 'retain my settings\n' > "$config_dir/package-test.txt"
           if command -v apt-get >/dev/null; then
             apt-get remove -y n1fm
           elif command -v dnf >/dev/null; then
@@ -107,5 +108,5 @@ jobs:
           else
             zypper --non-interactive remove n1fm
           fi
-          test -f "$HOME/.config/NFM/package-test.txt"
+          test -f "$config_dir/package-test.txt"
           test ! -e /usr/bin/n1fm
