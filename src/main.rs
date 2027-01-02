@@ -5,6 +5,7 @@ mod configuration;
 mod files;
 #[cfg(feature = "gui")]
 mod gui;
+mod i18n;
 #[cfg(feature = "gui")]
 mod icons;
 mod identity;
@@ -67,7 +68,9 @@ fn restore() {
 
 fn run(mut app: App) -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
-        return Err(files::error("Spusť Nexus FM v interaktivním terminálu."));
+        return Err(files::error(crate::i18n::text(
+            "Spusť Nexus FM v interaktivním terminálu.",
+        )));
     }
     let previous = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
@@ -171,18 +174,23 @@ fn run(mut app: App) -> io::Result<()> {
     app.save_session()
 }
 fn start() -> io::Result<()> {
-    let args: Vec<_> = env::args_os().skip(1).collect();
+    i18n::set(i18n::load(app::config().as_deref())?);
+    let args = i18n::arguments(env::args_os().skip(1).collect())?;
     if args.first().is_some_and(|s| s == "--check-update") && args.len() == 1 {
         println!("{}", updates::fetch(None)?.message());
         return Ok(());
     }
     if args.first().is_some_and(|s| s == "--verify-download") && args.len() == 2 {
         updates::verify_download(std::path::Path::new(&args[1]))?;
-        println!("OK: SHA-256 a velikost souhlasí s přílohou GitHub Release.");
+        println!(
+            "{}",
+            crate::i18n::text("OK: SHA-256 a velikost souhlasí s přílohou GitHub Release.")
+        );
         return Ok(());
     }
     if args.first().is_some_and(|s| s == "--backup-config") && args.len() == 1 {
-        let dir = app::config().ok_or_else(|| files::error("Chybí složka nastavení."))?;
+        let dir = app::config()
+            .ok_or_else(|| files::error(crate::i18n::text("Chybí složka nastavení.")))?;
         println!("{}", configuration::backup(&dir)?.display());
         return Ok(());
     }
@@ -197,22 +205,26 @@ fn start() -> io::Result<()> {
             }
             if arg == "--tui" || arg == "--gui" {
                 if mode.is_some() {
-                    return Err(files::error("Zadej jen jeden režim."));
+                    return Err(files::error(crate::i18n::text("Zadej jen jeden režim.")));
                 }
                 mode = Some(arg == "--gui");
                 continue;
             }
             if arg == "--help" || arg == "-h" {
                 println!(
-                    "{} {}\n{} [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
-                    identity::NAME,
-                    identity::VERSION,
-                    if cfg!(target_os = "linux") {
-                        "nexus"
-                    } else {
-                        "NFM"
-                    },
-                    include_str!("help.txt")
+                    "{}",
+                    crate::i18n::format!(
+                        "{} {}\n{} [--gui | --tui] [LEVÁ_SLOŽKA [PRAVÁ_SLOŽKA]]\n\n{}",
+                        "{} {}\n{} [--gui | --tui] [LEFT_FOLDER [RIGHT_FOLDER]]\n\n{}",
+                        identity::NAME,
+                        identity::VERSION,
+                        if cfg!(target_os = "linux") {
+                            "nexus"
+                        } else {
+                            "NFM"
+                        },
+                        i18n::help()
+                    )
                 );
                 return Ok(());
             }
@@ -225,13 +237,15 @@ fn start() -> io::Result<()> {
                 return Ok(());
             }
             if arg.to_string_lossy().starts_with('-') {
-                return Err(files::error("Neznámý parametr. Použij --help."));
+                return Err(files::error(crate::i18n::text(
+                    "Neznámý parametr. Použij --help.",
+                )));
             }
         }
         paths.push(PathBuf::from(arg));
     }
     if paths.len() > 2 {
-        return Err(files::error("Zadej nejvýše dvě složky."));
+        return Err(files::error(crate::i18n::text("Zadej nejvýše dvě složky.")));
     }
     #[cfg(windows)]
     let _running = windows_instance::Running::new()?;
@@ -244,9 +258,9 @@ fn start() -> io::Result<()> {
         #[cfg(feature = "gui")]
         return gui::run(app);
         #[cfg(not(feature = "gui"))]
-        return Err(files::error(
+        return Err(files::error(crate::i18n::text(
             "Toto sestavení obsahuje pouze terminálový režim.",
-        ));
+        )));
     }
     run(app)
 }

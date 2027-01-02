@@ -1,4 +1,12 @@
-# Historie změn Nexus FM
+# Nexus FM changelog
+
+**English** | [Čeština](CHANGELOG.cs.md)
+
+## [0.9.9]
+
+- English and Czech interfaces with an immediate, saved language switch and `--lang en|cs`.
+- Complete bilingual documentation with reciprocal language links, included in all package formats.
+- Version preparation synchronizes both README files and requires release notes in both languages.
 
 ## [0.9.8]
 
@@ -6,34 +14,34 @@
 
 ## [0.9.6]
 
-### Přidáno
+### Added
 
-- Společné automatizované sestavení a testování Windows a Linux balíčků. Tag odpovídající verzi připraví koncept GitHub Release s binárkami, zdroji, historií změn a kontrolními součty.
-- Ruční kontrola stabilní verze v Nastavení → Aktualizace a příkazem `--check-update`.
-- Volitelné upozornění na novou verzi při spuštění, ve výchozím stavu vypnuté. Síťová kontrola běží na pozadí s časovým i velikostním limitem.
-- Ověření velikosti a SHA-256 staženého distribučního souboru proti údajům GitHub Release pomocí `--verify-download SOUBOR`.
-- Automatická záloha konfigurace před přechodem na jinou verzi a migrace `preferences.v1` na `preferences.v2`. Ruční záloha v Nastavení → Profily nebo přes `--backup-config`.
-- Inventář zálohy s kontrolními součty, ochrana před souběžnou migrací a odmítnutí konfigurace z novější verze.
+- Shared automated Windows and Linux package builds and tests. A tag matching the version prepares a draft GitHub Release with binaries, sources, change history and checksums.
+- Manual stable-version checks in Settings → Updates and using `--check-update`.
+- Optional startup notifications for new versions, disabled by default. Network checks run in the background with time and size limits.
+- Downloaded distribution size and SHA-256 verification against GitHub Release metadata using `--verify-download FILE`.
+- Automatic configuration backups before switching versions and migration from `preferences.v1` to `preferences.v2`. Manual backups in Settings → Profiles or using `--backup-config`.
+- Backup inventory with checksums, protection against concurrent migration and rejection of configuration from newer versions.
 
-### Opraveno
+### Fixed
 
-- Oříznuté řádky v grafickém dialogu vlastností a textových náhledech; regresní test ověřuje viditelnost všech údajů.
+- Clipped lines in graphical property dialogs and text previews; regression tests verify all information is visible.
 
 ## [0.9.4]
 
-- Distribuce Linux x86-64: DEB, RPM, AppImage a přenosný TAR.GZ s minimem glibc 2.35.
-- Příkaz `nexus`, integrace do nabídky aplikací a kontextové nabídky Dolphin, Nemo, Nautilus a Thunar.
-- Kontroly balíčků a zkušební spuštění GUI v Xvfb.
+- Linux x86-64 distribution: DEB, RPM, AppImage and portable TAR.GZ requiring glibc 2.35 or newer.
+- `nexus` command, application menu integration and Dolphin, Nemo, Nautilus and Thunar context menus.
+- Package checks and GUI smoke tests in Xvfb.
 
 ## [0.9.3]
 
-- Windows EXE instalátor pro aktuálního uživatele s výběrem složky, zástupci a odinstalátorem.
-- Volitelné PATH a kontextové nabídky Průzkumníka; zachování uživatelských dat při aktualizaci a odebrání.
-- Příprava digitálního podepisování přes SignTool a test instalace v CI.
+- Current-user Windows EXE installer with folder selection, shortcuts and uninstaller.
+- Optional PATH and Explorer context menus; user data preserved during updates and removal.
+- Digital signing preparation using SignTool and CI installation tests.
 
 ## [0.9.2]
 
-- Identita Nexus FM, ikony Windows a Linux, dialog O aplikaci a společná metadata verze.
-- Licence GPL-3.0-only pro vlastní kód, inventář licencí závislostí a česká uživatelská příručka.
+- Nexus FM identity, Windows and Linux icons, About dialog and shared version metadata.
+- GPL-3.0-only for original code, dependency license inventory and Czech user guide.
 
-Starší změny tato historie zpětně nerozepisuje.
+This history does not retrospectively detail older changes.

@@ -108,9 +108,10 @@ impl App {
                         Ok(false) => (),
                         Ok(true) => {
                             app.failed = true;
-                            app.status =
-                                "Některé složky nejsou dostupné. Ostatní záložky byly obnoveny."
-                                    .into()
+                            app.status = crate::i18n::text(
+                                "Některé složky nejsou dostupné. Ostatní záložky byly obnoveny.",
+                            )
+                            .into()
                         }
                         Err(_) => warning = true,
                     },
@@ -121,10 +122,16 @@ impl App {
         }
         if warning {
             app.failed = true;
-            app.status =
-                "Část nastavení nebo relace nebyla dostupná. Používám náhradní hodnoty.".into()
+            app.status = crate::i18n::text(
+                "Část nastavení nebo relace nebyla dostupná. Používám náhradní hodnoty.",
+            )
+            .into()
         } else if let Some(backup) = backup {
-            app.status = format!("Konfigurace převedena. Záloha: {}", backup.display());
+            app.status = crate::i18n::format!(
+                "Konfigurace převedena. Záloha: {}",
+                "Configuration migrated. Backup: {}",
+                backup.display()
+            );
         }
         #[cfg(not(test))]
         if app.prefs.update_notifications {

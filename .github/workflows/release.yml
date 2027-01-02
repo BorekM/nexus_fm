@@ -21,6 +21,7 @@ jobs:
         run: |
           version=$(python3 scripts/prepare-release.py --print-version)
           if [ "$EVENT" = push ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          python3 scripts/prepare-version.py --check "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
   quality:
     needs: validate

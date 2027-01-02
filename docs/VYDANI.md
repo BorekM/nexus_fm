@@ -1,23 +1,48 @@
 # Sestavení a vydání Nexus FM
 
-Zdrojové vydání musí obsahovat `Cargo.toml`, `Cargo.lock`, `build.rs`, `src/`, `assets/`, `scripts/`, `packaging/`, `.cargo/`, testy, dokumentaci, `LICENSE` a `notices/`. Základní postup sestavení je v [README](../README.md).
+[English](RELEASING.md) | **Čeština**
+
+Zdrojové vydání musí obsahovat `Cargo.toml`, `Cargo.lock`, `build.rs`, `src/`, `assets/`, `scripts/`, `packaging/`, `.cargo/`, testy, dokumentaci, `LICENSE` a `notices/`. Základní postup sestavení je v [README](../README.cs.md).
 
 ## Kontrola změn
 
-Verze 0.9.6 přidává [společný workflow vydání a pravidla aktualizací](AKTUALIZACE.md). Každé vydání musí mít vlastní oddíl `## [VERZE]` v [CHANGELOG](../CHANGELOG.md); text tohoto oddílu se použije jako poznámky vydání. Zdrojové i binární balíčky přibalují CHANGELOG.
+Verze 0.9.6 přidává [společný workflow vydání a pravidla aktualizací](AKTUALIZACE.md). Každé vydání musí mít vlastní oddíl `## [VERZE]` v [CHANGELOG](../CHANGELOG.cs.md); text tohoto oddílu se použije jako poznámky vydání. Zdrojové i binární balíčky přibalují CHANGELOG.
 
-Verzi změň v `Cargo.toml`, obnov `Cargo.lock` přes `cargo check` a aktualizuj titulek a popis vydání v README. Potom zkontroluj změny závislostí a obnov licenční inventář příkazem `python3 scripts/audit-licenses.py --write`. Je potřeba i při samotné změně verze aplikace: inventář ukládá SHA-256 celého `Cargo.lock`. Společně commitni `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md`, aktualizovanou dokumentaci a `notices/dependencies.json`, případně změněné `notices/crates.txt`. Tag vytvoř až na commitu, který prošel níže uvedenými kontrolami. Kód i Windows prostředky přebírají verzi automaticky. Při změně SVG obnov ikony příkazem `sh scripts/generate-icons.sh` (ImageMagick 7), prohlédni 16px i 256px variantu a ulož všechny výstupy do zdrojů.
+Novou verzi připrav jedním příkazem (Python 3 a Cargo, bez dalších Python balíčků):
+
+```sh
+python3 scripts/prepare-version.py 0.9.9 --notes "- Changes in the new release." --notes-cs "- Popis změn nového vydání."
+```
+
+Skript nastaví verzi v `Cargo.toml` a titulku README, doplní oddíl CHANGELOG z `--notes`, obnoví `Cargo.lock` přes Cargo metadata a automaticky obnoví i ověří licenční inventář. Použije stávající uzamčené verze závislostí; neprovádí hromadný `cargo update`. Pokud už máš pro tuto verzi napsaný CHANGELOG, vynech odpovídající volbu `--notes` nebo `--notes-cs`. Při jeho uvedení se text daného oddílu nahradí. Starší oddíly a historická čísla verzí v dokumentaci zůstávají zachovaná.
+
+Po ruční změně `Cargo.toml` nebo závislostí můžeš stejné soubory synchronizovat bez zvýšení verze:
+
+```sh
+python3 scripts/prepare-version.py
+# Po stažení závislostí lze přípravu provést i bez sítě:
+python3 scripts/prepare-version.py --offline
+# Rychlá kontrola verze, lockfilu, hashe inventáře, CHANGELOG a titulku README:
+python3 scripts/prepare-version.py --check
+```
+
+Příprava obnovuje inventář i při samotné změně verze aplikace, protože obsahuje SHA-256 celého `Cargo.lock`. Zachovává kontrolu schválených licenčních výrazů a pokrytí notices; neznámá licence nebo chybějící licenční text přípravu zastaví. Při chybě se spravované soubory vrátí do původního stavu. Rychlá kontrola `--check` nic nemění, nepotřebuje síť a běží také na začátku CI; úplná kontrola závislostí a licencí zůstává součástí přípravy a následných CI testů.
+
+Projdi diff v `Cargo.toml`, `Cargo.lock`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `README.md`, `README.cs.md`, `notices/dependencies.json` a případně `notices/crates.txt`. Skript nevytváří commit ani tag a nic neposílá na GitHub. Společně commitni připravené soubory a tag vytvoř až na commitu, který prošel níže uvedenými kontrolami. Kód i Windows prostředky přebírají verzi automaticky. Při změně SVG obnov ikony příkazem `sh scripts/generate-icons.sh` (ImageMagick 7), prohlédni 16px i 256px variantu a ulož všechny výstupy do zdrojů.
 
 ```sh
 cargo fmt --check
 cargo test --locked
 cargo test --locked --no-default-features
+python3 scripts/prepare-version.py --check
 python3 scripts/audit-licenses.py --check
+python3 tests/version.py
 python3 tests/release.py
+python3 tests/documentation.py
 cargo build --release --locked
 ```
 
-Na Linuxu ještě spusť `python3 tests/terminal.py`, `python3 tests/session.py` a `python3 tests/association.py`. Když se změní `Cargo.lock`, obnov po kontrole licencí inventář přes `python3 scripts/audit-licenses.py --write` a znovu spusť kontrolu.
+Na Linuxu ještě spusť `python3 tests/terminal.py`, `python3 tests/session.py` a `python3 tests/association.py` i `python3 tests/language.py`. Když se změní `Cargo.lock`, obnov po kontrole licencí inventář přes `python3 scripts/audit-licenses.py --write` a znovu spusť kontrolu.
 
 ## Windows
 
@@ -70,7 +95,7 @@ Workflow `Release Windows and Linux` při ručním běhu připraví pouze úpln�
 
 Do GitHub Release se přikládá pouze obsah `dist/release-public/`: Windows instalátor, Linux DEB, RPM, AppImage a TAR.GZ, zdrojové archivy ZIP a TAR.GZ a `SHA256SUMS`. Veřejné součty zahrnují přesně těchto sedm balíčků. Export ověřuje úplnost seznamu včetně obou zdrojových archivů a shodu velikostí i součtů s manifestem sestavení. Interní JSON soubory a `RELEASE-NOTES.md` zůstávají v úplném CI artifactu `NexusFM-release`; soubor s poznámkami se použije pouze jako text popisu vydání.
 
-Vedle `NFM` nebo `NFM.exe` přibal `README.md`, `docs/`, `LICENSE`, celé `notices/` a platformní ikony. Zkontroluj oznámení standardní knihovny podle **skutečně použitého Rust toolchainu**: zdroj je v jeho `share/doc/rust/COPYRIGHT-library.html`. MinGW texty platí pro příslušný toolchain; při distribuci runtime DLL doplň jejich konkrétní oznámení. MSVC sestavení nevydávej s tvrzením, že obsahuje MinGW runtime.
+Vedle `NFM` nebo `NFM.exe` přibal `README.md`, `README.cs.md`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `docs/`, `LICENSE`, celé `notices/` a platformní ikony. Zkontroluj oznámení standardní knihovny podle **skutečně použitého Rust toolchainu**: zdroj je v jeho `share/doc/rust/COPYRIGHT-library.html`. MinGW texty platí pro příslušný toolchain; při distribuci runtime DLL doplň jejich konkrétní oznámení. MSVC sestavení nevydávej s tvrzením, že obsahuje MinGW runtime.
 
 Ke stažení binárního balíčku nabídni ze stejného místa také archiv odpovídajících zdrojů včetně použitých závislostí, licencí a skriptů pro sestavení. Závislosti lze připravit příkazem `cargo vendor --locked vendor` a konfigurací zdrojů, kterou příkaz vypíše. Konfiguraci připoj k `.cargo/config.toml` ve **zdrojovém balíčku**; zachovej jeho dosavadní nastavení. Z takto připravené kopie ověř `cargo build --release --locked --offline`.
 

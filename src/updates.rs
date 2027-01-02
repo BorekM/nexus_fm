@@ -40,10 +40,16 @@ impl Release {
     }
     pub fn message(&self) -> String {
         if self.newer() {
-            format!("Je dostupný Nexus FM {}. {}", self.version, self.url())
+            crate::i18n::format!(
+                "Je dostupný Nexus FM {}. {}",
+                "Nexus FM {} is available. {}",
+                self.version,
+                self.url()
+            )
         } else {
-            format!(
+            crate::i18n::format!(
                 "Nexus FM {} je aktuální. Poslední stabilní vydání: {}.",
+                "Nexus FM {} is up to date. Latest stable release: {}.",
                 identity::VERSION,
                 self.version
             )
@@ -51,22 +57,31 @@ impl Release {
     }
 }
 fn stable_version(text: &str) -> io::Result<Version> {
-    let v = Version::parse(text).map_err(|_| error("Neplatná verze vydání."))?;
+    let v = Version::parse(text).map_err(|_| error(crate::i18n::text("Neplatná verze vydání.")))?;
     if !v.pre.is_empty() || !v.build.is_empty() {
-        return Err(error("Je vyžadováno stabilní vydání major.minor.patch."));
+        return Err(error(crate::i18n::text(
+            "Je vyžadováno stabilní vydání major.minor.patch.",
+        )));
     }
     Ok(v)
 }
 fn parse_release(text: &str) -> io::Result<Release> {
-    let data: ApiRelease = serde_json::from_str(text)
-        .map_err(|_| error("Server vrátil neplatné informace o vydání."))?;
+    let data: ApiRelease = serde_json::from_str(text).map_err(|_| {
+        error(crate::i18n::text(
+            "Server vrátil neplatné informace o vydání.",
+        ))
+    })?;
     if data.draft || data.prerelease || data.assets.len() > 128 {
-        return Err(error("Vydání není veřejná stabilní verze."));
+        return Err(error(crate::i18n::text(
+            "Vydání není veřejná stabilní verze.",
+        )));
     }
     let version = stable_version(data.tag_name.strip_prefix('v').unwrap_or(""))?;
     let mut names = std::collections::HashSet::new();
     if data.assets.iter().any(|a| !names.insert(&a.name)) {
-        return Err(error("Vydání obsahuje duplicitní soubory."));
+        return Err(error(crate::i18n::text(
+            "Vydání obsahuje duplicitní soubory.",
+        )));
     }
     Ok(Release {
         version,
@@ -95,23 +110,27 @@ pub fn fetch(version: Option<&Version>) -> io::Result<Release> {
         .header("X-GitHub-Api-Version", "2022-11-28")
         .call()
         .map_err(|e| match e {
-            ureq::Error::StatusCode(404) => error("Zveřejněné vydání nebylo nalezeno."),
-            ureq::Error::StatusCode(403 | 429) => {
-                error("GitHub dočasně omezil počet kontrol. Zkus to později.")
+            ureq::Error::StatusCode(404) => {
+                error(crate::i18n::text("Zveřejněné vydání nebylo nalezeno."))
             }
-            _ => error(
+            ureq::Error::StatusCode(403 | 429) => error(crate::i18n::text(
+                "GitHub dočasně omezil počet kontrol. Zkus to později.",
+            )),
+            _ => error(crate::i18n::text(
                 "Kontrola vydání selhala. Zkontroluj připojení, certifikáty a zkus to později.",
-            ),
+            )),
         })?;
     let body = response
         .body_mut()
         .with_config()
         .limit(512 * 1024)
         .read_to_string()
-        .map_err(|_| error("Informace o vydání nelze přečíst."))?;
+        .map_err(|_| error(crate::i18n::text("Informace o vydání nelze přečíst.")))?;
     let release = parse_release(&body)?;
     if version.is_some_and(|v| v != &release.version) {
-        return Err(error("Verze odpovědi nesouhlasí s požadovaným vydáním."));
+        return Err(error(crate::i18n::text(
+            "Verze odpovědi nesouhlasí s požadovaným vydáním.",
+        )));
     }
     Ok(release)
 }
@@ -134,7 +153,9 @@ pub fn asset_version(name: &str) -> io::Result<Version> {
             return stable_version(v);
         }
     }
-    Err(error("Neznámý název distribučního souboru Nexus FM."))
+    Err(error(crate::i18n::text(
+        "Neznámý název distribučního souboru Nexus FM.",
+    )))
 }
 pub fn hash_file(path: &Path) -> io::Result<(u64, String)> {
     let mut file = crate::files::open_regular(path)?;
@@ -154,24 +175,32 @@ pub fn hash_file(path: &Path) -> io::Result<(u64, String)> {
 fn verify_asset(path: &Path, release: &Release) -> io::Result<()> {
     let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
     if asset_version(name)? != release.version {
-        return Err(error("Soubor nepatří k tomuto vydání."));
+        return Err(error(crate::i18n::text("Soubor nepatří k tomuto vydání.")));
     }
     let asset = release
         .assets
         .iter()
         .find(|a| a.name == name)
-        .ok_or_else(|| error("Soubor nebyl nalezen mezi přílohami vydání."))?;
+        .ok_or_else(|| {
+            error(crate::i18n::text(
+                "Soubor nebyl nalezen mezi přílohami vydání.",
+            ))
+        })?;
     let digest = asset
         .digest
         .as_deref()
         .and_then(|s| s.strip_prefix("sha256:"))
         .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
-        .ok_or_else(|| error("GitHub neposkytl SHA-256 součet. Soubor nebyl ověřen."))?;
+        .ok_or_else(|| {
+            error(crate::i18n::text(
+                "GitHub neposkytl SHA-256 součet. Soubor nebyl ověřen.",
+            ))
+        })?;
     let (size, actual) = hash_file(path)?;
     if size != asset.size || !actual.eq_ignore_ascii_case(digest) {
-        return Err(error(
+        return Err(error(crate::i18n::text(
             "Kontrola integrity SELHALA. Soubor nepoužívej a stáhni ho znovu.",
-        ));
+        )));
     }
     Ok(())
 }
@@ -193,7 +222,7 @@ impl Default for State {
     fn default() -> Self {
         Self {
             task: None,
-            message: "Dosud nekontrolováno".into(),
+            message: crate::i18n::text("Dosud nekontrolováno").into(),
             latest: None,
             notify: false,
             notice: None,
@@ -220,7 +249,7 @@ impl State {
         self.task = Some(receiver);
         self.notify = notify;
         self.failed = false;
-        self.message = "Kontroluji dostupnost nové verze…".into();
+        self.message = crate::i18n::text("Kontroluji dostupnost nové verze…").into();
         std::thread::spawn(move || {
             let _ = sender.send(check());
         });
@@ -232,7 +261,7 @@ impl State {
         let result = match task.try_recv() {
             Ok(result) => result,
             Err(mpsc::TryRecvError::Empty) => return false,
-            Err(_) => Err("Kontrola aktualizace byla přerušena.".into()),
+            Err(_) => Err(crate::i18n::text("Kontrola aktualizace byla přerušena.").into()),
         };
         self.task = None;
         match result {

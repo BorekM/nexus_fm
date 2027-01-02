@@ -71,11 +71,11 @@ impl App {
     // The same ordered destinations drive mouse hit testing, drawing and keyboard navigation.
     pub fn locations(&self) -> Vec<Location<'_>> {
         let mut result = Vec::new();
-        let quick = "RYCHLÝ PŘÍSTUP";
+        let quick = crate::i18n::text("RYCHLÝ PŘÍSTUP");
         for (name, icon, path) in &self.nav.places {
             result.push(Location {
                 group: quick,
-                name: name.to_string(),
+                name: crate::i18n::text(name).to_string(),
                 icon,
                 path: Some(path),
                 space: None,
@@ -83,30 +83,30 @@ impl App {
         }
         result.push(Location {
             group: quick,
-            name: "Oblíbené".into(),
+            name: crate::i18n::text("Oblíbené").into(),
             icon: "star",
             path: None,
             space: None,
         });
         result.push(Location {
             group: quick,
-            name: "Místní koš".into(),
+            name: crate::i18n::text("Místní koš").into(),
             icon: "trash-2",
             path: None,
             space: None,
         });
         for (dir, space) in &self.nav.disks {
             result.push(Location {
-                group: "ÚLOŽIŠTĚ",
-                name: format!("Disk {}", dir.display()),
+                group: crate::i18n::text("ÚLOŽIŠTĚ"),
+                name: crate::i18n::format!("Disk {}", "Drive {}", dir.display()),
                 icon: "hard-drive",
                 path: Some(dir),
                 space: *space,
             })
         }
         for (group, icon, dirs) in [
-            ("OBLÍBENÉ", "star", &self.bookmarks),
-            ("NEDÁVNÉ", "history", &self.recent),
+            (crate::i18n::text("OBLÍBENÉ"), "star", &self.bookmarks),
+            (crate::i18n::text("NEDÁVNÉ"), "history", &self.recent),
         ] {
             for dir in dirs {
                 result.push(Location {
@@ -128,7 +128,7 @@ impl App {
         let list = self.locations();
         let dest = list
             .get(i)
-            .ok_or_else(|| files::error("Umístění není dostupné."))?;
+            .ok_or_else(|| files::error(crate::i18n::text("Umístění není dostupné.")))?;
         let path = match dest.path {
             Some(p) => Some(p.to_owned()),
             None if dest.icon == "trash-2" => Some(files::trash_location(&self.pane().path)),
@@ -168,7 +168,7 @@ impl App {
             _ => i,
         };
         self.nav.focus = Some(next);
-        self.status = "↑ ↓ vybrat   ·   Enter otevřít   ·   Esc zpět".into();
+        self.status = crate::i18n::text("↑ ↓ vybrat   ·   Enter otevřít   ·   Esc zpět").into();
         Ok(())
     }
 }

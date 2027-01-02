@@ -68,7 +68,9 @@ impl Photos {
         big: bool,
     ) -> Option<TextureHandle> {
         while let Ok((key, value)) = self.rx.try_recv() {
-            let tex = value.map(|img| ctx.load_texture("Náhled", img, eg::TextureOptions::LINEAR));
+            let tex = value.map(|img| {
+                ctx.load_texture(crate::i18n::text("Náhled"), img, eg::TextureOptions::LINEAR)
+            });
             self.cache.insert(key, tex);
         }
         let id = (path, modified, big);

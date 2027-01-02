@@ -1,53 +1,57 @@
-# Licence a kontrola závislostí
+# Licenses and dependency checks
 
-Vlastní kód, dokumentace a nová značka Nexus FM jsou pod **GPL-3.0-only**. Copyright (C) 2026–2027 přispěvatelé Nexus FM. Úplný nezměněný text GPL verze 3 je v [LICENSE](../LICENSE). Zvolen je pouze GPL verze 3, nikoliv automaticky novější verze. [Identifikátor SPDX](https://spdx.org/licenses/GPL-3.0-only.html) rozlišuje tyto dvě volby.
+**English** | [Čeština](README.cs.md)
 
-Program lze šířit a upravovat za podmínek této licence a je poskytován bez záruky. Při vydávání binárního balíčku zpřístupni také odpovídající zdroje a postup sestavení. Konkrétní podmínky distribuce stanoví zejména oddíl 6 GPL; postup projektu je v [dokumentu o vydání](../docs/VYDANI.md).
+Original code, documentation and the new Nexus FM branding are under **GPL-3.0-only**. Copyright (C) 2026–2027 Nexus FM contributors. The complete, unmodified GPL version 3 text is in [LICENSE](../LICENSE). The choice is GPL version 3 only, rather than automatically including later versions. The [SPDX identifier](https://spdx.org/licenses/GPL-3.0-only.html) distinguishes these options.
 
-## Rozsah kontroly pro 0.9.6
+The program may be redistributed and modified under this license and comes without warranty. When distributing binaries, also provide corresponding sources and build instructions. Distribution terms are set out particularly in GPL section 6; see the project's [release procedure](../docs/RELEASING.md).
 
-Inventář [dependencies.json](dependencies.json) zachycuje **232 různých kombinací knihovny a verze** v zapnutém stromu běžných a sestavovacích závislostí:
+## Scope of the 0.9.6 review
 
-| Sestavení s výchozími funkcemi | Počet knihoven |
+The [dependencies.json](dependencies.json) inventory records **232 distinct library/version combinations** in the enabled normal and build dependency trees:
+
+| Build with default features | Libraries |
 | --- | ---: |
 | Linux x86-64, GNU | 179 |
 | Windows x86-64, MSVC | 150 |
 | Windows x86-64, GNU | 151 |
 
-Každý záznam obsahuje verzi, deklarovaný licenční výraz a cílové platformy. Inventář obsahuje otisk `Cargo.lock`. Výchozí sestavení zahrnuje i knihovny terminálové varianty bez výchozích funkcí. Nezapnuté volitelné knihovny a platformy Android, macOS nebo web nejsou předmětem tohoto přehledu. Samotné `cargo metadata` je obsahuje i při filtrování platformy; skript proto výsledek omezuje podle skutečného `cargo tree`.
+Each record includes the version, declared license expression and target platforms. The inventory includes a `Cargo.lock` fingerprint. Default builds also include the libraries used by terminal builds without default features. Disabled optional libraries and Android, macOS and web platforms are outside this overview. `cargo metadata` includes them even with platform filtering, so the script restricts results using the actual `cargo tree`.
 
-U kontrolovaného stromu nebyla nalezena chybějící deklarace licence ani neznámý výraz mimo seznam zkontrolovaných licencí. Závislosti používají permisivní licence a samostatné licence fontů. Původní přehled pokrýval aktivní Linux; pro Windows MSVC byl doplněn balíček `windows_x86_64_msvc 0.52.6`. Toto je kontrola deklarací a pokrytí přibalenými notices, nikoliv právní certifikace nebo kontrola zranitelností.
+No missing license declarations or unknown expressions outside the reviewed list were found in the checked tree. Dependencies use permissive licenses and separate font licenses. The original overview covered active Linux dependencies; `windows_x86_64_msvc 0.52.6` was added for Windows MSVC. This checks declarations and bundled notice coverage; it is not legal certification or a vulnerability audit.
 
-## Přibalené texty a povinnosti
+## Included texts and obligations
 
-| Materiál | Text / poznámka |
+| Material | Text / note |
 | --- | --- |
-| Rust knihovny | `crates.txt`, zachovat licenční a autorská oznámení |
-| Font Lucide v `assets/lucide.ttf` | `Lucide.txt`, ISC a informace o původu Feather |
-| Výchozí fonty egui | Sekce `epaint_default_fonts` v `crates.txt`: Hack a Bitstream Vera, Noto Emoji pod OFL-1.1, Ubuntu pod Ubuntu-font-1.0, emoji-icon-font pod MIT |
-| Unicode data | `Unicode-3.0` a kombinované výrazy v `crates.txt` |
-| Standardní knihovna Rust | `COPYRIGHT-library.html`, původ zaznamenává `RUST-TOOLCHAIN.txt`; při vydání ověřit podle použitého toolchainu |
-| Runtime sestavení MinGW | `mingw.txt`, `gcc-mingw.txt`; posuzovat podle skutečně použitého linkeru a přibalených DLL |
-| Windows instalátor a odinstalátor | Inno Setup 7.1.1, vlastní licence v `InnoSetup.txt`; nejde o Cargo závislost |
-| AppImage runtime | `AppImage-runtime.txt`, verze a otisk v `packaging/linux/tools.json` |
-| Přibalené knihovny přenosného Linuxu | `linux-libraries/*.txt` a `manifest.json` v notices výsledného AppImage/TAR.GZ; nejde o Cargo závislosti |
+| Rust libraries | `crates.txt`; preserve license and copyright notices |
+| Lucide font in `assets/lucide.ttf` | `Lucide.txt`, ISC and Feather attribution |
+| Default egui fonts | `epaint_default_fonts` section in `crates.txt`: Hack and Bitstream Vera, Noto Emoji under OFL-1.1, Ubuntu under Ubuntu-font-1.0, emoji-icon-font under MIT |
+| Unicode data | `Unicode-3.0` and combined expressions in `crates.txt` |
+| Rust standard library | `COPYRIGHT-library.html`, provenance in `RUST-TOOLCHAIN.txt`; verify against the actual release toolchain |
+| MinGW build runtime | `mingw.txt`, `gcc-mingw.txt`; assess against the actual linker and bundled DLLs |
+| Windows installer and uninstaller | Inno Setup 7.1.1, separate license in `InnoSetup.txt`; not a Cargo dependency |
+| AppImage runtime | `AppImage-runtime.txt`, version and fingerprint in `packaging/linux/tools.json` |
+| Bundled portable Linux libraries | `linux-libraries/*.txt` and `manifest.json` in the resulting AppImage/TAR.GZ notices; not Cargo dependencies |
 
-Fonty se nepřelicencovávají na GPL: jejich vlastní licence zůstávají zachované. U výrazů `A OR B` lze zvolit jednu alternativu, u `A AND B` platí obě části. Starší zápis `MIT/Apache-2.0` je v inventáři zachován podle upstream metadat. U Apache-2.0 zachovej také případné soubory NOTICE. Přehled v `crates.txt` může obsahovat i původní nadbytečné záznamy; to neznamená, že jsou tyto knihovny vloženy do programu.
+Fonts are not relicensed under GPL; their own licenses remain. For `A OR B`, one alternative may be chosen; `A AND B` requires both. The older `MIT/Apache-2.0` notation is preserved from upstream metadata. Preserve any NOTICE files for Apache-2.0 as well. `crates.txt` may retain redundant original records; their presence does not mean those libraries are embedded in the program.
 
-## Opakování kontroly
+## Repeating the check
 
-Python 3 a Cargo, bez dalších Python balíčků:
+Python 3 and Cargo, with no additional Python packages:
 
 ```sh
 python3 scripts/audit-licenses.py --check
-# Po stažení potřebných balíčků lze pracovat bez sítě:
+# Once required packages are downloaded, work offline:
 python3 scripts/audit-licenses.py --check --offline
 ```
 
-Kontrola běží také v CI. Nová verze závislosti, změna stromu nebo `Cargo.lock` vyžaduje obnovu inventáře. Nový licenční výraz vyžaduje ruční posouzení a úpravu seznamu `REVIEWED` ve skriptu. Po kontrole upstream licencí spusť:
+This also runs in CI. A dependency version, tree or `Cargo.lock` change requires refreshing the inventory. A new license expression requires manual review and an update to `REVIEWED` in the script. After reviewing upstream licenses, run:
 
 ```sh
 python3 scripts/audit-licenses.py --write
 ```
 
-Příkaz obnoví inventář a u chybějících záznamů připojí nalezené upstream soubory LICENSE / COPYING / COPYRIGHT / NOTICE. Existující texty neodstraňuje. Pokud zdrojový balíček licenční text neobsahuje, zastaví se a vyžádá ruční doplnění. Před vydáním projdi diff a aktualizuj tento přehled při změně počtů nebo podmínek.
+Release preparation automatically performs both refresh and verification with `python3 scripts/prepare-version.py VERSION --notes "- Changes." --notes-cs "- Popis změn."`. Without a version, it synchronizes current files. The inventory hashes all of `Cargo.lock`, so even an application-only version bump requires refreshing it. See the [release guide](../docs/RELEASING.md).
+
+The command refreshes the inventory and appends upstream LICENSE / COPYING / COPYRIGHT / NOTICE files for missing entries. Existing texts are not removed. If a source package lacks a license text, it stops and requests manual addition. Before release, review the diff and update this overview when counts or terms change. Original third-party legal texts remain unchanged in both documentation languages.

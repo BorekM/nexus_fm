@@ -1,5 +1,7 @@
 # Instalátor Nexus FM pro Windows
 
+[English](WINDOWS-INSTALLER.md) | **Čeština**
+
 ## Instalace a aktualizace
 
 Spusť `NexusFM-0.9.6-windows-x64-setup.exe` na Windows 10 nebo 11, x64. Průvodce nabídne češtinu a angličtinu, zobrazí licenci a dovolí vybrat instalační adresář. Výchozí umístění je `%LOCALAPPDATA%\Programs\Nexus FM`. Vybraný adresář musí být zapisovatelný tvým účtem. Instalátor nežádá zvýšení oprávnění a používá pouze nastavení aktuálního uživatele.

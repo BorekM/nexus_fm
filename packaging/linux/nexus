@@ -3,17 +3,42 @@
 set -eu
 launcher=$(readlink -f -- "$0")
 prefix=$(dirname -- "$(dirname -- "$launcher")")
+binary="$prefix/lib/nexus-fm/NFM"
+language=
+language_given=0
+case "${1-}" in
+    --lang)
+        if [ "$#" -lt 2 ]; then exec "$binary" "$@"; fi
+        language=$2
+        language_given=1
+        shift 2
+        ;;
+    --lang=*) language=${1#--lang=}; language_given=1; shift ;;
+esac
+# Let the application produce the same validation message for invalid languages.
+if [ "$language_given" = 1 ]; then
+    case "$language" in
+        en|cs) ;;
+        *) exec "$binary" --lang "$language" "$@" ;;
+    esac
+fi
 case "${1-}" in
     --help|-h)
-        "$prefix/lib/nexus-fm/NFM" "$@"
-        printf '\nLinux: nexus --integrate [--thunar] | --unintegrate | --open-here CESTA_NEBO_FILE_URI\n'
+        if [ -n "$language" ]; then
+            "$binary" --lang "$language" "$@"
+        else
+            "$binary" "$@"
+        fi
+        printf '\nLinux: nexus --integrate [--thunar] | --unintegrate | --open-here PATH_OR_FILE_URI\n'
         exit 0
         ;;
     --integrate|--unintegrate|--open-here|--nautilus)
         action=$1
         shift
+        if [ -n "$language" ]; then set -- --lang "$language" "$@"; fi
         exec python3 "$prefix/share/nexus-fm/integrate.py" "$action" \
             --launcher "${APPIMAGE:-$launcher}" --prefix "$prefix" "$@"
         ;;
 esac
-exec "$prefix/lib/nexus-fm/NFM" "$@"
+if [ -n "$language" ]; then exec "$binary" --lang "$language" "$@"; fi
+exec "$binary" "$@"

@@ -47,7 +47,9 @@ fn private_dir(path: &Path) -> io::Result<()> {
             if m.is_dir() && !m.file_type().is_symlink() {
                 Ok(())
             } else {
-                Err(error("Složka konfigurace nebo záloh není běžný adresář."))
+                Err(error(crate::i18n::text(
+                    "Složka konfigurace nebo záloh není běžný adresář.",
+                )))
             }
         }
         result => result,
@@ -60,7 +62,7 @@ fn lock(dir: &Path) -> io::Result<File> {
     private_dir(dir)?;
     let path = dir.join(LOCK);
     if fs::symlink_metadata(&path).is_ok_and(|m| !m.is_file() || m.file_type().is_symlink()) {
-        return Err(error("Neplatný zámek konfigurace."));
+        return Err(error(crate::i18n::text("Neplatný zámek konfigurace.")));
     }
     let mut options = OpenOptions::new();
     options.read(true).write(true).create(true).truncate(false);
@@ -72,8 +74,11 @@ fn lock(dir: &Path) -> io::Result<File> {
             .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);
     }
     let file = options.open(path)?;
-    file.try_lock_exclusive()
-        .map_err(|_| error("Konfiguraci právě zálohuje nebo převádí jiné okno. Zkus to znovu."))?;
+    file.try_lock_exclusive().map_err(|_| {
+        error(crate::i18n::text(
+            "Konfiguraci právě zálohuje nebo převádí jiné okno. Zkus to znovu.",
+        ))
+    })?;
     Ok(file)
 }
 
@@ -86,7 +91,9 @@ fn copy_tree(
     budget: &mut Budget,
 ) -> io::Result<()> {
     if depth > 16 {
-        return Err(error("Konfigurace má příliš mnoho vnořených složek."));
+        return Err(error(crate::i18n::text(
+            "Konfigurace má příliš mnoho vnořených složek.",
+        )));
     }
     for item in fs::read_dir(source)? {
         let item = item?;
@@ -95,17 +102,17 @@ fn copy_tree(
         }
         budget.nodes += 1;
         if budget.nodes > 4096 {
-            return Err(error(
+            return Err(error(crate::i18n::text(
                 "Konfigurace obsahuje příliš mnoho položek pro zálohu.",
-            ));
+            )));
         }
         let path = item.path();
         let dest = target.join(item.file_name());
         let m = fs::symlink_metadata(&path)?;
         if m.file_type().is_symlink() || !(m.is_file() || m.is_dir()) {
-            return Err(error(
+            return Err(error(crate::i18n::text(
                 "Záloha konfigurace odmítla odkaz nebo zvláštní soubor.",
-            ));
+            )));
         }
         if m.is_dir() {
             private_dir(&dest)?;
@@ -113,9 +120,9 @@ fn copy_tree(
             continue;
         }
         if entries.len() >= MAX_FILES || m.len() > MAX_BYTES.saturating_sub(budget.bytes) {
-            return Err(error(
+            return Err(error(crate::i18n::text(
                 "Konfigurace překročila limit zálohy: 2048 souborů / 64 MiB.",
-            ));
+            )));
         }
         let mut input = crate::files::open_regular(&path)?;
         let mut options = OpenOptions::new();
@@ -131,15 +138,17 @@ fn copy_tree(
             &mut output,
         )?;
         if bytes != m.len() {
-            return Err(error("Konfigurace se během zálohy změnila."));
+            return Err(error(crate::i18n::text(
+                "Konfigurace se během zálohy změnila.",
+            )));
         }
         output.flush()?;
         output.sync_all()?;
         let (size, sha256) = crate::updates::hash_file(&dest)?;
         if crate::updates::hash_file(&path)? != (size, sha256.clone()) {
-            return Err(error(
+            return Err(error(crate::i18n::text(
                 "Konfigurace se během zálohy změnila. Zavři ostatní okna a zkus to znovu.",
-            ));
+            )));
         }
         budget.bytes += bytes;
         let relative = path.strip_prefix(root).map_err(|_| storage::invalid())?;
@@ -200,7 +209,7 @@ pub fn prepare(dir: &Path) -> io::Result<Option<PathBuf>> {
         let old = Version::parse(&previous.version).map_err(|_| storage::invalid())?;
         let current = Version::parse(identity::VERSION).map_err(|_| storage::invalid())?;
         if previous.schema == 0 || previous.schema > SCHEMA || old > current {
-            return Err(error("Konfigurace pochází z novější verze. Použij odpovídající Nexus FM nebo obnov zálohu do jiné složky."));
+            return Err(error(crate::i18n::text("Konfigurace pochází z novější verze. Použij odpovídající Nexus FM nebo obnov zálohu do jiné složky.")));
         }
         if previous.schema == SCHEMA && old == current {
             return Ok(None);

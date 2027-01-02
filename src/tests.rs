@@ -9,6 +9,7 @@ use std::{
 pub(crate) struct Fixture(pub PathBuf);
 impl Fixture {
     pub fn new() -> Self {
+        crate::i18n::set(crate::i18n::Language::Czech);
         static NEXT: AtomicUsize = AtomicUsize::new(0);
         let path = std::env::temp_dir().join(format!(
             "NFM-test-{}-{}",

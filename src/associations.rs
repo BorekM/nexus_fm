@@ -18,7 +18,7 @@ impl Store {
         let mut p = self
             .0
             .as_ref()
-            .ok_or_else(|| error("Chybí složka nastavení."))?
+            .ok_or_else(|| error(crate::i18n::text("Chybí složka nastavení.")))?
             .join("associations");
         // Even a colon or slash in a key can never become a path component.
         let key: String = ext.as_bytes().iter().map(|b| format!("{b:02x}")).collect();
@@ -37,7 +37,11 @@ impl Store {
             Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
             r => r?,
         };
-        let invalid = || error("Neplatné přiřazení programu. Použij Otevřít v…");
+        let invalid = || {
+            error(crate::i18n::text(
+                "Neplatné přiřazení programu. Použij Otevřít v…",
+            ))
+        };
         let (kind, id) = raw.split_once('\n').ok_or_else(invalid)?;
         if id.is_empty() || id.contains('\0') {
             return Err(invalid());
@@ -61,7 +65,7 @@ impl Store {
             #[cfg(windows)]
             Program::Handler(id) => ("shell", Some(id.as_str())),
         };
-        let id = id.ok_or_else(|| error("Název programu nelze uložit."))?;
+        let id = id.ok_or_else(|| error(crate::i18n::text("Název programu nelze uložit.")))?;
         let path = self.path(ext)?;
         crate::storage::write(&path, &format!("{kind}\n{id}"))
     }
@@ -113,7 +117,7 @@ impl Store {
                             .ok()
                             .flatten()
                             .map(|p| p.title())
-                            .unwrap_or_else(|| "Neplatné přiřazení".into());
+                            .unwrap_or_else(|| crate::i18n::text("Neplatné přiřazení").into());
                         items.push((ext, title));
                     }
                 }

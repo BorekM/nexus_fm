@@ -1,9 +1,9 @@
 [package]
 name = "NFM"
-version = "0.9.8"
+version = "0.9.9"
 edition = "2021"
 rust-version = "1.88"
-description = "Vícepanelový správce souborů Nexus FM pro Windows a Linux"
+description = "Nexus FM multi-panel file manager for Windows and Linux"
 authors = ["Nexus FM contributors"]
 license = "GPL-3.0-only"
 readme = "README.md"

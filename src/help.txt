@@ -82,7 +82,7 @@ NASTAVENÍ   F11
 Enter           Změnit nebo potvrdit
 Tab             Přejít do editoru zkratek a zpět
 Esc             Zrušit potvrzení nebo zavřít
-Obecné          Obnovit poslední relaci, výchozí složky
+Obecné          Obnovit poslední relaci, výchozí složky, Jazyk / Language
 Vzhled          Motiv, lišta, písmo a hustota v okně
 Panely          Rozložení, mřížka, řazení, sloupec data
 Aplikace        Zobrazit a zrušit uložená přiřazení
@@ -95,6 +95,8 @@ AKTUALIZACE A ZÁLOHY Z PŘÍKAZOVÉ ŘÁDKY
 --check-update           Zkontrolovat zveřejněnou stabilní verzi
 --verify-download SOUBOR Ověřit SHA-256 a velikost přes GitHub Release
 --backup-config          Vytvořit zálohu konfigurace a vypsat její cestu
+--lang en|cs             Jazyk pro toto spuštění (také --lang=cs)
+Výchozí jazyk: angličtina. F11 → Obecné → Jazyk / Language uloží volbu.
 
 NASTAVENÍ ZKRATEK   F11 a potom Tab
 Piš název akce nebo zkratku. Ctrl+U vyčistí hledání.

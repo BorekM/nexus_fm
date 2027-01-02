@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as tmp:
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH',24,100,0,0))
     before = termios.tcgetattr(slave)
-    proc = subprocess.Popen([binary, "--tui", left, right], start_new_session=True, stdin=slave, stdout=slave, stderr=slave,env=dict(os.environ,TERM="xterm-256color", XDG_CONFIG_HOME=tmp+"/config"))
+    proc = subprocess.Popen([binary, "--lang", "cs", "--tui", left, right], start_new_session=True, stdin=slave, stdout=slave, stderr=slave,env=dict(os.environ,TERM="xterm-256color", XDG_CONFIG_HOME=tmp+"/config"))
 
     def step(keys, expected):
         if keys:

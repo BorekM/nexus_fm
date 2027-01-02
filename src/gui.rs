@@ -19,7 +19,9 @@ use std::{
 
 fn logo() -> eg::IconData {
     let image = image::load_from_memory(include_bytes!("../assets/nexus-fm-256.png"))
-        .expect("Přibalená ikona Nexus FM musí být platný PNG")
+        .expect(crate::i18n::text(
+            "Přibalená ikona Nexus FM musí být platný PNG",
+        ))
         .into_rgba8();
     eg::IconData {
         width: image.width(),
@@ -44,7 +46,12 @@ pub fn run(app: App) -> io::Result<()> {
             Ok(Box::new(Desktop::new(app)))
         }),
     )
-    .map_err(|e| files::error(&format!("Okno nelze otevřít. Zkus --tui. {e}")))
+    .map_err(|e| {
+        files::error(&crate::i18n::format!(
+            "Okno nelze otevřít. Zkus --tui. {e}",
+            "Cannot open the window. Try --tui. {e}"
+        ))
+    })
 }
 fn configure(ctx: &Context) {
     let mut fonts = eg::FontDefinitions::default();
@@ -266,7 +273,12 @@ struct Desktop {
     panel_menu: bool,
     paste_seen: bool,
     reset_view: bool,
-    quick: Option<(PathBuf, Option<std::time::SystemTime>, String)>,
+    quick: Option<(
+        PathBuf,
+        Option<std::time::SystemTime>,
+        String,
+        crate::i18n::Language,
+    )>,
 }
 fn shortcut(ctx: &Context) -> Option<String> {
     ctx.input(|i| {
@@ -461,7 +473,7 @@ impl Desktop {
                             txt(
                                 ui,
                                 r(54., y + 44., w - 60., 22.),
-                                &format!("Volno  {}", size(free)),
+                                &crate::i18n::format!("Volno  {}", "Free  {}", size(free)),
                                 12.,
                                 t.muted,
                                 L,
@@ -532,7 +544,7 @@ impl Desktop {
                     ui,
                     r(left + tw - 29., cy - 12., 24., 24.),
                     "x",
-                    "Zavřít záložku",
+                    crate::i18n::text("Zavřít záložku"),
                     t.muted,
                 ) || resp.middle_clicked())
             {
@@ -543,7 +555,11 @@ impl Desktop {
             ui,
             r(x + 8. + tw * shown as f32, y + 4., 30., tabh - 5.),
             "plus",
-            &format!("Nová záložka  {}", self.app.shortcuts.label("Ctrl+T")),
+            &crate::i18n::format!(
+                "Nová záložka  {}",
+                "New tab  {}",
+                self.app.shortcuts.label("Ctrl+T")
+            ),
             t.muted,
         ) {
             cmd = Some(Run("Ctrl+T"))
@@ -553,7 +569,7 @@ impl Desktop {
             ui,
             r(x + 6., cy - 15., 30., 30.),
             "arrow-up",
-            "O úroveň výš",
+            crate::i18n::text("O úroveň výš"),
             t.ink,
         ) {
             cmd = Some(Run("Backspace"))
@@ -563,8 +579,9 @@ impl Desktop {
         let resp = hit(
             ui,
             address,
-            &format!(
+            &crate::i18n::format!(
                 "{path}\nZadat cestu · {}",
+                "{path}\nEnter path · {}",
                 self.app.shortcuts.label("Ctrl+L")
             ),
         );
@@ -594,7 +611,11 @@ impl Desktop {
             ui,
             r(end - 112., cy - 14., 28., 28.),
             "star",
-            &format!("Přepnout oblíbené  {}", self.app.shortcuts.label("Ctrl+D")),
+            &crate::i18n::format!(
+                "Přepnout oblíbené  {}",
+                "Toggle favorite  {}",
+                self.app.shortcuts.label("Ctrl+D")
+            ),
             if fav { rgb(0xe4ac48) } else { t.muted },
         ) {
             cmd = Some(Run("Ctrl+D"))
@@ -611,14 +632,14 @@ impl Desktop {
             ui,
             r(end - 76., cy - 13., 32., 26.),
             "list",
-            "Seznam",
+            crate::i18n::text("Seznam"),
             if !grid { t.ink } else { t.muted },
         );
         let grid_click = btn(
             ui,
             r(end - 44., cy - 13., 32., 26.),
             "layout-grid",
-            "Mřížka",
+            crate::i18n::text("Mřížka"),
             if grid { t.ink } else { t.muted },
         );
         if (list_click && grid) || (grid_click && !grid) {
@@ -631,15 +652,15 @@ impl Desktop {
         let sizex = if has_date { end - 214. } else { end - 101. };
         if !compact {
             for (n, title, left, width) in [
-                (0, "Název", x + 16., 91.),
-                (1, "Velikost", sizex, 87.),
-                (2, "Změněno", end - 112., 107.),
+                (0, crate::i18n::text("Název"), x + 16., 91.),
+                (1, crate::i18n::text("Velikost"), sizex, 87.),
+                (2, crate::i18n::text("Změněno"), end - 112., 107.),
             ] {
                 if (n > 0 && grid) || (n == 2 && !has_date) {
                     continue;
                 }
                 let b = r(left, head, width, barh);
-                if hit(ui, b, "Řadit").clicked() {
+                if hit(ui, b, crate::i18n::text("Řadit")).clicked() {
                     cmd = Some(Sort(n))
                 }
                 txt(ui, b, title, 13., t.muted, L);
@@ -658,7 +679,7 @@ impl Desktop {
                     ui,
                     r(end - 41., head + 2., 30., 30.),
                     "arrow-up-down",
-                    "Řazení podle názvu, velikosti nebo data",
+                    crate::i18n::text("Řazení podle názvu, velikosti nebo data"),
                     t.muted,
                 )
             {
@@ -875,7 +896,7 @@ impl Desktop {
                                                 || matches!(e.kind, Kind::File | Kind::Link);
                                             let button = eg::Button::new(label).shortcut_text(
                                                 match self.app.shortcuts.label(k) {
-                                                    "Space" => "Mezerník",
+                                                    "Space" => crate::i18n::text("Mezerník"),
                                                     other => other,
                                                 },
                                             );
@@ -903,14 +924,19 @@ impl Desktop {
         fill(ui, r(x, by, w, 1.), 0., t.line);
         let total = count - usize::from(p.items.first().is_some_and(|e| e.kind == Kind::Parent));
         let msg = if p.marked.is_empty() {
-            format!("Položky   {total}")
+            crate::i18n::format!("Položky   {total}", "Items   {total}")
         } else {
             let bytes = p
                 .marked
                 .iter()
                 .map(|&i| p.items[i].size)
                 .fold(0_u64, u64::saturating_add);
-            format!("Vybráno {} z {total}   ·   {}", p.marked.len(), size(bytes))
+            crate::i18n::format!(
+                "Vybráno {} z {total}   ·   {}",
+                "Selected {} of {total}   ·   {}",
+                p.marked.len(),
+                size(bytes)
+            )
         };
         txt(
             ui,
@@ -925,7 +951,7 @@ impl Desktop {
                 ui,
                 r(end - 73., by, 30., footer),
                 "minus",
-                "Zmenšit",
+                crate::i18n::text("Zmenšit"),
                 t.muted,
             ) {
                 cmd = Some(Zoom(-0.15))
@@ -934,7 +960,7 @@ impl Desktop {
                 ui,
                 r(end - 40., by, 30., footer),
                 "plus",
-                "Zvětšit",
+                crate::i18n::text("Zvětšit"),
                 t.muted,
             ) {
                 cmd = Some(Zoom(0.15))
@@ -952,7 +978,11 @@ impl Desktop {
         let y = a.top();
         let w = a.width();
         let mut cmd = None;
-        let term_hint = format!("Terminál   ·   {} skrýt", self.app.shortcuts.label("Alt+T"));
+        let term_hint = crate::i18n::format!(
+            "Terminál   ·   {} skrýt",
+            "Terminal   ·   {} hide",
+            self.app.shortcuts.label("Alt+T")
+        );
         fill(ui, a, 0., t.side);
         fill(ui, r(x, y, w, 34.), 0., t.bar);
         ic(ui, r(x + 15., y, 24., 34.), "square-terminal", 18., t.mint);
@@ -962,7 +992,7 @@ impl Desktop {
             if self.typing {
                 &term_hint
             } else {
-                "Terminál   ·   kliknutím aktivovat"
+                crate::i18n::text("Terminál   ·   kliknutím aktivovat")
             },
             14.,
             t.ink,
@@ -972,7 +1002,7 @@ impl Desktop {
             ui,
             r(a.right() - 39., y, 33., 33.),
             "minus",
-            &format!("Skrýt  {}", self.app.shortcuts.label("Alt+T")),
+            &crate::i18n::format!("Skrýt  {}", "Hide  {}", self.app.shortcuts.label("Alt+T")),
             t.muted,
         ) {
             cmd = Some(Run("Alt+T"))
@@ -1078,18 +1108,16 @@ impl Desktop {
                 txt(
                     ui,
                     area,
-                    "Náhled zatím není k dispozici.",
+                    crate::i18n::text("Náhled zatím není k dispozici."),
                     14.,
                     t.muted,
                     MID,
                 )
             }
         } else {
-            if self
-                .quick
-                .as_ref()
-                .is_none_or(|(q, m, _)| q != &path || *m != e.modified)
-            {
+            if self.quick.as_ref().is_none_or(|(q, m, _, language)| {
+                q != &path || *m != e.modified || *language != crate::i18n::current()
+            }) {
                 let contents = if e.kind == Kind::Dir {
                     files::list(&path).map(|items| {
                         items
@@ -1108,7 +1136,12 @@ impl Desktop {
                             .join("\n")
                     })
                 };
-                self.quick = Some((path, e.modified, contents.unwrap_or_else(|e| e.to_string())))
+                self.quick = Some((
+                    path,
+                    e.modified,
+                    contents.unwrap_or_else(|e| e.to_string()),
+                    crate::i18n::current(),
+                ))
             }
             ui.scope_builder(eg::UiBuilder::new().max_rect(area), |ui| {
                 eg::ScrollArea::vertical().id_salt("quick").show(ui, |ui| {
@@ -1149,11 +1182,18 @@ impl Desktop {
             t.ink,
             L,
         );
-        if hit(ui, r(16., 11., 147., 40.), "O aplikaci Nexus FM").clicked() {
+        if hit(
+            ui,
+            r(16., 11., 147., 40.),
+            crate::i18n::text("O aplikaci Nexus FM"),
+        )
+        .clicked()
+        {
             cmd = Some(Run(crate::identity::ABOUT_KEY));
         }
-        let sidebar_hint = format!(
+        let sidebar_hint = crate::i18n::format!(
             "Postranní panel  {}   ·   Přejít do panelu  {}",
+            "Sidebar  {}   ·   Focus sidebar  {}",
             self.app.shortcuts.label("Ctrl+B"),
             self.app.shortcuts.label("Alt+B")
         );
@@ -1162,19 +1202,27 @@ impl Desktop {
             (
                 212.,
                 "arrow-left",
-                &format!("Zpět  {}", self.app.shortcuts.label("Alt+Left")),
+                &crate::i18n::format!("Zpět  {}", "Back  {}", self.app.shortcuts.label("Alt+Left")),
                 "Alt+Left",
             ),
             (
                 246.,
                 "arrow-right",
-                &format!("Vpřed  {}", self.app.shortcuts.label("Alt+Right")),
+                &crate::i18n::format!(
+                    "Vpřed  {}",
+                    "Forward  {}",
+                    self.app.shortcuts.label("Alt+Right")
+                ),
                 "Alt+Right",
             ),
             (
                 281.,
                 "rotate-cw",
-                &format!("Obnovit  {}", self.app.shortcuts.label("Ctrl+R")),
+                &crate::i18n::format!(
+                    "Obnovit  {}",
+                    "Refresh  {}",
+                    self.app.shortcuts.label("Ctrl+R")
+                ),
                 "Ctrl+R",
             ),
         ] {
@@ -1193,9 +1241,9 @@ impl Desktop {
             ui,
             r(bx + 39., 12., bw - 52. - shortcut_width, 38.),
             if bw < 300. {
-                "Hledat"
+                crate::i18n::text("Hledat")
             } else {
-                "Hledat soubory a příkazy"
+                crate::i18n::text("Hledat soubory a příkazy")
             },
             14.,
             t.muted,
@@ -1215,7 +1263,7 @@ impl Desktop {
             t.muted,
             MID,
         );
-        if hit(ui, search, "Paleta příkazů").clicked() {
+        if hit(ui, search, crate::i18n::text("Paleta příkazů")).clicked() {
             cmd = Some(Run("Ctrl+K"))
         }
         let term = r(w - 299., 13., 102., 36.);
@@ -1232,7 +1280,7 @@ impl Desktop {
         txt(
             ui,
             r(term.left() + 35., 13., 70., 36.),
-            "Terminál",
+            crate::i18n::text("Terminál"),
             14.,
             t.ink,
             L,
@@ -1240,7 +1288,11 @@ impl Desktop {
         if hit(
             ui,
             term,
-            &format!("Terminál  {}", self.app.shortcuts.label("Alt+T")),
+            &crate::i18n::format!(
+                "Terminál  {}",
+                "Terminal  {}",
+                self.app.shortcuts.label("Alt+T")
+            ),
         )
         .clicked()
         {
@@ -1250,7 +1302,7 @@ impl Desktop {
             ui,
             r(w - 181., 14., 36., 34.),
             "columns-2",
-            "Rozložení panelů",
+            crate::i18n::text("Rozložení panelů"),
             t.mint,
         ) {
             self.panel_menu = !self.panel_menu
@@ -1259,7 +1311,7 @@ impl Desktop {
             ui,
             r(w - 137., 14., 36., 34.),
             if self.app.light { "moon" } else { "sun" },
-            "Změnit motiv",
+            crate::i18n::text("Změnit motiv"),
             t.muted,
         ) {
             cmd = Some(Run("Ctrl+J"))
@@ -1268,7 +1320,7 @@ impl Desktop {
             ui,
             r(w - 94., 14., 36., 34.),
             "settings",
-            "Nastavení  F11",
+            crate::i18n::text("Nastavení  F11"),
             t.muted,
         ) {
             cmd = Some(Run(crate::shortcuts::SETTINGS))
@@ -1277,7 +1329,7 @@ impl Desktop {
             ui,
             r(w - 51., 14., 36., 34.),
             "keyboard",
-            &format!("Nápověda  {}", self.app.shortcuts.label("F1")),
+            &crate::i18n::format!("Nápověda  {}", "Help  {}", self.app.shortcuts.label("F1")),
             t.muted,
         ) {
             cmd = Some(Run("F1"))
@@ -1371,7 +1423,11 @@ impl Desktop {
                     txt(
                         ui,
                         b,
-                        if shift { "Přesunout" } else { "Kopírovat" },
+                        if shift {
+                            crate::i18n::text("Přesunout")
+                        } else {
+                            crate::i18n::text("Kopírovat")
+                        },
                         14.,
                         t.mint,
                         MID,
@@ -1385,14 +1441,14 @@ impl Desktop {
         fill(ui, r(0., foot, w, bottom), 0., t.bar);
         fill(ui, r(0., foot, w, 1.), 0., t.line);
         let actions = [
-            ("text-cursor-input", "Přejmenovat", "F2"),
-            ("eye", "Náhled", "F3"),
-            ("file-plus-2", "Nový soubor", "F4"),
-            ("copy", "Kopírovat", "F5"),
-            ("folder-input", "Přesunout", "F6"),
-            ("folder-plus", "Nová složka", "F7"),
-            ("trash-2", "Do koše", "F8"),
-            ("undo-2", "Vrátit", "F9"),
+            ("text-cursor-input", crate::i18n::text("Přejmenovat"), "F2"),
+            ("eye", crate::i18n::text("Náhled"), "F3"),
+            ("file-plus-2", crate::i18n::text("Nový soubor"), "F4"),
+            ("copy", crate::i18n::text("Kopírovat"), "F5"),
+            ("folder-input", crate::i18n::text("Přesunout"), "F6"),
+            ("folder-plus", crate::i18n::text("Nová složka"), "F7"),
+            ("trash-2", crate::i18n::text("Do koše"), "F8"),
+            ("undo-2", crate::i18n::text("Vrátit"), "F9"),
         ];
         let unit = (w - 20.) / 8.;
         for (i, (ico, name, k)) in actions.into_iter().enumerate() {
@@ -1414,11 +1470,11 @@ impl Desktop {
                 ic(ui, r(a.left() + 8., a.top(), 20., 44.), ico, 17., c)
             }
             let text = if !big && i == 0 {
-                "Název"
+                crate::i18n::text("Název")
             } else if !big && i == 2 {
-                "Soubor +"
+                crate::i18n::text("Soubor +")
             } else if !big && i == 5 {
-                "Složka +"
+                crate::i18n::text("Složka +")
             } else {
                 name
             };
@@ -1471,9 +1527,9 @@ impl Desktop {
             modal.show(ctx, |ui| {
                 ui.set_width(410.);
                 ui.spinner();
-                ui.heading("Kopírování");
+                ui.heading(crate::i18n::text("Kopírování"));
                 ui.label(&self.app.status);
-                close |= ui.button("Zastavit").clicked();
+                close |= ui.button(crate::i18n::text("Zastavit")).clicked();
             });
         } else if self.app.view.is_some() {
             if keys == "Left" || keys == "Right" {
@@ -1500,14 +1556,14 @@ impl Desktop {
             let result = modal.show(ctx, |ui| {
                 ui.set_width(width);
                 ui.horizontal(|ui| {
-                    if ui.button("Zavřít   Esc").clicked() {
+                    if ui.button(crate::i18n::text("Zavřít   Esc")).clicked() {
                         close = true
                     }
                     if view.file.is_some() {
-                        if ui.button("Předchozí").clicked() {
+                        if ui.button(crate::i18n::text("Předchozí")).clicked() {
                             next = Some(false)
                         }
-                        if ui.button("Další").clicked() {
+                        if ui.button(crate::i18n::text("Další")).clicked() {
                             next = Some(true)
                         }
                     }
@@ -1595,18 +1651,22 @@ impl Desktop {
                 let p = self.app.prompt.as_mut().unwrap();
                 let action = p.action;
                 let name = match action {
-                    Palette => "Příkazy a soubory",
-                    Trash => "Přesunout do koše",
-                    Copy => "Kopírovat",
-                    Move => "Přesunout",
-                    Rename => "Přejmenovat",
+                    Palette => crate::i18n::text("Příkazy a soubory"),
+                    Trash => crate::i18n::text("Přesunout do koše"),
+                    Copy => crate::i18n::text("Kopírovat"),
+                    Move => crate::i18n::text("Přesunout"),
+                    Rename => crate::i18n::text("Přejmenovat"),
                     _ => action.label(),
                 };
                 ui.heading(name);
                 let many = p.sources.len() > 1;
                 if !p.sources.is_empty() {
                     if action != OpenWith {
-                        ui.label(format!("Vybráno   {}", p.sources.len()));
+                        ui.label(crate::i18n::format!(
+                            "Vybráno   {}",
+                            "Selected   {}",
+                            p.sources.len()
+                        ));
                     }
                     eg::ScrollArea::vertical()
                         .id_salt("files")
@@ -1618,31 +1678,42 @@ impl Desktop {
                         });
                 }
                 if matches!(action, Copy | Move | Folder | Rename | New) {
-                    ui.colored_label(t.muted, format!("Cíl   {}", path_text(&p.dest)));
+                    ui.colored_label(
+                        t.muted,
+                        crate::i18n::format!("Cíl   {}", "Destination   {}", path_text(&p.dest)),
+                    );
                 }
                 if action == Trash {
-                    ui.label("Pro odložení do .NFM-trash napiš ANO.");
+                    ui.label(crate::i18n::text("Pro odložení do .NFM-trash napiš ANO."));
                 }
                 if action == OpenWith {
                     ui.horizontal(|ui| {
                         if ui
                             .add_enabled(
                                 p.extension.is_some(),
-                                eg::Checkbox::new(&mut p.remember, "Vždy používat tento program"),
+                                eg::Checkbox::new(
+                                    &mut p.remember,
+                                    crate::i18n::text("Vždy používat tento program"),
+                                ),
                             )
                             .changed()
                         {
                             self.focus = true;
                         }
                         let hint = match &p.extension {
-                            Some(ext) => format!("F2   ·   pro .{ext} v Nexus FM"),
-                            None => "Soubor nemá příponu".into(),
+                            Some(ext) => crate::i18n::format!(
+                                "F2   ·   pro .{ext} v Nexus FM",
+                                "F2   ·   for .{ext} in Nexus FM"
+                            ),
+                            None => crate::i18n::text("Soubor nemá příponu").into(),
                         };
                         ui.add(eg::Label::new(RichText::new(hint).color(t.muted)).truncate());
                     });
                     if let Some(name) = &p.saved {
                         ui.horizontal(|ui| {
-                            clear_binding = ui.button("Zrušit přiřazení   F4").clicked();
+                            clear_binding = ui
+                                .button(crate::i18n::text("Zrušit přiřazení   F4"))
+                                .clicked();
                             ui.add(eg::Label::new(clean(name)).truncate());
                         });
                     }
@@ -1657,14 +1728,18 @@ impl Desktop {
                         eg::TextEdit::singleline(&mut p.input)
                             .char_limit(4096)
                             .hint_text(match action {
-                                Go => "Cesta ke složce",
-                                Find => "Část názvu",
-                                OpenWith => "Hledat aplikaci nebo zadat úplnou cestu k programu",
-                                Context => "Hledat akci",
-                                Palette => "Hledej podle názvu, > příkaz, @ oblíbené",
-                                Trash => "ANO",
+                                Go => crate::i18n::text("Cesta ke složce"),
+                                Find => crate::i18n::text("Část názvu"),
+                                OpenWith => crate::i18n::text(
+                                    "Hledat aplikaci nebo zadat úplnou cestu k programu",
+                                ),
+                                Context => crate::i18n::text("Hledat akci"),
+                                Palette => {
+                                    crate::i18n::text("Hledej podle názvu, > příkaz, @ oblíbené")
+                                }
+                                Trash => crate::i18n::text("ANO"),
                                 Mask => "*.jpg",
-                                _ => "Název",
+                                _ => crate::i18n::text("Název"),
                             }),
                     );
                     if self.focus {
@@ -1692,9 +1767,9 @@ impl Desktop {
                     }
                     if choices.is_empty() {
                         ui.label(if action == OpenWith {
-                            "Zadej úplnou cestu k programu."
+                            crate::i18n::text("Zadej úplnou cestu k programu.")
                         } else {
-                            "Žádná shoda"
+                            crate::i18n::text("Žádná shoda")
                         });
                     }
                     eg::ScrollArea::vertical()
@@ -1720,16 +1795,16 @@ impl Desktop {
                             }
                         });
                     if action == OpenWith {
-                        close |= ui.button("Zrušit").clicked();
+                        close |= ui.button(crate::i18n::text("Zrušit")).clicked();
                     }
                 } else {
                     ui.horizontal(|ui| {
                         let label = match action {
-                            Go => "Otevřít",
-                            Find => "Najít",
-                            Trash => "Do koše",
-                            New | Folder => "Vytvořit",
-                            Mask => "Označit",
+                            Go => crate::i18n::text("Otevřít"),
+                            Find => crate::i18n::text("Najít"),
+                            Trash => crate::i18n::text("Do koše"),
+                            New | Folder => crate::i18n::text("Vytvořit"),
+                            Mask => crate::i18n::text("Označit"),
                             _ => name,
                         };
                         submit |= ui
@@ -1741,7 +1816,7 @@ impl Desktop {
                                 },
                             ))
                             .clicked();
-                        close |= ui.button("Zrušit").clicked();
+                        close |= ui.button(crate::i18n::text("Zrušit")).clicked();
                     });
                 }
             });
@@ -1852,12 +1927,12 @@ impl Desktop {
         if self.panel_menu {
             let mut choice = None;
             let res = eg::Modal::new(eg::Id::new("layout")).show(ctx, |ui| {
-                ui.heading("Rozložení");
+                ui.heading(crate::i18n::text("Rozložení"));
                 for (i, label) in [
-                    "Jeden panel",
-                    "Dva panely",
-                    "Panel a náhled",
-                    "Čtyři panely",
+                    crate::i18n::text("Jeden panel"),
+                    crate::i18n::text("Dva panely"),
+                    crate::i18n::text("Panel a náhled"),
+                    crate::i18n::text("Čtyři panely"),
                 ]
                 .into_iter()
                 .enumerate()
@@ -1996,7 +2071,13 @@ impl Desktop {
 impl eframe::App for Desktop {
     fn on_exit(&mut self, _: Option<&eframe::glow::Context>) {
         if let Err(e) = self.app.save_session() {
-            eprintln!("Nexus FM – Relaci se nepodařilo uložit. {e}");
+            eprintln!(
+                "{}",
+                crate::i18n::format!(
+                    "Nexus FM – Relaci se nepodařilo uložit. {e}",
+                    "Nexus FM – Could not save the session. {e}"
+                )
+            );
         }
     }
     fn update(&mut self, ctx: &Context, _: &mut eframe::Frame) {
@@ -2037,18 +2118,21 @@ impl Desktop {
                 ui.set_width(650.);
                 ui.horizontal(|ui| {
                     if ui
-                        .add_enabled(ed.browsing(), eg::Button::new("Nastavení   Tab"))
+                        .add_enabled(
+                            ed.browsing(),
+                            eg::Button::new(crate::i18n::text("Nastavení   Tab")),
+                        )
                         .clicked()
                     {
                         click = Some("Tab");
                     }
-                    ui.heading("Klávesové zkratky");
+                    ui.heading(crate::i18n::text("Klávesové zkratky"));
                     ui.with_layout(eg::Layout::right_to_left(eg::Align::Center), |ui| {
                         if ui
                             .button(if ed.browsing() {
-                                "Zavřít   Esc"
+                                crate::i18n::text("Zavřít   Esc")
                             } else {
-                                "Zrušit   Esc"
+                                crate::i18n::text("Zrušit   Esc")
                             })
                             .clicked()
                         {
@@ -2063,7 +2147,7 @@ impl Desktop {
                             [542., 32.],
                             eg::TextEdit::singleline(&mut ed.query)
                                 .char_limit(64)
-                                .hint_text("Hledat akci nebo zkratku"),
+                                .hint_text(crate::i18n::text("Hledat akci nebo zkratku")),
                         );
                         search.request_focus();
                         if search.changed() {
@@ -2071,7 +2155,7 @@ impl Desktop {
                             ed.message.clear();
                             reveal = true;
                         }
-                        if ui.button("Vyčistit  Ctrl+U").clicked() {
+                        if ui.button(crate::i18n::text("Vyčistit  Ctrl+U")).clicked() {
                             click = Some("Ctrl+U");
                         }
                     });
@@ -2082,9 +2166,9 @@ impl Desktop {
                         ui,
                         area,
                         if ed.capture {
-                            "Stiskni novou zkratku"
+                            crate::i18n::text("Stiskni novou zkratku")
                         } else {
-                            "Potvrď změnu nebo ji zruš klávesou Esc"
+                            crate::i18n::text("Potvrď změnu nebo ji zruš klávesou Esc")
                         },
                         15.,
                         t.mint,
@@ -2094,7 +2178,11 @@ impl Desktop {
                 ui.add_space(6.);
                 let list = ed.entries(keys);
                 let (header, _) = ui.allocate_exact_size(vec2(634., 24.), Sense::hover());
-                for (dx, label) in [(12., "Akce"), (355., "Zkratka"), (508., "Výchozí")] {
+                for (dx, label) in [
+                    (12., crate::i18n::text("Akce")),
+                    (355., crate::i18n::text("Zkratka")),
+                    (508., crate::i18n::text("Výchozí")),
+                ] {
                     txt(
                         ui,
                         r(header.left() + dx, header.top(), 110., 24.),
@@ -2110,7 +2198,9 @@ impl Desktop {
                     .max_height(height)
                     .show(ui, |ui| {
                         if list.is_empty() {
-                            ui.label("Žádná shoda. Zkus jiný název nebo vyčisti hledání.");
+                            ui.label(crate::i18n::text(
+                                "Žádná shoda. Zkus jiný název nebo vyčisti hledání.",
+                            ));
                         }
                         for (i, &(name, id)) in list.iter().enumerate() {
                             let current = keys.label(id);
@@ -2165,9 +2255,11 @@ impl Desktop {
                     eg::Label::new(
                         RichText::new(if ed.message.is_empty() {
                             if ed.capture {
-                                "Esc zruší změnu."
+                                crate::i18n::text("Esc zruší změnu.")
                             } else {
-                                "Zkratky platí pro okno i terminál. Změnu uložíš potvrzením."
+                                crate::i18n::text(
+                                    "Zkratky platí pro okno i terminál. Změnu uložíš potvrzením.",
+                                )
                             }
                         } else {
                             &ed.message
@@ -2180,10 +2272,10 @@ impl Desktop {
                 ui.horizontal(|ui| {
                     if ed.browsing() {
                         for (key, label) in [
-                            ("Enter", "Změnit   Enter"),
-                            ("Delete", "Odebrat   Del"),
-                            ("F2", "Výchozí   F2"),
-                            ("F9", "Obnovit vše   F9"),
+                            ("Enter", crate::i18n::text("Změnit   Enter")),
+                            ("Delete", crate::i18n::text("Odebrat   Del")),
+                            ("F2", crate::i18n::text("Výchozí   F2")),
+                            ("F9", crate::i18n::text("Obnovit vše   F9")),
                         ] {
                             if ui
                                 .add_enabled(
@@ -2200,7 +2292,8 @@ impl Desktop {
                             && ui
                                 .add(
                                     eg::Button::new(
-                                        RichText::new("Potvrdit   Enter").color(C::BLACK),
+                                        RichText::new(crate::i18n::text("Potvrdit   Enter"))
+                                            .color(C::BLACK),
                                     )
                                     .fill(rgb(0x64e5c5))
                                     .min_size(vec2(134., 30.)),
@@ -2210,7 +2303,10 @@ impl Desktop {
                             click = Some("Enter");
                         }
                         if ui
-                            .add(eg::Button::new("Zrušit   Esc").min_size(vec2(106., 30.)))
+                            .add(
+                                eg::Button::new(crate::i18n::text("Zrušit   Esc"))
+                                    .min_size(vec2(106., 30.)),
+                            )
                             .clicked()
                         {
                             click = Some("Esc");
@@ -2259,20 +2355,23 @@ impl Desktop {
             .show(ctx, |ui| {
                 ui.set_width(694.);
                 ui.horizontal(|ui| {
-                    ui.heading("Nastavení");
+                    ui.heading(crate::i18n::text("Nastavení"));
                     ui.with_layout(eg::Layout::right_to_left(eg::Align::Center), |ui| {
                         if ui
                             .button(if confirm {
-                                "Zrušit   Esc"
+                                crate::i18n::text("Zrušit   Esc")
                             } else {
-                                "Zavřít   Esc"
+                                crate::i18n::text("Zavřít   Esc")
                             })
                             .clicked()
                         {
                             clicked = Some("Esc");
                         }
                         if ui
-                            .add_enabled(!confirm, eg::Button::new("Klávesové zkratky   Tab"))
+                            .add_enabled(
+                                !confirm,
+                                eg::Button::new(crate::i18n::text("Klávesové zkratky   Tab")),
+                            )
                             .clicked()
                         {
                             clicked = Some("Tab");
@@ -2286,6 +2385,7 @@ impl Desktop {
                             ui.set_width(142.);
                             ui.spacing_mut().item_spacing.y = 4.;
                             for (i, name) in SECTIONS.iter().enumerate() {
+                                let name = crate::i18n::text(name);
                                 let (area, resp) =
                                     ui.allocate_exact_size(vec2(142., 28.), Sense::click());
                                 let on = panel.section == i;
@@ -2377,9 +2477,9 @@ impl Desktop {
                 .on_hover_text(label);
                 ui.horizontal(|ui| {
                     let title = if confirm {
-                        "Potvrdit   Enter"
+                        crate::i18n::text("Potvrdit   Enter")
                     } else {
-                        "Změnit   Enter"
+                        crate::i18n::text("Změnit   Enter")
                     };
                     if ui
                         .add(
@@ -2394,7 +2494,9 @@ impl Desktop {
                     if !confirm {
                         ui.colored_label(
                             t.muted,
-                            "Vlevo a vpravo   ·   Sekce       Nahoru a dolů   ·   Položky",
+                            crate::i18n::text(
+                                "Vlevo a vpravo   ·   Sekce       Nahoru a dolů   ·   Položky",
+                            ),
                         );
                     }
                 });

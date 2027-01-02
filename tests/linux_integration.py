@@ -110,6 +110,28 @@ class Integration(unittest.TestCase):
         self.assertEqual([a.findtext("unique-id") for a in actions], ["other"])
         self.assertFalse((self.data / "nautilus/scripts/Otevřít v Nexus FM").exists())
 
+    def test_saved_language_and_one_time_override_localize_integration(self):
+        language = self.config / "NFM/language.v1"
+        language.parent.mkdir(parents=True)
+        language.write_text("cs\n")
+        result = self.command("--integrate", "--thunar")
+        self.assertIn("Integrace Nexus FM přidána", result.stdout)
+        self.assertTrue((self.data / "nautilus/scripts/Otevřít v Nexus FM").is_file())
+        thunar = self.config / "Thunar/uca.xml"
+        self.assertIn("Otevřít v Nexus FM", thunar.read_text())
+        result = self.command("--lang", "en", "--integrate")
+        self.assertIn("Nexus FM integration added", result.stdout)
+        self.assertTrue((self.data / "nautilus/scripts/Open in Nexus FM").is_file())
+        self.assertFalse((self.data / "nautilus/scripts/Otevřít v Nexus FM").exists())
+        self.assertIn("Open in Nexus FM", thunar.read_text())
+        self.assertEqual(language.read_text(), "cs\n")
+        directory = self.root / "folder"
+        directory.mkdir()
+        self.command("--lang=en", "--open-here", str(directory))
+        self.assertEqual(self.arguments(), ["--lang", "en", "--gui", "--", str(directory)])
+        self.command("--unintegrate")
+        self.assertFalse((self.data / "nautilus/scripts/Open in Nexus FM").exists())
+
     def test_existing_unowned_desktop_is_not_overwritten(self):
         desktop = self.data / "applications/nexus-fm.desktop"
         desktop.parent.mkdir(parents=True)

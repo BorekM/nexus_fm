@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install 1.88.0 --profile minimal
+      - run: python scripts/prepare-version.py --check
+      - run: python tests/version.py
+      - run: python tests/documentation.py
       - run: cargo +1.88.0 test --locked
       - run: cargo +1.88.0 test --locked --no-default-features
       - run: cargo +1.88.0 test --locked large_file_and_directory -- --ignored --nocapture
@@ -22,6 +25,7 @@ jobs:
           python3 tests/terminal.py
           python3 tests/session.py
           python3 tests/association.py
+          python3 tests/language.py
       - if: runner.os == 'Windows'
         shell: pwsh
         run: |

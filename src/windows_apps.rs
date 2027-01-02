@@ -74,14 +74,14 @@ fn handlers(path: &Path, wanted: Option<String>) -> io::Result<Vec<Application>>
                 });
             }
             if wanted.is_some() {
-                return Err(io::Error::other(
+                return Err(io::Error::other(crate::i18n::text(
                     "Aplikace již není dostupná. Použij Otevřít v…",
-                ));
+                )));
             }
             Ok(apps)
         })?
         .join()
-        .map_err(|_| io::Error::other("Výběr aplikace selhal."))?
+        .map_err(|_| io::Error::other(crate::i18n::text("Výběr aplikace selhal.")))?
 }
 pub fn installed(file: &Path) -> Vec<Application> {
     handlers(file, None).unwrap_or_default()

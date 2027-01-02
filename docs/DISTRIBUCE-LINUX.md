@@ -1,5 +1,7 @@
 # Distribuce Nexus FM pro Linux
 
+[English](LINUX-DISTRIBUTION.md) | **Čeština**
+
 Balíčky 0.9.6 jsou pro **x86-64 s glibc 2.35 nebo novější**: například Debian 12+, Ubuntu 22.04+ a Mint 21+. Fedora a openSUSE musí splňovat stejné minimum glibc. Čistý Alpine/musl a jiné architektury nejsou tímto sestavením pokryté.
 
 ## Instalace DEB a RPM
@@ -83,6 +85,10 @@ ln -s -- "$PWD/nexus" "$HOME/.local/bin/nexus"
 U Thunaru ho před změnou zavři a pak znovu otevři, aby později nepřepsal upravený soubor svou starší kopií. Ostatní akce zůstanou zachované. Při integraci se nepřepisuje cizí existující `.desktop` soubor; při odebrání se ponechají soubory upravené uživatelem. Nabídky spravuje `nexus --unintegrate`; při odinstalování systémového balíčku ho spusť před odebráním programu, pokud sis uživatelské integrace přidal.
 
 Příkaz `nexus --open-here CESTA_NEBO_FILE_URI` otevře místní složku, případně složku vybraného souboru. Podporuje mezery, diakritiku a percent-encoded `file://` URI. Vzdálená schémata typu `sftp://` a `smb://` nepřevádí na místní cesty. Nautilus může předat až dvě místní položky do dvou panelů. Přímá binárka `NFM` tyto integrační přepínače neobsluhuje; poskytuje je spouštěč `nexus`.
+
+## Jazyk integrace
+
+Integrační příkazy používají uložený jazyk aplikace. Jednorázově ho změní `nexus --lang cs --integrate` nebo `nexus --integrate --lang en`. Po změně jazyka spusť integraci znovu pro přejmenování skriptu Nautilu a akce Thunaru. Položky s lokalizovanými poli se řídí jazykem desktopové relace. Rozhraní samotné aplikace se přepíná ihned přes F11.
 
 ## Běhové závislosti
 

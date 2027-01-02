@@ -17,6 +17,7 @@ pub struct Request {
     pub w: usize,
     pub h: usize,
     pub hidden: bool,
+    pub language: crate::i18n::Language,
 }
 
 pub enum Content {
@@ -27,13 +28,20 @@ pub enum Content {
 fn read(req: Request) -> Content {
     let path = &req.path;
     let Ok(meta) = std::fs::symlink_metadata(path) else {
-        return Content::Lines(vec!["Položka není dostupná.".into()]);
+        return Content::Lines(vec![crate::i18n::text_for(
+            req.language,
+            "Položka není dostupná.",
+        )
+        .into()]);
     };
     let text = match files::classify(&meta) {
         Kind::Dir => match files::list(path) {
             Ok(mut entries) => {
                 entries.retain(|e| e.kind != Kind::Parent && (req.hidden || !e.hidden));
-                let mut lines = vec![format!("Položky  {}", entries.len()), String::new()];
+                let mut lines = vec![
+                    crate::i18n::format!(req.language; "Položky  {}", "Items  {}", entries.len()),
+                    String::new(),
+                ];
                 lines.extend(entries.iter().take(req.h).map(|e| {
                     format!(
                         "{} {}",
@@ -54,17 +62,17 @@ fn read(req: Request) -> Content {
                 );
             }
             vec![
-                format!("Obrázek   {}", crate::ui::size(meta.len())),
-                "Náhled není k dispozici.".into(),
+                crate::i18n::format!(req.language; "Obrázek   {}", "Image   {}", crate::ui::size(meta.len())),
+                crate::i18n::text_for(req.language, "Náhled není k dispozici.").into(),
             ]
         }
-        Kind::File => files::preview(path).unwrap_or_else(|_| {
+        Kind::File => files::preview_in(path, req.language).unwrap_or_else(|_| {
             vec![
-                format!("Soubor   {}", crate::ui::size(meta.len())),
-                "Bez textového náhledu".into(),
+                crate::i18n::format!(req.language; "Soubor   {}", "File   {}", crate::ui::size(meta.len())),
+                crate::i18n::text_for(req.language, "Bez textového náhledu").into(),
             ]
         }),
-        _ => vec!["Odkaz nebo zvláštní soubor".into()],
+        _ => vec![crate::i18n::text_for(req.language, "Odkaz nebo zvláštní soubor").into()],
     };
     Content::Lines(text)
 }

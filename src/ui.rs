@@ -451,36 +451,36 @@ fn pane(
     if !compact {
         let title = if p.grid() {
             [
-                " Mřížka   ·   Název ↑",
-                " Mřížka   ·   Velikost ↓",
-                " Mřížka   ·   Datum ↓",
+                crate::i18n::text(" Mřížka   ·   Název ↑"),
+                crate::i18n::text(" Mřížka   ·   Velikost ↓"),
+                crate::i18n::text(" Mřížka   ·   Datum ↓"),
             ][p.sort as usize]
                 .into()
         } else {
             let end = if !date {
                 ""
             } else if p.sort == 2 {
-                "   Změněno ↓ "
+                crate::i18n::text("   Změněno ↓ ")
             } else {
-                "   Změněno   "
+                crate::i18n::text("   Změněno   ")
             };
             format!(
                 "{}{:>11} {end}",
                 fit(
                     if p.sort == 0 {
-                        "    Název ↑"
+                        crate::i18n::text("    Název ↑")
                     } else if p.sort == 2 && !date {
-                        "    Datum ↓"
+                        crate::i18n::text("    Datum ↓")
                     } else {
-                        "    Název"
+                        crate::i18n::text("    Název")
                     },
                     w - 12 - extra,
                     false
                 ),
                 if p.sort == 1 {
-                    "Velikost ↓"
+                    crate::i18n::text("Velikost ↓")
                 } else {
-                    "Velikost"
+                    crate::i18n::text("Velikost")
                 }
             )
         };
@@ -513,12 +513,12 @@ fn pane(
         let name = e.name.to_string_lossy();
         let image = crate::app::image_file(Path::new(&e.name));
         let (symbol, ink, tag) = match e.kind {
-            Kind::Dir => ("▸", t.dir, "složka".into()),
-            Kind::Parent => ("↑", t.muted, "výš".into()),
+            Kind::Dir => ("▸", t.dir, crate::i18n::text("složka").into()),
+            Kind::Parent => ("↑", t.muted, crate::i18n::text("výš").into()),
             Kind::File if image => ("◇", t.purple, size(e.size)),
             Kind::File => ("·", t.fg, size(e.size)),
-            Kind::Link => ("@", t.purple, "odkaz".into()),
-            _ => ("?", t.muted, "jiné".into()),
+            Kind::Link => ("@", t.purple, crate::i18n::text("odkaz").into()),
+            _ => ("?", t.muted, crate::i18n::text("jiné").into()),
         };
         let fg = if marked {
             t.accent
@@ -578,10 +578,19 @@ fn pane(
     let count =
         p.items.len() - usize::from(p.items.first().is_some_and(|e| e.kind == Kind::Parent));
     let msg = if p.marked.is_empty() {
-        format!(
+        crate::i18n::format!(
             " Položky  {count}    {}{}",
-            if p.hidden { "včetně skrytých  " } else { "" },
-            if w > 41 && active { "·  aktivní" } else { "" }
+            " Items  {count}    {}{}",
+            if p.hidden {
+                crate::i18n::text("včetně skrytých  ")
+            } else {
+                ""
+            },
+            if w > 41 && active {
+                crate::i18n::text("·  aktivní")
+            } else {
+                ""
+            }
         )
     } else {
         let bytes = p
@@ -591,7 +600,12 @@ fn pane(
             .filter(|e| e.kind == Kind::File)
             .map(|e| e.size)
             .fold(0u64, u64::saturating_add);
-        format!(" ✓ {} z {count}   ·   {}", p.marked.len(), size(bytes))
+        crate::i18n::format!(
+            " ✓ {} z {count}   ·   {}",
+            " ✓ {} of {count}   ·   {}",
+            p.marked.len(),
+            size(bytes)
+        )
     };
     block(out, x, y + h - 1, w, accent, t.bar, &msg)
 }
@@ -614,12 +628,12 @@ fn preview(
         w,
         t.accent,
         t.side,
-        &format!("  NÁHLED   {name}"),
+        &crate::i18n::format!("  NÁHLED   {name}", "  PREVIEW   {name}"),
     )?;
     for j in 1..h - 1 {
         block(out, x, y + j, w, t.fg, t.bg, "")?
     }
-    let mut footer = "  Mezerník  celý náhled    2  dva panely".to_string();
+    let mut footer = crate::i18n::text("  Mezerník  celý náhled    2  dva panely").to_string();
     if item.is_none() {
         footer.clear()
     }
@@ -630,6 +644,7 @@ fn preview(
             w: w - 2,
             h: h - 2,
             hidden: p.hidden,
+            language: crate::i18n::current(),
         };
         match s.preview.get(req) {
             Some(Content::Lines(lines)) => {
@@ -688,12 +703,33 @@ fn preview(
                         queue!(out, Print('▀'))?
                     }
                 }
-                footer = format!("  {}   ·   {}   ·   2  dva panely", name, size(e.size))
+                footer = crate::i18n::format!(
+                    "  {}   ·   {}   ·   2  dva panely",
+                    "  {}   ·   {}   ·   2  two panels",
+                    name,
+                    size(e.size)
+                )
             }
-            None => block(out, x + 1, y + 1, w - 2, t.muted, t.bg, "Načítám…")?,
+            None => block(
+                out,
+                x + 1,
+                y + 1,
+                w - 2,
+                t.muted,
+                t.bg,
+                crate::i18n::text("Načítám…"),
+            )?,
         }
     } else {
-        block(out, x + 1, y + 1, w - 2, t.muted, t.bg, "Vyber položku.")?
+        block(
+            out,
+            x + 1,
+            y + 1,
+            w - 2,
+            t.muted,
+            t.bg,
+            crate::i18n::text("Vyber položku."),
+        )?
     }
     block(out, x, y + h - 1, w, t.muted, t.bar, &footer)
 }
@@ -753,19 +789,20 @@ fn footer(
     let info = if !a.status.is_empty() {
         a.status.clone()
     } else {
-        format!(
+        crate::i18n::format!(
             " {}   ·   {}   ·   {} řazení   ·   {} zobrazení   ·   {} do lišty",
+            " {}   ·   {}   ·   {} sort   ·   {} view   ·   {} sidebar",
             [
                 "",
-                "Jeden panel",
-                "Dva panely",
-                "Panel a náhled",
-                "Čtyři panely"
+                crate::i18n::text("Jeden panel"),
+                crate::i18n::text("Dva panely"),
+                crate::i18n::text("Panel a náhled"),
+                crate::i18n::text("Čtyři panely")
             ][a.layout],
             if a.pane().grid() {
-                "Mřížka"
+                crate::i18n::text("Mřížka")
             } else {
-                "Seznam"
+                crate::i18n::text("Seznam")
             },
             a.shortcuts.label("Alt+S"),
             a.shortcuts.label("Ctrl+G"),
@@ -782,19 +819,63 @@ fn footer(
         &format!(" {info}"),
     )?;
     let actions = [
-        ("F2", "F2 Přejmenovat", "F2 Název"),
-        ("F3", "F3 Náhled", "F3 Číst"),
-        ("F4", "F4 Soubor", "F4 Nový"),
-        ("F5", "F5 Kopírovat", "F5 Kopie"),
-        ("F6", "F6 Přesunout", "F6 Přesun"),
-        ("F7", "F7 Složka", "F7 Složka"),
-        ("F8", "F8 Koš", "F8 Koš"),
-        ("F9", "F9 Vrátit", "F9 Zpět"),
+        (
+            "F2",
+            crate::i18n::text("F2 Přejmenovat"),
+            crate::i18n::text("F2 Název"),
+        ),
+        (
+            "F3",
+            crate::i18n::text("F3 Náhled"),
+            crate::i18n::text("F3 Číst"),
+        ),
+        (
+            "F4",
+            crate::i18n::text("F4 Soubor"),
+            crate::i18n::text("F4 Nový"),
+        ),
+        (
+            "F5",
+            crate::i18n::text("F5 Kopírovat"),
+            crate::i18n::text("F5 Kopie"),
+        ),
+        (
+            "F6",
+            crate::i18n::text("F6 Přesunout"),
+            crate::i18n::text("F6 Přesun"),
+        ),
+        (
+            "F7",
+            crate::i18n::text("F7 Složka"),
+            crate::i18n::text("F7 Složka"),
+        ),
+        (
+            "F8",
+            crate::i18n::text("F8 Koš"),
+            crate::i18n::text("F8 Koš"),
+        ),
+        (
+            "F9",
+            crate::i18n::text("F9 Vrátit"),
+            crate::i18n::text("F9 Zpět"),
+        ),
         ("Tab", "Tab Panel", "Tab Panel"),
-        ("Space", "Mezerník Náhled", "Mez Náhled"),
-        ("Ctrl+L", "Ctrl+L Cesta", "^L Cesta"),
+        (
+            "Space",
+            crate::i18n::text("Mezerník Náhled"),
+            crate::i18n::text("Mez Náhled"),
+        ),
+        (
+            "Ctrl+L",
+            crate::i18n::text("Ctrl+L Cesta"),
+            crate::i18n::text("^L Cesta"),
+        ),
         ("Alt+T", "Alt+T Shell", "Alt+T Shell"),
-        ("Q", "Q Konec", "Q Konec"),
+        (
+            "Q",
+            crate::i18n::text("Q Konec"),
+            crate::i18n::text("Q Konec"),
+        ),
     ];
     let split = if w >= 111 {
         8
@@ -862,7 +943,7 @@ impl Screen {
                     t.fg,
                     t.bg,
                     if y == 0 {
-                        " Zvětši okno na 54 × 11. Q ukončí program."
+                        crate::i18n::text(" Zvětši okno na 54 × 11. Q ukončí program.")
                     } else {
                         ""
                     },
@@ -892,11 +973,17 @@ impl Screen {
         self.hit(0, 0, brand, Target::Key(crate::identity::ABOUT_KEY));
         let palette = app.shortcuts.label("Ctrl+K");
         let text = if w >= 132 {
-            format!("  Hledat soubory a příkazy   {palette}  ")
+            crate::i18n::format!(
+                "  Hledat soubory a příkazy   {palette}  ",
+                "  Search files and commands   {palette}  "
+            )
         } else if w >= 106 {
-            format!("  Hledat příkazy   {palette}  ")
+            crate::i18n::format!(
+                "  Hledat příkazy   {palette}  ",
+                "  Search commands   {palette}  "
+            )
         } else {
-            format!("  {palette} Příkazy  ")
+            crate::i18n::format!("  {palette} Příkazy  ", "  {palette} Commands  ")
         };
         let field = fit(&text, (w - brand - 16).min(text.width()), true);
         let field = field.as_str();
@@ -907,9 +994,22 @@ impl Screen {
         self.hit(left, 0, field.width(), Target::Key("Ctrl+K"));
         let mut end = w;
         for (k, name) in [
-            (crate::shortcuts::SETTINGS, " F11 Nastavení "),
-            ("F1", &format!(" {} Pomoc ", app.shortcuts.label("F1"))),
-            ("Ctrl+J", if app.light { " Tmavý " } else { " Světlý " }),
+            (
+                crate::shortcuts::SETTINGS,
+                crate::i18n::text(" F11 Nastavení "),
+            ),
+            (
+                "F1",
+                &crate::i18n::format!(" {} Pomoc ", " {} Help ", app.shortcuts.label("F1")),
+            ),
+            (
+                "Ctrl+J",
+                if app.light {
+                    crate::i18n::text(" Tmavý ")
+                } else {
+                    crate::i18n::text(" Světlý ")
+                },
+            ),
             (
                 "Alt+T",
                 &format!(" {} Shell ", app.shortcuts.label("Alt+T")),
@@ -953,7 +1053,7 @@ impl Screen {
                 w,
                 t.accent,
                 t.bar,
-                "  Esc zpět     ↑ ↓ posun     ← → další soubor",
+                crate::i18n::text("  Esc zpět     ↑ ↓ posun     ← → další soubor"),
             )?;
             self.hit(0, h - 1, w, Target::Key("Esc"));
         } else {
@@ -1040,7 +1140,10 @@ impl Screen {
                                 width,
                                 t.accent,
                                 t.bar,
-                                &format!(" F2  [{mark}] Vždy používat tento program  .{ext}"),
+                                &crate::i18n::format!(
+                                    " F2  [{mark}] Vždy používat tento program  .{ext}",
+                                    " F2  [{mark}] Always use this program  .{ext}"
+                                ),
                             )?;
                             self.hit(x, row, width, Target::PromptKey(2));
                         } else {
@@ -1051,7 +1154,7 @@ impl Screen {
                                 width,
                                 t.muted,
                                 t.bar,
-                                " Bez přípony · pouze jednorázově",
+                                crate::i18n::text(" Bez přípony · pouze jednorázově"),
                             )?;
                         }
                         if let Some(name) = &p.saved {
@@ -1062,7 +1165,10 @@ impl Screen {
                                 width,
                                 t.fg,
                                 t.bar,
-                                &format!(" F4  Zrušit přiřazení  ·  {name}"),
+                                &crate::i18n::format!(
+                                    " F4  Zrušit přiřazení  ·  {name}",
+                                    " F4  Remove association  ·  {name}"
+                                ),
                             )?;
                             self.hit(x, row + 1, width, Target::PromptKey(4));
                         }
@@ -1075,9 +1181,16 @@ impl Screen {
                         t.bg,
                         t.accent,
                         &match p.action {
-                            Action::OpenWith => format!("  Otevřít v…    {}", label(&p.sources[0])),
-                            Action::Context => "  Kontextová nabídka".into(),
-                            _ => "  Příkazy a soubory    > příkazy    @ oblíbené".into(),
+                            Action::OpenWith => crate::i18n::format!(
+                                "  Otevřít v…    {}",
+                                "  Open with…    {}",
+                                label(&p.sources[0])
+                            ),
+                            Action::Context => crate::i18n::text("  Kontextová nabídka").into(),
+                            _ => {
+                                crate::i18n::text("  Příkazy a soubory    > příkazy    @ oblíbené")
+                                    .into()
+                            }
                         },
                     )?;
                     for j in 0..n {
@@ -1085,7 +1198,7 @@ impl Screen {
                         let on = idx == app.palette_index && !choices.is_empty();
                         let name = choices.get(idx).map(|v| v.0.as_str()).unwrap_or(
                             if choices.is_empty() && j == 0 {
-                                "Žádná shoda"
+                                crate::i18n::text("Žádná shoda")
                             } else {
                                 ""
                             },
@@ -1105,14 +1218,15 @@ impl Screen {
                     }
                 }
                 let message = if p.action == Action::OpenWith {
-                    "Hledej aplikaci nebo zadej úplnou cestu k programu".to_string()
+                    crate::i18n::text("Hledej aplikaci nebo zadej úplnou cestu k programu")
+                        .to_string()
                 } else if many || p.from_clip {
                     format!(
                         "{} · {} · {}",
                         if p.action == Action::Copy {
-                            "Kopírovat"
+                            crate::i18n::text("Kopírovat")
                         } else {
-                            "Přesunout"
+                            crate::i18n::text("Přesunout")
                         },
                         p.sources.len(),
                         display(&p.dest)
@@ -1153,9 +1267,9 @@ impl Screen {
                     if app.failed {
                         &app.status
                     } else if many {
-                        " Enter potvrdit     Esc zrušit"
+                        crate::i18n::text(" Enter potvrdit     Esc zrušit")
                     } else {
-                        " Enter potvrdit     Ctrl+U vyčistit     Esc zrušit"
+                        crate::i18n::text(" Enter potvrdit     Ctrl+U vyčistit     Esc zrušit")
                     },
                 )?;
             } else {
@@ -1204,16 +1318,32 @@ impl Screen {
             width,
             t.bg,
             t.accent,
-            "  Nastavení   /   Klávesové zkratky",
+            crate::i18n::text("  Nastavení   /   Klávesové zkratky"),
         )?;
-        block(out, x + width - 10, 0, 10, t.bg, t.accent, " Esc zpět")?;
+        block(
+            out,
+            x + width - 10,
+            0,
+            10,
+            t.bg,
+            t.accent,
+            crate::i18n::text(" Esc zpět"),
+        )?;
         self.hit(x + width - 10, 0, 10, Target::Key("Esc"));
         if ed.browsing() {
-            block(out, x, 0, 15, t.bg, t.accent, " Tab Nastavení")?;
+            block(
+                out,
+                x,
+                0,
+                15,
+                t.bg,
+                t.accent,
+                crate::i18n::text(" Tab Nastavení"),
+            )?;
             self.hit(x, 0, 15, Target::Key("Tab"));
         }
         let query = if ed.query.is_empty() {
-            "Piš název akce nebo zkratku"
+            crate::i18n::text("Piš název akce nebo zkratku")
         } else {
             &ed.query
         };
@@ -1224,7 +1354,7 @@ impl Screen {
             width,
             t.fg,
             t.bar,
-            &format!("  Hledat   {query}"),
+            &crate::i18n::format!("  Hledat   {query}", "  Search   {query}"),
         )?;
         block(
             out,
@@ -1233,9 +1363,17 @@ impl Screen {
             title_w,
             t.muted,
             t.side,
-            &format!("  Akce   ·   {}", list.len()),
+            &crate::i18n::format!("  Akce   ·   {}", "  Action   ·   {}", list.len()),
         )?;
-        block(out, x + title_w, 2, key_w, t.muted, t.side, "Zkratka")?;
+        block(
+            out,
+            x + title_w,
+            2,
+            key_w,
+            t.muted,
+            t.side,
+            crate::i18n::text("Zkratka"),
+        )?;
         if second > 0 {
             block(
                 out,
@@ -1244,7 +1382,7 @@ impl Screen {
                 second,
                 t.muted,
                 t.side,
-                "Výchozí",
+                crate::i18n::text("Výchozí"),
             )?;
         }
         let start = ed
@@ -1259,7 +1397,7 @@ impl Screen {
                 width,
                 t.muted,
                 t.bg,
-                "  Žádná shoda   ·   Ctrl+U vyčistit",
+                crate::i18n::text("  Žádná shoda   ·   Ctrl+U vyčistit"),
             )?;
         }
         for (i, &(name, id)) in list.iter().enumerate().skip(start).take(self.page) {
@@ -1301,9 +1439,9 @@ impl Screen {
         let hint = if !ed.message.is_empty() {
             ed.message.as_str()
         } else if ed.capture {
-            "Stiskni novou zkratku"
+            crate::i18n::text("Stiskni novou zkratku")
         } else {
-            "↑ ↓ vybrat    •    Ctrl+U vyčistit hledání"
+            crate::i18n::text("↑ ↓ vybrat    •    Ctrl+U vyčistit hledání")
         };
         block(
             out,
@@ -1315,19 +1453,30 @@ impl Screen {
             &format!(" {hint}"),
         )?;
         if ed.capture && !ed.message.is_empty() {
-            block(out, x, h - 2, width, t.fg, t.bar, " Stiskni novou zkratku")?;
+            block(
+                out,
+                x,
+                h - 2,
+                width,
+                t.fg,
+                t.bar,
+                crate::i18n::text(" Stiskni novou zkratku"),
+            )?;
         }
         let buttons: &[(&str, &str, usize)] = if ed.confirming() {
-            &[("Enter", "Enter Potvrdit", 0), ("Esc", "Esc Zrušit", 0)]
+            &[
+                ("Enter", crate::i18n::text("Enter Potvrdit"), 0),
+                ("Esc", crate::i18n::text("Esc Zrušit"), 0),
+            ]
         } else if ed.capture {
-            &[("Esc", "Esc Zrušit", 1)]
+            &[("Esc", crate::i18n::text("Esc Zrušit"), 1)]
         } else {
             &[
-                ("Enter", "Enter Změnit", 0),
-                ("Delete", "Del Odebrat", 0),
-                ("F2", "F2 Výchozí", 0),
-                ("F9", "F9 Obnovit vše", 1),
-                ("Esc", "Esc Zavřít", 1),
+                ("Enter", crate::i18n::text("Enter Změnit"), 0),
+                ("Delete", crate::i18n::text("Del Odebrat"), 0),
+                ("F2", crate::i18n::text("F2 Výchozí"), 0),
+                ("F9", crate::i18n::text("F9 Obnovit vše"), 1),
+                ("Esc", crate::i18n::text("Esc Zavřít"), 1),
             ]
         };
         let mut offsets = [x, x];
@@ -1367,7 +1516,15 @@ impl Screen {
         for y in 0..h {
             block(out, 0, y, w, t.fg, t.bg, "")?;
         }
-        block(out, x, 0, width, t.bg, t.accent, "  Nastavení")?;
+        block(
+            out,
+            x,
+            0,
+            width,
+            t.bg,
+            t.accent,
+            crate::i18n::text("  Nastavení"),
+        )?;
         block(
             out,
             x + width - 24,
@@ -1375,7 +1532,7 @@ impl Screen {
             24,
             t.bg,
             t.accent,
-            " Tab  Klávesové zkratky",
+            crate::i18n::text(" Tab  Klávesové zkratky"),
         )?;
         self.hit(x + width - 24, 0, 24, Target::Key("Tab"));
         block(
@@ -1387,12 +1544,20 @@ impl Screen {
             t.bar,
             &format!(
                 "  ←    {}   ·   {} / {}",
-                SECTIONS[panel.section],
+                crate::i18n::text(SECTIONS[panel.section]),
                 panel.section + 1,
                 SECTIONS.len()
             ),
         )?;
-        block(out, x + width - 13, 1, 13, t.accent, t.bar, "  Další   →")?;
+        block(
+            out,
+            x + width - 13,
+            1,
+            13,
+            t.accent,
+            t.bar,
+            crate::i18n::text("  Další   →"),
+        )?;
         self.hit(x, 1, 6, Target::Key("Left"));
         self.hit(x + width - 13, 1, 13, Target::Key("Right"));
         self.page = h - 6;
@@ -1454,9 +1619,9 @@ impl Screen {
             t.fg,
             t.bar,
             if confirm {
-                " Enter Potvrdit     Esc Zrušit"
+                crate::i18n::text(" Enter Potvrdit     Esc Zrušit")
             } else {
-                " Enter Změnit      Esc Zavřít     ← → Sekce"
+                crate::i18n::text(" Enter Změnit      Esc Zavřít     ← → Sekce")
             },
         )?;
         self.hit(x, h - 1, 16, Target::Key("Enter"));

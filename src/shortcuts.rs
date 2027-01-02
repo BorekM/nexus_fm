@@ -12,7 +12,7 @@ fn action(id: &str) -> Option<&'static str> {
     COMMANDS
         .iter()
         .find(|(_, key)| *key == id)
-        .map(|(name, _)| *name)
+        .map(|(name, _)| crate::i18n::text(name))
 }
 fn parse(line: &str) -> Option<(&str, &str)> {
     let line = line.trim();
@@ -63,7 +63,7 @@ impl Bindings {
         let path = self
             .file
             .as_ref()
-            .ok_or_else(|| error("Chybí složka nastavení."))?;
+            .ok_or_else(|| error(crate::i18n::text("Chybí složka nastavení.")))?;
         // Preserve comments, manual aliases and unknown entries in older keys.txt files.
         let mut raw = String::new();
         for line in self.raw.split_inclusive('\n') {
@@ -89,9 +89,9 @@ impl Bindings {
                 r => r?,
             };
             if current != self.raw {
-                return Err(error(
+                return Err(error(crate::i18n::text(
                     "Zkratky se změnily jinde. Zavři a znovu otevři nastavení.",
-                ));
+                )));
             }
             Ok(())
         })?;
@@ -103,25 +103,30 @@ impl Bindings {
         let mut map = self.map.clone();
         let old = self.label(id);
         if key.is_empty() && old == "—" {
-            return Err("Akce už nemá přiřazenou zkratku.".into());
+            return Err(crate::i18n::text("Akce už nemá přiřazenou zkratku.").into());
         }
         if key == old {
-            return Err("Tuto zkratku už používáš.".into());
+            return Err(crate::i18n::text("Tuto zkratku už používáš.").into());
         }
         let mut other = None;
         if !key.is_empty() {
             if !supported(key) {
-                return Err("Vyhrazená nebo nepodporovaná zkratka.".into());
+                return Err(crate::i18n::text("Vyhrazená nebo nepodporovaná zkratka.").into());
             }
             let owner = self.resolve(key);
             if owner != id && !owner.is_empty() {
                 if let Some(name) = action(owner) {
                     if old == "—" {
-                        return Err(format!("Obsazeno · {name}. Nejdřív zkratku uvolni."));
+                        return Err(crate::i18n::format!(
+                            "Obsazeno · {name}. Nejdřív zkratku uvolni.",
+                            "In use · {name}. Free the shortcut first."
+                        ));
                     }
                     other = Some((owner, name));
                 } else if self.overrides(key) || reserved(key) {
-                    return Err("Vyhrazená zkratka. Zkus jinou kombinaci.".into());
+                    return Err(
+                        crate::i18n::text("Vyhrazená zkratka. Zkus jinou kombinaci.").into(),
+                    );
                 }
             }
         }
@@ -142,13 +147,19 @@ impl Bindings {
         }
         let alias = terminal_alias(key).filter(|_| !self.overrides(key));
         let message = if let Some((_, name)) = other {
-            format!("Vyměnit? {name} → {old}")
+            crate::i18n::format!("Vyměnit? {name} → {old}", "Swap? {name} → {old}")
         } else if let Some(name) = alias.and_then(action) {
-            format!("Přepsat {key} v terminálu? Původně · {name}")
+            crate::i18n::format!(
+                "Přepsat {key} v terminálu? Původně · {name}",
+                "Override {key} in the terminal? Previously · {name}"
+            )
         } else if key.is_empty() {
-            format!("Odebrat zkratku {old}?")
+            crate::i18n::format!("Odebrat zkratku {old}?", "Remove shortcut {old}?")
         } else {
-            format!("Uložit změnu   {old} → {key}?")
+            crate::i18n::format!(
+                "Uložit změnu   {old} → {key}?",
+                "Save change   {old} → {key}?"
+            )
         };
         Ok((map, message, other.is_some() || alias.is_some()))
     }
@@ -263,7 +274,7 @@ impl Editor {
         let q = fold(&self.query);
         COMMANDS
             .iter()
-            .copied()
+            .map(|&(name, id)| (crate::i18n::text(name), id))
             .filter(|(name, id)| {
                 *id != SETTINGS
                     && (q.is_empty()
@@ -312,12 +323,13 @@ impl Editor {
                 self.cancel();
                 match keys.save(map) {
                     Ok(()) => {
-                        self.message = "Uloženo".into();
+                        self.message = crate::i18n::text("Uloženo").into();
                         self.index = self.index.min(self.entries(keys).len().saturating_sub(1));
                     }
                     Err(e) => {
                         self.warning = true;
-                        self.message = format!("Nelze uložit · {e}")
+                        self.message =
+                            crate::i18n::format!("Nelze uložit · {e}", "Cannot save · {e}")
                     }
                 }
             }
@@ -355,7 +367,7 @@ impl Editor {
                 let mut next = keys.map.clone();
                 next.retain(|k, v| action(k).is_none() && action(v).is_none());
                 self.pending = Some(next);
-                self.message = "Obnovit všechny výchozí zkratky?".into();
+                self.message = crate::i18n::text("Obnovit všechny výchozí zkratky?").into();
                 self.warning = true;
             }
             "Backspace" => {
@@ -405,18 +417,19 @@ impl Bindings {
     pub fn help(&self) -> Vec<String> {
         let mut lines = Vec::new();
         for &(name, id) in COMMANDS {
+            let name = crate::i18n::text(name);
             let key = self.label(id);
             if key != id {
                 if lines.is_empty() {
-                    lines.push("VLASTNÍ ZKRATKY   ·   F11 Nastavení".into());
+                    lines.push(crate::i18n::text("VLASTNÍ ZKRATKY   ·   F11 Nastavení").into());
                 }
                 lines.push(format!("{key:16}{name}"));
             }
         }
         if !lines.is_empty() {
-            lines.extend([String::new(), "VÝCHOZÍ OVLÁDÁNÍ".into()]);
+            lines.extend([String::new(), crate::i18n::text("VÝCHOZÍ OVLÁDÁNÍ").into()]);
         }
-        lines.extend(include_str!("help.txt").lines().map(String::from));
+        lines.extend(crate::i18n::help().lines().map(String::from));
         lines
     }
 }

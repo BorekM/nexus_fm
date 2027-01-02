@@ -13,8 +13,8 @@ on:
       - 'assets/**'
       - 'notices/**'
       - 'docs/**'
-      - 'README.md'
-      - 'CHANGELOG.md'
+      - 'README*.md'
+      - 'CHANGELOG*.md'
       - 'build.rs'
 permissions:
   contents: read

@@ -218,7 +218,7 @@ pub fn free_name(dest: &Path, name: &str) -> io::Result<String> {
             _ => (),
         }
     }
-    Err(error("Volný název se nepodařilo najít."))
+    Err(error(crate::i18n::text("Volný název se nepodařilo najít.")))
 }
 #[derive(Default)]
 pub struct Panel {
@@ -231,6 +231,7 @@ pub struct Panel {
 }
 #[derive(Clone, Copy, PartialEq)]
 enum OptionId {
+    Language,
     Restore,
     Folders,
     ClearFolders,
@@ -264,9 +265,9 @@ pub struct Row {
 }
 fn yes(b: bool) -> &'static str {
     if b {
-        "Zapnuto"
+        crate::i18n::text("Zapnuto")
     } else {
-        "Vypnuto"
+        crate::i18n::text("Vypnuto")
     }
 }
 impl App {
@@ -290,103 +291,135 @@ impl App {
             0 => {
                 row(
                     Restore,
-                    "Obnovit poslední relaci",
+                    crate::i18n::text("Obnovit poslední relaci"),
                     yes(p.restore),
-                    "Po ukončení uloží panely, záložky, kurzor a motiv.",
+                    crate::i18n::text("Po ukončení uloží panely, záložky, kurzor a motiv."),
                 );
                 row(
                     Folders,
-                    "Nastavit výchozí složky",
-                    "První dva panely",
-                    "Použijí se bez uložené relace a bez cest na příkazové řádce.",
+                    crate::i18n::text("Nastavit výchozí složky"),
+                    crate::i18n::text("První dva panely"),
+                    crate::i18n::text(
+                        "Použijí se bez uložené relace a bez cest na příkazové řádce.",
+                    ),
                 );
                 if !p.folders.is_empty() {
                     row(
                         ClearFolders,
-                        "Zrušit výchozí složky",
-                        "Vrátit původní",
+                        crate::i18n::text("Zrušit výchozí složky"),
+                        crate::i18n::text("Vrátit původní"),
                         &format!("{}  ·  {}", p.folders[0].display(), p.folders[1].display()),
                     )
                 }
                 row(
                     Keys,
-                    "Klávesové zkratky",
+                    crate::i18n::text("Klávesové zkratky"),
                     "Tab",
-                    "Upravit zkratky, vyřešit konflikty a obnovit výchozí hodnoty.",
+                    crate::i18n::text(
+                        "Upravit zkratky, vyřešit konflikty a obnovit výchozí hodnoty.",
+                    ),
+                );
+                row(
+                    Language,
+                    crate::i18n::text("Jazyk / Language"),
+                    crate::i18n::current().name(),
+                    crate::i18n::text(
+                        "Změna platí ihned pro okno i terminál a uloží se pro příští spuštění.",
+                    ),
                 );
             }
             1 => {
                 row(
                     Light,
-                    "Barevný motiv",
-                    if self.light { "Světlý" } else { "Tmavý" },
-                    "Platí i pro terminál.",
+                    crate::i18n::text("Barevný motiv"),
+                    if self.light {
+                        crate::i18n::text("Světlý")
+                    } else {
+                        crate::i18n::text("Tmavý")
+                    },
+                    crate::i18n::text("Platí i pro terminál."),
                 );
                 row(
                     Sidebar,
-                    "Postranní panel",
+                    crate::i18n::text("Postranní panel"),
                     yes(self.sidebar),
-                    "Na malé obrazovce zůstane dostupný přes klávesnici.",
+                    crate::i18n::text("Na malé obrazovce zůstane dostupný přes klávesnici."),
                 );
                 row(
                     Font,
-                    "Písmo názvů v okně",
+                    crate::i18n::text("Písmo názvů v okně"),
                     &format!("{} px", p.font),
-                    "Velikost textu v terminálu určuje emulátor terminálu.",
+                    crate::i18n::text("Velikost textu v terminálu určuje emulátor terminálu."),
                 );
                 row(
                     Compact,
-                    "Hustota seznamu v okně",
-                    if p.compact { "Kompaktní" } else { "Běžná" },
-                    "Menší mezery zobrazí více řádků.",
+                    crate::i18n::text("Hustota seznamu v okně"),
+                    if p.compact {
+                        crate::i18n::text("Kompaktní")
+                    } else {
+                        crate::i18n::text("Běžná")
+                    },
+                    crate::i18n::text("Menší mezery zobrazí více řádků."),
                 );
             }
             2 => {
                 let pane = self.pane();
                 row(
                     Layout,
-                    "Rozložení",
+                    crate::i18n::text("Rozložení"),
                     [
                         "",
-                        "Jeden panel",
-                        "Dva panely",
-                        "Panel a náhled",
-                        "Čtyři panely",
+                        crate::i18n::text("Jeden panel"),
+                        crate::i18n::text("Dva panely"),
+                        crate::i18n::text("Panel a náhled"),
+                        crate::i18n::text("Čtyři panely"),
                     ][self.layout],
-                    "Změní rozložení a uloží ho jako výchozí.",
+                    crate::i18n::text("Změní rozložení a uloží ho jako výchozí."),
                 );
                 row(
                     View,
-                    "Zobrazení záložky",
-                    ["Automaticky", "Seznam", "Mřížka"][p.view as usize],
-                    "Pro aktuální a nové záložky. Automatika v okně rozpozná obrázky.",
+                    crate::i18n::text("Zobrazení záložky"),
+                    [
+                        crate::i18n::text("Automaticky"),
+                        crate::i18n::text("Seznam"),
+                        crate::i18n::text("Mřížka"),
+                    ][p.view as usize],
+                    crate::i18n::text(
+                        "Pro aktuální a nové záložky. Automatika v okně rozpozná obrázky.",
+                    ),
                 );
                 row(
                     Sort,
-                    "Řadit podle",
-                    ["Názvu", "Velikosti", "Data"][pane.sort as usize],
-                    "Změní aktivní panel a výchozí řazení.",
+                    crate::i18n::text("Řadit podle"),
+                    [
+                        crate::i18n::text("Názvu"),
+                        crate::i18n::text("Velikosti"),
+                        crate::i18n::text("Data"),
+                    ][pane.sort as usize],
+                    crate::i18n::text("Změní aktivní panel a výchozí řazení."),
                 );
                 row(
                     Hidden,
-                    "Skryté soubory",
+                    crate::i18n::text("Skryté soubory"),
                     yes(pane.hidden),
-                    "Změní aktivní panel a výchozí zobrazení.",
+                    crate::i18n::text("Změní aktivní panel a výchozí zobrazení."),
                 );
                 row(
                     Date,
-                    "Sloupec s datem",
+                    crate::i18n::text("Sloupec s datem"),
                     yes(p.date),
-                    "Datum se ukazuje v dostatečně širokém seznamu.",
+                    crate::i18n::text("Datum se ukazuje v dostatečně širokém seznamu."),
                 );
             }
             3 => {
                 if panel.apps.is_empty() {
                     row(
                         Info,
-                        "Žádná uložená přiřazení",
+                        crate::i18n::text("Žádná uložená přiřazení"),
                         "",
-                        "U souboru zvol Otevřít v… a zaškrtni Vždy používat tento program.",
+                        crate::i18n::text(
+                            "U souboru zvol Otevřít v… a zaškrtni Vždy používat tento program.",
+                        ),
                     )
                 }
                 for (ext, app) in &panel.apps {
@@ -394,74 +427,85 @@ impl App {
                         Remove,
                         &format!(".{ext}"),
                         app,
-                        &format!("{app}  ·  Enter zruší přiřazení v Nexus FM."),
+                        &crate::i18n::format!(
+                            "{app}  ·  Enter zruší přiřazení v Nexus FM.",
+                            "{app}  ·  Enter removes the association in Nexus FM."
+                        ),
                     )
                 }
             }
             4 => row(
                 Shell,
-                "Příkazový řádek",
-                SHELLS[p.shell],
-                "Změna platí pro novou relaci shellu. Běžící shell nejdřív ukonči.",
+                crate::i18n::text("Příkazový řádek"),
+                crate::i18n::text(SHELLS[p.shell]),
+                crate::i18n::text(
+                    "Změna platí pro novou relaci shellu. Běžící shell nejdřív ukonči.",
+                ),
             ),
             5 => {
                 row(
                     Copies,
-                    "Při shodě názvu kopie",
+                    crate::i18n::text("Při shodě názvu kopie"),
                     if p.number_copies {
-                        "Navrhnout číslo"
+                        crate::i18n::text("Navrhnout číslo")
                     } else {
-                        "Zastavit"
+                        crate::i18n::text("Zastavit")
                     },
-                    "U jedné kopie nabídne volný název. Existující soubory nepřepíše.",
+                    crate::i18n::text(
+                        "U jedné kopie nabídne volný název. Existující soubory nepřepíše.",
+                    ),
                 );
                 row(
                     Trash,
-                    "Odložení do koše",
+                    crate::i18n::text("Odložení do koše"),
                     if p.protect_trash {
-                        "Blokováno"
+                        crate::i18n::text("Blokováno")
                     } else {
-                        "Potvrdit ANO"
+                        crate::i18n::text("Potvrdit ANO")
                     },
-                    "Blokování zakáže přesun do .NFM-trash. Obnovení zůstane dostupné.",
+                    crate::i18n::text(
+                        "Blokování zakáže přesun do .NFM-trash. Obnovení zůstane dostupné.",
+                    ),
                 );
             }
             6 => {
                 row(
                     Export,
-                    "Exportovat předvolby",
+                    crate::i18n::text("Exportovat předvolby"),
                     PROFILE,
-                    "V aktivní složce vytvoří profil vzhledu, panelů a operací.",
+                    crate::i18n::text("V aktivní složce vytvoří profil vzhledu, panelů a operací."),
                 );
                 row(
                     Import,
-                    "Importovat předvolby",
-                    "Vybraný soubor .nfm",
-                    "Použije vzhled, panely a operace. Cesty, aplikace a klávesy nezmění.",
+                    crate::i18n::text("Importovat předvolby"),
+                    crate::i18n::text("Vybraný soubor .nfm"),
+                    crate::i18n::text(
+                        "Použije vzhled, panely a operace. Cesty, aplikace a klávesy nezmění.",
+                    ),
                 );
                 row(
                     Backup,
-                    "Zálohovat konfiguraci",
-                    "Vytvořit zálohu",
-                    "Uloží nastavení, klávesy, přiřazení a relaci do složky backups v konfiguraci.",
+                    crate::i18n::text("Zálohovat konfiguraci"),
+                    crate::i18n::text("Vytvořit zálohu"),
+                    crate::i18n::text("Uloží nastavení, klávesy, přiřazení a relaci do složky backups v konfiguraci."),
                 );
             }
             _ => {
-                row(AutoUpdates, "Upozorňovat na aktualizace", yes(p.update_notifications), "Při spuštění ověří stabilní vydání na GitHubu. Odesílá jen běžný HTTPS požadavek bez cest či nastavení.");
+                row(AutoUpdates, crate::i18n::text("Upozorňovat na aktualizace"), yes(p.update_notifications), crate::i18n::text("Při spuštění ověří stabilní vydání na GitHubu. Odesílá jen běžný HTTPS požadavek bez cest či nastavení."));
                 row(
                     CheckUpdates,
-                    "Zkontrolovat novou verzi",
+                    crate::i18n::text("Zkontrolovat novou verzi"),
                     if self.updates.pending() {
-                        "Kontroluji…"
+                        crate::i18n::text("Kontroluji…")
                     } else {
-                        "Zkontrolovat nyní"
+                        crate::i18n::text("Zkontrolovat nyní")
                     },
                     &self.updates.message,
                 );
                 row(
                     ReleasePage,
-                    "Otevřít stránku vydání",
-                    "Webový prohlížeč",
+                    crate::i18n::text("Otevřít stránku vydání"),
+                    crate::i18n::text("Webový prohlížeč"),
                     &self.updates.message,
                 );
             }
@@ -526,7 +570,10 @@ impl App {
                         .map(|r| r.url())
                         .unwrap_or_else(|| crate::updates::RELEASES.into());
                     match self.opener.release_page(&url) {
-                        Ok(()) => panel.message = "Stránka vydání předána prohlížeči.".into(),
+                        Ok(()) => {
+                            panel.message =
+                                crate::i18n::text("Stránka vydání předána prohlížeči.").into()
+                        }
                         Err(e) => {
                             panel.failed = true;
                             panel.message = e.to_string();
@@ -538,10 +585,13 @@ impl App {
                     let result = self
                         .settings_dir
                         .as_deref()
-                        .ok_or_else(|| error("Chybí složka nastavení."))
+                        .ok_or_else(|| error(crate::i18n::text("Chybí složka nastavení.")))
                         .and_then(crate::configuration::backup);
                     match result {
-                        Ok(path) => panel.message = format!("Záloha: {}", path.display()),
+                        Ok(path) => {
+                            panel.message =
+                                crate::i18n::format!("Záloha: {}", "Backup: {}", path.display())
+                        }
                         Err(e) => {
                             panel.failed = true;
                             panel.message = e.to_string();
@@ -559,19 +609,29 @@ impl App {
                 }
                 if panel.confirm.take().is_none() {
                     panel.confirm = match id {
-                        Restore if self.prefs.restore => {
-                            Some("Vypnout obnovu a smazat uloženou relaci?".into())
+                        Restore if self.prefs.restore => Some(
+                            crate::i18n::text("Vypnout obnovu a smazat uloženou relaci?").into(),
+                        ),
+                        ClearFolders => {
+                            Some(crate::i18n::text("Vrátit spouštění v pracovní složce?").into())
                         }
-                        ClearFolders => Some("Vrátit spouštění v pracovní složce?".into()),
-                        Folders => Some(format!(
+                        Folders => Some(crate::i18n::format!(
                             "Uložit {} a {}?",
+                            "Save {} and {}?",
                             self.panes[0].path.display(),
                             self.panes[1].path.display()
                         )),
-                        Remove => Some(format!("Zrušit přiřazení pro {}?", rows[i].name)),
-                        Import => Some("Použít profil z vybraného souboru .nfm?".into()),
-                        Export => Some(format!(
+                        Remove => Some(crate::i18n::format!(
+                            "Zrušit přiřazení pro {}?",
+                            "Remove the association for {}?",
+                            rows[i].name
+                        )),
+                        Import => Some(
+                            crate::i18n::text("Použít profil z vybraného souboru .nfm?").into(),
+                        ),
+                        Export => Some(crate::i18n::format!(
                             "Uložit {PROFILE} do {}?",
+                            "Save {PROFILE} in {}?",
                             self.panes[self.active].path.display()
                         )),
                         _ => None,
@@ -585,7 +645,7 @@ impl App {
                 let panel = self.options.as_mut().unwrap();
                 panel.index = i.min(last);
                 match result {
-                    Ok(()) => panel.message = "Uloženo".into(),
+                    Ok(()) => panel.message = crate::i18n::text("Uloženo").into(),
                     Err(e) => {
                         panel.message = e.to_string();
                         panel.failed = true
@@ -633,7 +693,13 @@ impl App {
         let dir = self
             .settings_dir
             .clone()
-            .ok_or_else(|| error("Chybí složka nastavení."))?;
+            .ok_or_else(|| error(crate::i18n::text("Chybí složka nastavení.")))?;
+        if id == Language {
+            crate::i18n::save(&dir, crate::i18n::current().other())?;
+            self.status.clear();
+            self.updates = Default::default();
+            return Ok(());
+        }
         let mut p = self.prefs.clone();
         let active = self.pane();
         match id {
@@ -660,7 +726,9 @@ impl App {
                     }
                 }
                 if p.shell == self.prefs.shell {
-                    return Err(error("Žádný další podporovaný shell nebyl nalezen."));
+                    return Err(error(crate::i18n::text(
+                        "Žádný další podporovaný shell nebyl nalezen.",
+                    )));
                 }
             }
             Export => {
@@ -682,10 +750,10 @@ impl App {
                 let e = active
                     .current()
                     .filter(|e| e.kind == Kind::File)
-                    .ok_or_else(|| error("Vyber soubor .nfm."))?;
+                    .ok_or_else(|| error(crate::i18n::text("Vyber soubor .nfm.")))?;
                 let path = active.path.join(&e.name);
                 if crate::associations::extension(&path).as_deref() != Some("nfm") {
-                    return Err(error("Vyber soubor .nfm."));
+                    return Err(error(crate::i18n::text("Vyber soubor .nfm.")));
                 }
                 p.import(&crate::storage::read(&path)?)?;
             }
@@ -698,7 +766,9 @@ impl App {
             _ => return Ok(()),
         }
         if Prefs::load(Some(&dir)).is_ok_and(|stored| stored != self.prefs) {
-            return Err(error("Nastavení změnilo jiné okno. Spusť Nexus FM znovu."));
+            return Err(error(crate::i18n::text(
+                "Nastavení změnilo jiné okno. Spusť Nexus FM znovu.",
+            )));
         }
         p.save(&dir)?;
         self.prefs = p;

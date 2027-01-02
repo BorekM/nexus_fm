@@ -20,7 +20,7 @@ impl Opener {
                 s.starts_with("/tag/v") && s[6..].bytes().all(|b| b.is_ascii_digit() || b == b'.')
             })
         {
-            return Err(error("Neplatná stránka vydání."));
+            return Err(error(crate::i18n::text("Neplatná stránka vydání.")));
         }
         #[cfg(test)]
         {
@@ -34,7 +34,7 @@ impl Opener {
     }
     pub fn open(&mut self, path: &Path) -> io::Result<()> {
         if !std::fs::metadata(path)?.is_file() {
-            return Err(error("Otevřít lze jen běžný soubor."));
+            return Err(error(crate::i18n::text("Otevřít lze jen běžný soubor.")));
         }
         // Unit tests must not start a desktop application. The actual OS
         // handoff is exercised separately against a temporary file association.
@@ -61,17 +61,21 @@ impl Opener {
         let _ = remember;
         use crate::chooser::Program;
         if !std::fs::metadata(path)?.is_file() {
-            return Err(error("Vyber běžný soubor."));
+            return Err(error(crate::i18n::text("Vyber běžný soubor.")));
         }
         if let Program::Executable(exe) = &program {
             if !exe.is_absolute() || !exe.is_file() {
-                return Err(error("Zadej úplnou cestu k programu bez parametrů."));
+                return Err(error(crate::i18n::text(
+                    "Zadej úplnou cestu k programu bez parametrů.",
+                )));
             }
             #[cfg(unix)]
             {
                 use std::os::unix::fs::PermissionsExt;
                 if std::fs::metadata(exe)?.permissions().mode() & 0o111 == 0 {
-                    return Err(error("Vybraný program nemá právo spuštění."));
+                    return Err(error(crate::i18n::text(
+                        "Vybraný program nemá právo spuštění.",
+                    )));
                 }
             }
         }
@@ -91,7 +95,9 @@ impl Opener {
                 #[cfg(unix)]
                 Program::Desktop(desktop) => {
                     if !desktop.is_file() {
-                        return Err(error("Aplikace již není dostupná. Použij Otevřít v…"));
+                        return Err(error(crate::i18n::text(
+                            "Aplikace již není dostupná. Použij Otevřít v…",
+                        )));
                     }
                     let mut gio = Command::new("gio");
                     gio.arg("launch").arg(desktop);
@@ -104,14 +110,21 @@ impl Opener {
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .spawn()
-                .map_err(|e| error(&format!("Zvolenou aplikaci nelze spustit. {e}")))?;
+                .map_err(|e| {
+                    error(&crate::i18n::format!(
+                        "Zvolenou aplikaci nelze spustit. {e}",
+                        "Cannot start the selected application. {e}"
+                    ))
+                })?;
             // gio exits once it has handed off the document. Do not wait on
             // manually selected executables, which may stay open indefinitely.
             #[cfg(unix)]
             if wait_for_launcher {
                 let mut launcher = child;
                 if !launcher.wait()?.success() {
-                    return Err(error("Aplikaci nelze spustit. Přiřazení se nezměnilo."));
+                    return Err(error(crate::i18n::text(
+                        "Aplikaci nelze spustit. Přiřazení se nezměnilo.",
+                    )));
                 }
                 return Ok(());
             }
@@ -129,8 +142,7 @@ impl Opener {
                 Ok(None) => return true,
                 Ok(Some(status)) if status.success() => (),
                 _ => {
-                    failure = Some(error(&format!(
-                        "Soubor {} nelze otevřít. Zkontroluj aplikaci a grafické prostředí. Zkus Otevřít v…",
+                    failure = Some(error(&crate::i18n::format!("Soubor {} nelze otevřít. Zkontroluj aplikaci a grafické prostředí. Zkus Otevřít v…", "Cannot open file {}. Check the application and graphical environment. Try Open with…",
                         path.file_name().unwrap_or_default().to_string_lossy()
                     )))
                 }
@@ -159,8 +171,9 @@ fn start(path: &Path) -> io::Result<Option<Child>> {
     }
     .map(Some)
     .map_err(|e| {
-        error(&format!(
-            "Nelze spustit výchozí aplikaci přes xdg-open ani gio. {e}"
+        error(&crate::i18n::format!(
+            "Nelze spustit výchozí aplikaci přes xdg-open ani gio. {e}",
+            "Cannot start the default application using xdg-open or gio. {e}"
         ))
     })
 }
@@ -185,12 +198,13 @@ fn start(path: &Path) -> io::Result<Option<Child>> {
     let result = unsafe { ShellExecuteW(0, null(), name.as_ptr(), null(), null(), 1) };
     match result {
         33.. => Ok(None),
-        31 | 27 => Err(error(
+        31 | 27 => Err(error(crate::i18n::text(
             "Pro tento typ souboru není nastavená výchozí aplikace.",
-        )),
-        5 => Err(error("Přístup k souboru byl odepřen.")),
-        code => Err(error(&format!(
-            "Windows nemůže soubor otevřít (kód {code})."
+        ))),
+        5 => Err(error(crate::i18n::text("Přístup k souboru byl odepřen."))),
+        code => Err(error(&crate::i18n::format!(
+            "Windows nemůže soubor otevřít (kód {code}).",
+            "Windows cannot open the file (code {code})."
         ))),
     }
 }

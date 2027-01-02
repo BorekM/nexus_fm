@@ -1,5 +1,7 @@
 # Aktualizace a distribuce Nexus FM 0.9.6
 
+[English](UPDATES.md) | **Čeština**
+
 ## Kontrola nové verze
 
 V okně i v terminálu otevři **F11 → Aktualizace → Zkontrolovat novou verzi**. Výsledek se zobrazí dole v nastavení. **Otevřít stránku vydání** předá stránku GitHub Releases výchozímu prohlížeči. Pokud je k dispozici novější stabilní verze, otevře přímo její stránku.

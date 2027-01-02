@@ -1,0 +1,115 @@
+QUICK ACCESS
+Ctrl+K          Commands, files and favorites
+                > commands only, @ favorites only
+Ctrl+F or /     Find a name in the current folder
+Ctrl+L          Enter a path (~ is your home folder)
+Alt+B           Focus the sidebar
+                ↑ ↓ select, Enter open, Esc back
+Ctrl+D          Add or remove a favorite folder
+Ctrl+H          Show or hide hidden files
+Ctrl+R          Refresh listings
+Alt+T           Terminal (exit ends the shell)
+F1 or ?         Help
+Alt+F1          About Nexus FM (also click the title)
+                Command line: --help, --version, --about
+F11             Settings · Session and preferences
+q or F10        Quit from the main screen
+
+NAVIGATION AND TABS
+Tab / Shift+Tab Next / previous panel
+Ctrl+1, 2, 4    One, two or four panels
+Ctrl+3          Preview beside the list
+Ctrl+T / Ctrl+W New tab / close tab
+Ctrl+Shift+T    Restore a closed tab
+Ctrl+Tab        Next tab (also Alt+N)
+Ctrl+Shift+Tab  Previous tab
+Alt+← / Alt+→   Back / forward
+↑ ↓ or k j      Move through the listing
+Home / End      First / last
+PgUp / PgDn     One page
+Enter           Open a folder or file in the default application
+Ctrl+O          Open with… (choose an application)
+                F2  Always use this program in NFM
+                    Applies to the same extension after restarting.
+                F4  Remove the saved association for the extension
+                Without the checkbox, applies only once.
+Alt+O           Context menu for the selected item
+F3 / Space      File preview, ← → browse files
+Backspace       Up one level (also Alt+↑)
+Alt+Enter       Properties
+
+SELECTION AND FILES
+Insert          Toggle selection and move on
+Shift+↑ / ↓     Select a range
+Ctrl+A / Ctrl+I Select all / invert selection
+Ctrl+M          Select by pattern, e.g. *.jpg
+Ctrl+C / Ctrl+X Copy / cut in NFM
+Ctrl+V          Paste into the active folder after confirmation
+Ctrl+Z          Undo move, rename or trash, one item at a time
+F2              Rename one item
+F4              New empty file
+F5 / F6         Copy / move to the opposite panel
+F7              New folder (also Ctrl+Shift+N)
+F8 or Delete    Move to .NFM-trash after typing YES
+F9              Restore the last trashed item in this session
+Esc             Clear selection and the NFM clipboard
+
+VIEW
+Alt+S           Sort by name, size or date
+Ctrl+G          List / grid
+Ctrl+J          Light / dark theme
+Ctrl+B          Show or hide sidebar
+
+GRAPHICAL WINDOW
+Ctrl + wheel    Change tile size (also Ctrl +/−)
+Ctrl+0          Default tile size
+
+TERMINAL
+1 / 2 / 3 / 4   Panels, as with Ctrl+1 through Ctrl+4
+F12             Command palette (also Ctrl+K)
+Alt+J           Switch light and dark themes
+Alt+M / I / H   Pattern / invert selection / hidden files
+Alt+N / P / R   Next / previous / restore tab
+Right click     Select or deselect an item
+Alt + right     Context menu
+Double click    Open an item
+Wheel           Scroll three rows
+Persistent sidebar from 106 × 16; Alt+B also works in smaller windows.
+
+SETTINGS   F11
+← →             Change section
+↑ ↓             Select an item
+Enter           Change or confirm
+Tab             Switch to the shortcut editor and back
+Esc             Cancel confirmation or close
+General         Restore last session, default folders, Language / Jazyk
+Appearance      Theme, sidebar, font and window density
+Panels          Layout, grid, sorting, date column
+Applications    View and remove saved associations
+Terminal        Choose the shell for the next launch
+Operations      Copy names and trash protection
+Profiles        Transfer preferences (.nfm), configuration backup
+Updates         Version check, optional notification, release page
+
+COMMAND-LINE UPDATES AND BACKUPS
+--check-update           Check the published stable release
+--verify-download FILE   Verify SHA-256 and size using GitHub Release
+--backup-config          Back up configuration and print its path
+--lang en|cs             Language for this launch (also --lang=en)
+Default language: English. F11 → General → Language / Jazyk saves your choice.
+
+SHORTCUT SETTINGS   F11 then Tab
+Type an action name or shortcut. Ctrl+U clears the search.
+↑ ↓             Select an action
+Enter           Start editing, then press a new combination
+Enter / Esc     Save / cancel the proposal
+F2 / Delete     Restore default / remove shortcut
+F9              Restore all after confirmation
+Esc             Close settings
+
+DIALOGS
+Ctrl+U          Clear input
+Enter / Esc     Confirm / cancel
+Esc while copying  Stop; a temporary copy may remain
+
+If the terminal intercepts a shortcut, find the action using Ctrl+K.

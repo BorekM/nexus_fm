@@ -652,3 +652,60 @@ fn preferences_theme_and_session_grid_survive_desktop_start() {
     let desktop = Desktop::new(f.resume());
     assert!(desktop.app.light && !desktop.app.pane().grid());
 }
+
+#[test]
+fn language_switch_updates_visible_gui_labels_at_minimum_size() {
+    let fixture = Fixture::new();
+    let mut driver = Driver::new(&fixture);
+    driver.screen_size = vec2(840., 510.);
+    crate::i18n::set(crate::i18n::Language::English);
+    driver.key(Key::F11);
+    driver.key(Key::End);
+    let frame = driver.frame(vec![]);
+    for label in ["Settings", "General", "Language / Jazyk", "English"] {
+        let text = frame
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                eg::Shape::Text(text) if text.galley.text() == label => {
+                    Some((shape.clip_rect, text.visual_bounding_rect()))
+                }
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("Missing English label: {label}"));
+        assert!(
+            text.0.expand(1.).contains_rect(text.1),
+            "Clipped {label}: {text:?}"
+        );
+    }
+    driver.key(Key::Enter);
+    assert_eq!(crate::i18n::current(), crate::i18n::Language::Czech);
+    let frame = driver.frame(vec![]);
+    for label in ["Nastavení", "Obecné", "Jazyk / Language", "Čeština"] {
+        assert!(
+            frame.shapes.iter().any(|shape| matches!(&shape.shape,
+            eg::Shape::Text(text) if text.galley.text() == label)),
+            "Missing Czech label: {label}"
+        );
+    }
+    driver.key(Key::Enter);
+    assert_eq!(crate::i18n::current(), crate::i18n::Language::English);
+}
+
+#[test]
+fn cached_graphical_preview_changes_language_without_changing_selection() {
+    let fixture = Fixture::new();
+    fs::write(fixture.0.join("L/empty.txt"), "").unwrap();
+    let mut driver = Driver::new(&fixture);
+    driver.modified(Key::Num3, Modifiers::CTRL);
+    assert!(driver
+        .desktop
+        .quick
+        .as_ref()
+        .unwrap()
+        .2
+        .contains("prázdný soubor"));
+    crate::i18n::set(crate::i18n::Language::English);
+    driver.frame(vec![]);
+    assert_eq!(driver.desktop.quick.as_ref().unwrap().2, "(empty file)");
+}

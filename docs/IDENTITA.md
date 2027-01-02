@@ -1,5 +1,7 @@
 # Identita Nexus FM
 
+[English](IDENTITY.md) | **Čeština**
+
 Veřejný název je **Nexus FM**, zkratka **NFM**. „FM“ znamená file manager. Název v okně, terminálu, dialogu O aplikaci, výstupu `--version`, nabídce Linuxu a vlastnostech EXE je Nexus FM.
 
 ![Symbol Nexus FM](../assets/nexus-fm.svg)

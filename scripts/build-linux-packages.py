@@ -77,7 +77,7 @@ def stage_system(payload, binary, version):
         copy(ROOT / f"assets/nexus-fm-{size}.png", usr / f"share/icons/hicolor/{size}x{size}/apps/nexus-fm.png", 0o644)
     copy(ROOT / "assets/nexus-fm.svg", usr / "share/icons/hicolor/scalable/apps/nexus-fm.svg", 0o644)
     doc = usr / "share/doc/nexus-fm"
-    for name in ("README.md", "CHANGELOG.md", "LICENSE"):
+    for name in ("README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "LICENSE"):
         copy(ROOT / name, doc / name, 0o644)
     for name in ("docs", "notices"):
         shutil.copytree(ROOT / name, doc / name)
@@ -221,7 +221,7 @@ def archive_tree(tree, target, name):
 def source_archive(work, output, version):
     source = work / f"NexusFM-{version}-source"
     source.mkdir()
-    for name in ("Cargo.toml", "Cargo.lock", "build.rs", "src", "assets", "scripts", "packaging", ".cargo", ".github", ".gitattributes", "tests", "docs", "README.md", "CHANGELOG.md", "LICENSE", "notices"):
+    for name in ("Cargo.toml", "Cargo.lock", "build.rs", "src", "assets", "scripts", "packaging", ".cargo", ".github", ".gitattributes", "tests", "docs", "README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "LICENSE", "notices"):
         origin = ROOT / name
         if origin.is_dir():
             shutil.copytree(origin, source / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))

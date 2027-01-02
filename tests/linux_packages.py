@@ -58,6 +58,8 @@ def check_tree(tree, version, env):
     assert (tree / "usr/share/doc/nexus-fm/LICENSE").is_file()
     assert (tree / "usr/share/doc/nexus-fm/notices/crates.txt").is_file()
     assert (tree / "usr/share/doc/nexus-fm/docs/DISTRIBUCE-LINUX.md").is_file()
+    for name in ("README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "docs/USER-GUIDE.md"):
+        assert (tree / "usr/share/doc/nexus-fm" / name).is_file()
     desktop = tree / "usr/share/applications/nexus-fm.desktop"
     subprocess.run(["desktop-file-validate", str(desktop)], check=True)
     assert "Exec=nexus --gui" in desktop.read_text()

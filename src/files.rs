@@ -99,7 +99,9 @@ pub fn valid_name(s: &str) -> io::Result<&OsStr> {
         || s.chars()
             .any(|c| c.is_control() || r#"\/:*?"<>|"#.contains(c))
     {
-        return Err(error("Zadej jeden platný název bez cesty."));
+        return Err(error(crate::i18n::text(
+            "Zadej jeden platný název bez cesty.",
+        )));
     }
     let base = s
         .split('.')
@@ -116,13 +118,17 @@ pub fn valid_name(s: &str) -> io::Result<&OsStr> {
             "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
         )
     {
-        return Err(error("Tento název je ve Windows vyhrazen."));
+        return Err(error(crate::i18n::text(
+            "Tento název je ve Windows vyhrazen.",
+        )));
     }
     Ok(s.as_ref())
 }
 pub fn unused(p: &Path) -> io::Result<()> {
     match fs::symlink_metadata(p) {
-        Ok(_) => Err(error("Cíl už existuje. Zvol jiný název.")),
+        Ok(_) => Err(error(crate::i18n::text(
+            "Cíl už existuje. Zvol jiný název.",
+        ))),
         Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
         Err(e) => Err(e),
     }
@@ -152,7 +158,9 @@ pub fn move_to(src: &Path, dst: &Path) -> io::Result<()> {
     unused(dst)?;
     exclusive_rename(src, dst).map_err(|e| {
         if e.kind() == io::ErrorKind::CrossesDevices {
-            error("Mezi disky použij F5 a po kontrole kopie F8.")
+            error(crate::i18n::text(
+                "Mezi disky použij F5 a po kontrole kopie F8.",
+            ))
         } else {
             e
         }
@@ -167,7 +175,7 @@ pub struct Progress {
 impl Progress {
     fn check(&self) -> io::Result<()> {
         if self.cancel.load(Ordering::Relaxed) {
-            Err(error("Kopírování zrušeno."))
+            Err(error(crate::i18n::text("Kopírování zrušeno.")))
         } else {
             Ok(())
         }
@@ -190,15 +198,17 @@ pub fn open_regular(path: &Path) -> io::Result<File> {
     }
     let file = options.open(path)?;
     if classify(&file.metadata()?) != Kind::File {
-        return Err(error("Položka není běžný soubor."));
+        return Err(error(crate::i18n::text("Položka není běžný soubor.")));
     }
     Ok(file)
 }
 pub fn copy(src: &Path, dst: &Path, progress: &Progress) -> io::Result<()> {
     unused(dst)?;
-    let parent = dst.parent().ok_or_else(|| error("Chybí cílová složka."))?;
+    let parent = dst
+        .parent()
+        .ok_or_else(|| error(crate::i18n::text("Chybí cílová složka.")))?;
     if fs::canonicalize(parent)?.starts_with(fs::canonicalize(src)?) {
-        return Err(error("Složku nelze kopírovat do sebe."));
+        return Err(error(crate::i18n::text("Složku nelze kopírovat do sebe.")));
     }
     progress.check()?;
     // Only expose a completed copy under the requested name.
@@ -213,7 +223,10 @@ pub fn copy(src: &Path, dst: &Path, progress: &Progress) -> io::Result<()> {
         .and_then(|_| move_to(&partial, dst))
         .map_err(|e| {
             if partial.exists() {
-                error(&format!("{e} Zůstala pracovní kopie .NFM-part-…"))
+                error(&crate::i18n::format!(
+                    "{e} Zůstala pracovní kopie .NFM-part-…",
+                    "{e} A temporary copy .NFM-part-… remains."
+                ))
             } else {
                 e
             }
@@ -228,7 +241,7 @@ fn copy_item(
 ) -> io::Result<()> {
     progress.check()?;
     if depth > 96 {
-        return Err(error("Příliš hluboká struktura složek."));
+        return Err(error(crate::i18n::text("Příliš hluboká struktura složek.")));
     }
     let meta = fs::symlink_metadata(src)?;
     #[cfg(unix)]
@@ -276,7 +289,9 @@ fn copy_item(
                 progress.check()?;
                 let count = input.read(buf)?;
                 if count as u64 > remaining || (count == 0 && remaining != 0) {
-                    return Err(error("Velikost zdroje se během kopírování změnila."));
+                    return Err(error(crate::i18n::text(
+                        "Velikost zdroje se během kopírování změnila.",
+                    )));
                 }
                 if count == 0 {
                     break;
@@ -289,7 +304,11 @@ fn copy_item(
             out.set_permissions(permissions)?;
             out.sync_all()?;
         }
-        _ => return Err(error("Odkazy a speciální soubory nelze kopírovat.")),
+        _ => {
+            return Err(error(crate::i18n::text(
+                "Odkazy a speciální soubory nelze kopírovat.",
+            )))
+        }
     }
     Ok(())
 }
@@ -306,14 +325,16 @@ fn private_dir(path: &Path) -> io::Result<()> {
 pub fn trash(src: &Path) -> io::Result<PathBuf> {
     let bin = src
         .parent()
-        .ok_or_else(|| error("Chybí nadřazená složka."))?
+        .ok_or_else(|| error(crate::i18n::text("Chybí nadřazená složka.")))?
         .join(BIN);
     if src.components().any(|c| {
         [BIN, LEGACY_BIN]
             .iter()
             .any(|name| c.as_os_str().eq_ignore_ascii_case(name))
     }) {
-        return Err(error("Položky koše nelze znovu odložit."));
+        return Err(error(crate::i18n::text(
+            "Položky koše nelze znovu odložit.",
+        )));
     }
     match private_dir(&bin) {
         Ok(()) => (),
@@ -321,7 +342,7 @@ pub fn trash(src: &Path) -> io::Result<PathBuf> {
         Err(e) => return Err(e),
     }
     if classify(&fs::symlink_metadata(&bin)?) != Kind::Dir {
-        return Err(error("Neplatná složka koše."));
+        return Err(error(crate::i18n::text("Neplatná složka koše.")));
     }
     let id = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -329,7 +350,10 @@ pub fn trash(src: &Path) -> io::Result<PathBuf> {
         .as_nanos();
     let slot = bin.join(format!("{}-{}", id, std::process::id()));
     private_dir(&slot)?;
-    let dest = slot.join(src.file_name().ok_or_else(|| error("Neplatný název."))?);
+    let dest = slot.join(
+        src.file_name()
+            .ok_or_else(|| error(crate::i18n::text("Neplatný název.")))?,
+    );
     if let Err(e) = move_to(src, &dest) {
         let _ = fs::remove_dir(slot);
         return Err(e);
@@ -338,8 +362,14 @@ pub fn trash(src: &Path) -> io::Result<PathBuf> {
 }
 
 pub fn preview(path: &Path) -> io::Result<Vec<String>> {
+    preview_in(path, crate::i18n::current())
+}
+pub fn preview_in(path: &Path, language: crate::i18n::Language) -> io::Result<Vec<String>> {
     if classify(&fs::symlink_metadata(path)?) != Kind::File {
-        return Err(error("Náhled je jen pro běžné soubory."));
+        return Err(error(crate::i18n::text_for(
+            language,
+            "Náhled je jen pro běžné soubory.",
+        )));
     }
     let mut data = Vec::new();
     open_regular(path)?.take(65537).read_to_end(&mut data)?;
@@ -353,17 +383,20 @@ pub fn preview(path: &Path) -> io::Result<Vec<String>> {
         }
     }
     if data.contains(&0) {
-        return Err(error("Binární soubor bez textového náhledu."));
+        return Err(error(crate::i18n::text_for(
+            language,
+            "Binární soubor bez textového náhledu.",
+        )));
     }
     let mut lines: Vec<_> = String::from_utf8_lossy(&data)
         .lines()
         .map(|s| s.replace('\t', "    "))
         .collect();
     if lines.is_empty() {
-        lines.push("(prázdný soubor)".into())
+        lines.push(crate::i18n::text_for(language, "(prázdný soubor)").into())
     }
     if truncated {
-        lines.push("… další obsah přesahuje 64 KiB".into())
+        lines.push(crate::i18n::text_for(language, "… další obsah přesahuje 64 KiB").into())
     }
     Ok(lines)
 }

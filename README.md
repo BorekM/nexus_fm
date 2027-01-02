@@ -1,305 +1,327 @@
-# Nexus FM 0.9.6
+# Nexus FM 0.9.9
 
-<img src="assets/nexus-fm.svg" width="96" height="96" alt="Logo Nexus FM">
+**English** | [Čeština](README.cs.md)
 
-Český vícepanelový správce místních souborů pro Windows a Linux. Jeden program nabízí grafické okno i režim pro terminál. Obě rozhraní používají společné souborové operace a většinu klávesových zkratek.
-Vytvořen s AI.
+<img src="assets/nexus-fm.svg" width="96" height="96" alt="Nexus FM logo">
 
-[Rychlá uživatelská příručka](docs/UZIVATELSKA-PRIRUCKA.md) · [Licence](LICENSE) · [Přehled licencí knihoven](notices/README.md) · [Identita a ikony](docs/IDENTITA.md) · [Postup vydání](docs/VYDANI.md)
+A multi-panel local file manager for Windows and Linux, available in English and Czech. One program provides a graphical window and a terminal mode. Both interfaces share file operations and most keyboard shortcuts.
+Created with AI assistance.
 
-Zobrazovaný název je **Nexus FM**. Na Linuxu se aplikace spouští příkazem **`nexus`**, pro kompatibilitu zůstává také `NFM`. Vnitřní binárka a program Windows mají stále název `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+[Quick user guide](docs/USER-GUIDE.md) · [License](LICENSE) · [Library licenses](notices/README.md) · [Identity and icons](docs/IDENTITY.md) · [Release procedure](docs/RELEASING.md)
 
-## 0.9.6 – Aktualizace a distribuce
+The display name is **Nexus FM**. On Linux, launch it with **`nexus`**; `NFM` remains available for compatibility. The internal binary and Windows program are still named `NFM` / `NFM.exe`; configuration and working filenames are also unchanged.
 
-- [x] Společný workflow pro sestavení a testy Windows a Linuxu, příprava konceptu vydání z tagu.
-- [x] Ruční kontrola nové stabilní verze a volitelné upozornění při spuštění, ve výchozím stavu vypnuté.
-- [x] Ověřování velikosti a SHA-256 stažených souborů proti GitHub Release.
-- [x] Zálohy konfigurace a migrace předvoleb se zachováním původních dat.
-- [x] [Historie změn – CHANGELOG](CHANGELOG.md).
+## Language
 
-Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zálohu vytvoříš přes **F11 → Profily → Zálohovat konfiguraci**. [Podrobný postup aktualizace, integrity a obnovy konfigurace](docs/AKTUALIZACE.md).
+English is the default. **F11 → General → Language / Jazyk** switches to **Čeština** immediately and saves the choice for future launches. In Czech, use **F11 → Obecné → Jazyk / Language** to switch back. `--lang en` or `--lang cs` overrides the saved language for one invocation, including command-line help, About and update checks:
 
-## 0.9.4 – Distribuce pro Linux
+```sh
+nexus --lang cs --tui
+nexus --lang en --help
+# Windows: .\NFM.exe --lang cs --gui
+```
 
-- [x] DEB pro Debian, Ubuntu a Mint, RPM pro Fedoru a openSUSE.
-- [x] AppImage a přenosný TAR.GZ pro Linux x86-64 s glibc 2.35 nebo novější.
-- [x] Položka Nexus FM v nabídce aplikací a příkaz `nexus`.
-- [x] Kontextové nabídky Dolphin a Nemo; uživatelská integrace Nautilu a Thunaru.
-- [x] Správa integrace pomocí `nexus --integrate`, volitelně `--thunar`, a `nexus --unintegrate`.
+Every documentation page has **English | Čeština** links at the top. They work on GitHub and in local Markdown readers, independently of the application's language setting. Legal license texts remain in their original form.
 
-[Instalace, podporovaná prostředí a sestavení Linux balíčků](docs/DISTRIBUCE-LINUX.md). Výstupy sestavení jsou v `dist/linux/` včetně kontrolních součtů. Instalace DEB/RPM zachová nastavení a nemění výchozí správce souborů.
+## 0.9.6 – Updates and distribution
 
-## 0.9.3 – Instalátor pro Windows
+- [x] Shared workflow for Windows and Linux builds and tests, preparing a draft release from a tag.
+- [x] Manual stable-version checks and optional startup notifications, disabled by default.
+- [x] Download size and SHA-256 verification against GitHub Release.
+- [x] Configuration backups and preference migration preserving original data.
+- [x] [Change history – CHANGELOG](CHANGELOG.md).
 
-- [x] EXE průvodce v češtině a angličtině s výběrem adresáře.
-- [x] Instalace pro aktuálního uživatele bez požadavku na administrátorská práva.
-- [x] Zástupce v nabídce Start a volitelně na ploše.
-- [x] Volitelné přidání do uživatelského PATH.
-- [x] Volitelná kontextová nabídka **Otevřít v Nexus FM** pro složky, disky a pozadí Průzkumníka.
-- [x] Aktualizace se zachováním nastavení a ochrana před přepsáním běžící aplikace.
-- [x] Odinstalátor se zachováním uživatelských dat.
-- [x] Příprava podepisování aplikace, instalátoru a odinstalátoru přes Windows SDK SignTool.
+Use **F11 → Updates** to check releases and open the release page. Create a backup with **F11 → Profiles → Back up configuration**. [Detailed update, integrity and configuration restore instructions](docs/UPDATES.md).
 
-[Instalace, sestavení a podepisování Windows balíčku](docs/INSTALATOR-WINDOWS.md). Běžné sestavení instalátoru je nepodepsané; podepsání vyžaduje dostupný certifikát. Nativní ověření instalace provádí samostatný workflow `Windows installer`.
+## 0.9.4 – Linux distribution
 
-## 0.9.2 – Identita aplikace
+- [x] DEB for Debian, Ubuntu and Mint; RPM for Fedora and openSUSE.
+- [x] AppImage and portable TAR.GZ for Linux x86-64 with glibc 2.35 or newer.
+- [x] Nexus FM application menu entry and `nexus` command.
+- [x] Dolphin and Nemo context menus; user integration for Nautilus and Thunar.
+- [x] Manage integration using `nexus --integrate`, optionally `--thunar`, and `nexus --unintegrate`.
 
-- [x] Logo Nexus FM a společná ikona okna i záhlaví.
-- [x] Ikony Windows ICO a Linux SVG/PNG včetně souboru `.desktop`.
-- [x] Dialog **O aplikaci Nexus FM** přes Alt+F1, kliknutí na značku nebo paletu příkazů. Pro příkazový řádek slouží `--about`.
-- [x] Vlastní kód, dokumentace a nové logo pod licencí **GPL-3.0-only**, úplný text v `LICENSE`.
-- [x] Inventář a kontrola deklarovaných licencí používaných knihoven pro Linux a Windows; postup a rozsah v `notices/README.md`.
-- [x] Verze 0.9.2, společný zobrazovaný název a metadata Windows odvozená z Cargo.toml.
-- [x] Česká uživatelská příručka a dokumentovaný postup sestavení a vydání.
+[Installation, supported environments and Linux package builds](docs/LINUX-DISTRIBUTION.md). Build outputs, including checksums, are in `dist/linux/`. DEB/RPM installation preserves settings and does not change the default file manager.
 
-Nativní ověření ikony a vlastností EXE na Windows je součástí [postupu vydání](docs/VYDANI.md). Tato verze nemění formát uložených dat.
+## 0.9.3 – Windows installer
 
-Copyright (C) 2026–2027 přispěvatelé Nexus FM. Program můžeš šířit a upravovat podle GPL verze 3. Je poskytován bez záruky. Knihovny a fonty si zachovávají své vlastní licence uvedené v `notices/`.
+- [x] EXE wizard in Czech and English with folder selection.
+- [x] Current-user installation without administrator rights.
+- [x] Start menu shortcut and optional desktop shortcut.
+- [x] Optional user PATH entry.
+- [x] Optional **Open in Nexus FM** context menu for folders, drives and Explorer backgrounds.
+- [x] Updates preserve settings and protect against overwriting a running application.
+- [x] Uninstaller preserves user data.
+- [x] Signing preparation for the application, installer and uninstaller using Windows SDK SignTool.
 
-## Spuštění
+[Installing, building and signing Windows packages](docs/WINDOWS-INSTALLER.md). Normal installer builds are unsigned; signing needs an available certificate. A separate `Windows installer` workflow performs native installation checks.
 
-Rozbal archiv pro svůj systém. Hotový program nepotřebuje Rust ani oprávnění správce. Při prvním spuštění si vyzkoušej kopírování na testovací složce.
+## 0.9.2 – Application identity
 
-### Windows 10 nebo 11, x64
+- [x] Nexus FM logo and shared window and header icon.
+- [x] Windows ICO and Linux SVG/PNG icons, including `.desktop` file.
+- [x] **About Nexus FM** dialog using Alt+F1, clicking the logo or the command palette. Command-line equivalent: `--about`.
+- [x] Original code, documentation and new logo under **GPL-3.0-only**, full text in `LICENSE`.
+- [x] Inventory and declared license checks for libraries used on Linux and Windows; procedure and scope in `notices/README.md`.
+- [x] Version 0.9.2, shared display name and Windows metadata derived from Cargo.toml.
+- [x] Czech user guide and documented build and release procedure.
 
-Spusť `NexusFM-0.9.6-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\Nexus FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení Nexus FM se zachová.
+Native Windows icon and EXE property verification is part of the [release procedure](docs/RELEASING.md). This version does not change persisted data formats.
 
-U přenosného archivu otevřeš grafické okno dvojklikem na NFM.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
+Copyright (C) 2026–2027 Nexus FM contributors. You may redistribute and modify the program under GPL version 3. It comes without warranty. Libraries and fonts retain their own licenses listed in `notices/`.
+
+## Starting
+
+Extract the archive for your system. The built program requires neither Rust nor administrator rights. On first launch, try copying in a test folder.
+
+### Windows 10 or 11, x64
+
+Run `NexusFM-0.9.6-windows-x64-setup.exe`. The wizard defaults to `%LOCALAPPDATA%\Programs\Nexus FM`, lets you choose another writable folder and does not require administrator rights. A Start menu shortcut is created; desktop, PATH and folder menus are wizard options. Run newer installers over the existing installation. Uninstall using Windows Settings → Apps; Nexus FM settings are preserved.
+
+For a portable archive, double click NFM.exe to open the graphical window. A console may appear alongside it; leave it open. In PowerShell, use either command:
 
 ```powershell
 .\NFM.exe --gui "$HOME" "$HOME"
 .\NFM.exe --tui
 ```
 
-Program není digitálně podepsaný. Pokud máš vypnutou podporu OpenGL nebo spouštíš program na serveru, použij terminálový režim.
+The program is not digitally signed. Use terminal mode if OpenGL support is disabled or you run on a server.
 
-### Linux, x86-64 s glibc
+### Linux, x86-64 with glibc
 
-Pro Debian, Ubuntu a Mint nainstaluj DEB; pro Fedoru nebo openSUSE použij RPM. Po instalaci spusť aplikaci z nabídky nebo příkazem `nexus`. Podrobný postup je v [linuxové příručce](docs/DISTRIBUCE-LINUX.md).
+Install DEB on Debian, Ubuntu and Mint, or RPM on Fedora or openSUSE. Launch from the application menu or with `nexus`. See the [Linux guide](docs/LINUX-DISTRIBUTION.md) for details.
 
-Přenosný archiv rozbal, otevři v něm terminál a spusť:
+Extract the portable archive, open a terminal there and run:
 
 ```sh
 ./nexus --gui "$HOME" /tmp
 ./nexus --tui
 ```
 
-Pro práci přes SSH použij `nexus --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.6 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
+Use `nexus --tui` over SSH. The graphical window needs X11 or Wayland and working OpenGL. DEB/RPM installs libraries through the package manager; AppImage and TAR.GZ bundle common X11, Wayland and xkbcommon libraries. Graphics drivers remain system-provided. Without a mode option, the program selects the graphical interface when DISPLAY or WAYLAND_DISPLAY is set, otherwise terminal mode. Version 0.9.6 packages require glibc 2.35 or newer and do not target pure musl.
 
-### Volba složek a režimu
+### Choosing folders and mode
 
-Bez zadaných cest se obnoví poslední relace, případně výchozí složky. Při prvním spuštění se otevře aktuální složka. S jedním argumentem se oba otevřou v zadané složce. Můžeš také uvést dvě různé existující složky. Například `.\NFM.exe --gui "C:\Prace" "D:\Zalohy"`. K dispozici jsou i přepínače `--help`, `--version` a `--about`. Pro terminál použij alespoň 54 sloupců a 11 řádků.
+Without paths, the last session or default folders are restored. On first launch, the current folder opens. One argument opens that folder in both panels. You may also supply two different existing folders, for example `.\NFM.exe --gui "C:\Work" "D:\Backups"`. Other options include `--help`, `--version`, `--about` and `--lang en|cs`. Terminal mode requires at least 54 columns and 11 rows.
 
-## Otevřít v…
+## Open with…
 
-1. Vyber soubor a stiskni **Ctrl+O**. V grafickém okně můžeš také kliknout na soubor pravým tlačítkem a vybrat **Otevřít v…**. V obou režimech otevře **Alt+O** kontextovou nabídku vybrané položky. Najdeš v ní také **Otevřít v…**. Stejnou akci můžeš vyhledat v paletě příkazů přes Ctrl+K.
-2. Pro trvalé přiřazení zaškrtni před výběrem aplikace **Vždy používat tento program**. V terminálu i v okně políčko přepneš klávesou **F2** nebo kliknutím. Bez zaškrtnutí se program použije jen jednou a případná starší volba zůstane uložená.
-3. Začni psát název programu, vyber ho šipkami a potvrď Enterem. Kliknutím na program ho spustíš přímo. Esc zavře nabídku beze změny. Při vícenásobném výběru se otevře jen soubor pod kurzorem.
+1. Select a file and press **Ctrl+O**. In the graphical window, you can also right click it and choose **Open with…**. In both modes, **Alt+O** opens the selected item's context menu, which also includes **Open with…**. Find the same action in the Ctrl+K command palette.
+2. For a permanent association, select **Always use this program** before choosing the application. In the window or terminal, toggle the checkbox with **F2** or a click. Without it, the choice applies only once and any previous saved choice remains.
+3. Type the program name, select it using arrows and confirm with Enter. Clicking a program launches it directly. Esc closes without changes. With multiple selected items, only the file under the cursor opens.
 
-**Enter a dvojklik** příště použijí uložený program pro stejnou příponu ve všech složkách. Rozhoduje poslední přípona bez ohledu na velikost písmen. Například .txt a .TXT se počítají stejně, u souboru archiv.tar.gz rozhoduje .gz. Soubory bez přípony lze otevřít v jiném programu pouze jednorázově.
+**Enter and double click** subsequently use the saved program for that extension in all folders. Only the last extension matters, case-insensitively: .txt and .TXT are equivalent; for archive.tar.gz, .gz applies. Files without extensions can use another program only once.
 
-Přiřazení platí jen v NFM a zůstane uložené i po restartu. Okno i terminál sdílejí podsložku associations v nastavení uživatele. Výchozí aplikace operačního systému se nezmění. Uloženou aplikaci uvidíš na prvním místě. Pro změnu znovu použij **Ctrl+O**, zaškrtni políčko a vyber jiný program. Pro návrat k systémové volbě stiskni v nabídce **F4** nebo klikni na **Zrušit přiřazení**. Tím se soubor neotevře.
+Associations apply only inside NFM and survive restarts. The window and terminal share the `associations` subfolder in user settings. Operating system defaults are unchanged. The saved application appears first. To change it, use **Ctrl+O** again, enable the checkbox and choose a different program. To return to the system default, press **F4** in the menu or click **Remove association**. This does not open the file.
 
-Na Windows nabídka zobrazuje programy registrované pro příponu. Položka **Další aplikace ve Windows…** otevře systémový dialog pro jednorázový výběr. Na Linuxu se aplikace vyhledávají pomocí gio a souborů .desktop. V obou systémech můžeš zadat úplnou cestu k programu bez uvozovek a parametrů, i když obsahuje mezery. Vybraný soubor se předá jako jediný argument.
+On Windows, the menu shows programs registered for the extension. **More Windows applications…** opens the system dialog for a one-time choice. On Linux, programs are discovered using gio and .desktop files. On both systems, enter a full program path without quotes or arguments, even if it contains spaces. The selected file is passed as the only argument.
 
-V terminálu otevře kontextovou nabídku také Alt s pravým tlačítkem myši, pokud terminál tuto kombinaci předá. Samotné pravé tlačítko dál mění označení položky.
+In terminal mode, Alt with right click also opens the context menu if the terminal passes the combination through. Right click alone continues to toggle item selection.
 
-## Postranní panel a výchozí aplikace
+## Sidebar and default applications
 
-- **Alt+B** přesune ovládání do postranního panelu v grafickém okně i v terminálu. Skrytý panel se ukáže dočasně. V malém terminálu překryje část výpisu. **Ctrl+B** dál přepíná jeho trvalé zobrazení.
-- Šipkami ↑ a ↓ vyber umístění. Home a End přejdou na začátek a konec, PgUp a PgDn přeskočí několik řádků. Enter otevře vybranou složku v aktivním panelu. Položka Oblíbené otevře výběr uložených cest. Esc, Tab, → nebo opětovné Alt+B vrátí ovládání ke stejnému výběru souborů.
-- Pokud terminál zachytí Alt+B, stiskni Ctrl+K nebo F12, vyhledej příkaz „Přejít do postranního panelu“ a potvrď ho. Když je v okně aktivní příkazový řádek, nejprve se vrať do správce pomocí Alt+T.
-- **Enter** a dvojklik otevřou vybraný soubor v uložené aplikaci pro danou příponu, jinak ve výchozí aplikaci systému. Složky se stále otevírají přímo ve správci. Při vícenásobném výběru se otevře jen položka pod kurzorem. U spustitelných souborů může systém program spustit. Pro rychlý náhled souboru v NFM použij **F3** nebo **mezerník**.
-- Pro systémové přiřazení se na Windows používá ShellExecuteW a na Linuxu xdg-open. Pokud tento nástroj chybí, zkusí se gio open. Při práci přes SSH se aplikace spouští na počítači, kde běží NFM. Grafické aplikace potřebují přístup ke grafickému prostředí. Otevření souboru nemění jeho přiřazení.
+- **Alt+B** focuses the sidebar in both interfaces. A hidden sidebar appears temporarily. In a small terminal, it overlays part of the listing. **Ctrl+B** continues to toggle persistent visibility.
+- Select locations using ↑ and ↓. Home and End go to the start and end; PgUp and PgDn skip several rows. Enter opens the selected folder in the active panel. Favorites opens the saved path picker. Esc, Tab, → or Alt+B again returns to the same file selection.
+- If the terminal intercepts Alt+B, press Ctrl+K or F12, find “Focus sidebar” and confirm. When the window's command line has focus, return to the manager with Alt+T first.
+- **Enter** and double click open the selected file using its saved extension association, otherwise the system default. Folders still open inside the manager. With multiple selections, only the item under the cursor opens. The system may execute executable files. Use **F3** or **Space** for a quick NFM preview.
+- System associations use ShellExecuteW on Windows and xdg-open on Linux, falling back to gio open if unavailable. Over SSH, applications start on the machine running NFM. Graphical applications need access to a graphical environment. Opening files does not change their associations.
 
-## Terminálové rozhraní
+## Terminal interface
 
-Ve složce s rozbaleným programem spusť v PowerShellu `.\NFM.exe --tui` nebo v Linuxu `./NFM --tui`. Oba režimy jsou součástí jednoho programu.
+From the extracted program folder, run `.\NFM.exe --tui` in PowerShell or `./NFM --tui` on Linux. Both modes are part of the same program.
 
-- Stiskni **3** a pohybuj se šipkami. Vedle výpisu uvidíš obsah složky, začátek textu nebo obrázek vykreslený barevnými znaky. Mezerník otevře větší náhled, Esc jej zavře a **2** vrátí dva panely. **1** zobrazí jediný panel a **4** čtyři panely. Při výšce pod 18 řádků se ze čtyř zobrazuje jen aktivní panel.
-- Záložky v každém panelu mají názvy. Ctrl+T vytvoří další, Alt+N a Alt+P mezi nimi přepínají. Ctrl+W záložku zavře a Alt+R ji obnoví.
-- Ctrl+G přepíná seznam a kompaktní mřížku názvů. V mřížce slouží šipky k pohybu, Enter otevře položku a Backspace přejde výš. Alt+S cyklicky řadí podle názvu, velikosti nebo data. Datum se vypisuje od šířky panelu 61 znaků.
-- Od rozměrů 106 × 16 znaků se ve výchozím nastavení zobrazí postranní panel. Ctrl+B ho přepíná. Ctrl+D uloží oblíbenou složku. Přes Ctrl+K a znak @ se k ní dostaneš i v menším okně. Pro běžnou práci doporučujeme rozměry alespoň 120 × 30 znaků.
-- Ctrl+J nebo Alt+J přepne světlý a tmavý motiv. Terminál by měl používat UTF-8 a podporovat 256 barev. Při nastaveném COLORTERM=truecolor nebo 24bit a na Windows používají náhledy plné RGB barvy. Při nastavené neprázdné proměnné NO_COLOR se místo barev použije šrafování. Rozlišení obrázku závisí na počtu znaků.
-- Kliknutím aktivuješ položku a dvojklikem ji otevřeš. Pravé tlačítko nebo Ctrl s kliknutím přepne označení, Shift s kliknutím vybere rozsah. Prostřední tlačítko otevře složku v nové záložce nebo zavře záložku pod kurzorem. Kolečko mění výběr po třech řádcích. Klikat lze i na cestu, záhlaví, postranní panel a spodní příkazy. Podpora závisí na tom, zda terminál předává události myši.
-- Pokud terminál zachytí Ctrl+K, otevři paletu příkazů přes F12. Alt+H, Alt+I a Alt+M zastupují Ctrl+H, Ctrl+I a Ctrl+M. Vlastní zkratky upravíš přes F11 a potom Tab.
+- Press **3** and navigate using arrows. Beside the listing, see folder contents, the start of text or an image rendered with colored characters. Space opens a larger preview, Esc closes it and **2** returns to two panels. **1** shows one panel and **4** shows four. Below 18 rows, four-panel mode shows only the active panel.
+- Tabs in each panel have names. Ctrl+T creates another, Alt+N and Alt+P switch between them. Ctrl+W closes a tab and Alt+R restores it.
+- Ctrl+G toggles list and compact filename grid. In the grid, arrows navigate, Enter opens and Backspace goes up. Alt+S cycles sorting by name, size and date. Dates appear from a panel width of 61 characters.
+- The sidebar appears by default from 106 × 16 characters. Ctrl+B toggles it. Ctrl+D saves a favorite folder. Ctrl+K followed by @ reaches favorites in smaller windows too. At least 120 × 30 characters is recommended for regular use.
+- The top bar opens the palette and help or changes the theme. The bottom bar shows function key actions. Click an action with the left mouse button. F12 opens the palette; Alt+J changes the theme. Alt+M opens pattern selection, Alt+I inverts selection and Alt+H toggles hidden files.
 
-## Rychlá prohlídka
+## Getting started
 
-1. V levém panelu přejdi přes Ctrl+L do složky se soubory. Pomocí Tab přejdi doprava a otevři jinou cílovou složku. Klávesou Tab se vrať.
-2. Vyber soubor a mezerníkem otevři náhled. Mezi položkami se pohybuj pomocí ← a →. Stiskni Esc.
-3. Pro výběr více souborů použij Insert, Shift se šipkami nebo Ctrl+M a masku `*.jpg`. Ve správci můžeš použít i Ctrl s kliknutím a Shift s kliknutím.
-4. Stiskni F5 a potvrď kopii klávesou Enter. Stejnou operaci můžeš provést přes Ctrl+C, Tab a Ctrl+V. U jediné položky můžeš při potvrzení změnit jméno. Existující soubor se nepřepíše.
-5. Otevři Ctrl+K. Zadej třeba `>Nová složka`, šipkami vyber příkaz a potvrď jej. Pro oblíbené zadej `@`. Bez předpony hledáš v příkazech, jejich zkratkách, oblíbených a názvech v aktuální složce.
+1. Open a source folder in the left panel and destination in the right using Ctrl+L. Tab switches the active panel. The destination for copying is shown before confirmation.
+2. Select a file using arrows and press F5. Enter confirms copying. The status bar reports progress. Existing files are never overwritten.
+3. Insert selects multiple items. Ctrl+A selects all and Ctrl+I inverts selection. F5 and F6 operate on the selected group; without a group, on the item under the cursor. In the window, Ctrl with a click toggles selection and Shift selects a range.
+4. F6 moves within one filesystem. F8 trashes items only after typing YES (ANO in Czech). F9 restores the last trashed item in this session. F2 renames the item under the cursor. F4 creates an empty file and F7 creates a folder. Existing files are never overwritten.
+5. Open Ctrl+K. Enter, for example, `>New folder`, select the command with arrows and confirm. Enter `@` for favorites. Without a prefix, search commands, shortcuts, favorites and names in the current folder.
 
-## Grafické okno
+## Graphical window
 
-- Aktivní záložku poznáš podle mátového proužku. Dvojklik otevře složku nebo předá soubor výchozí aplikaci. Prostřední tlačítko otevře složku na nové záložce nebo zavře záložku. Pravým tlačítkem otevřeš nabídku akcí.
-- Levá lišta obsahuje dostupné běžné složky, úložiště, oblíbené a nedávná umístění. Kliknutím na cestu zadáš jinou složku. Hvězdička uloží nebo odebere aktuální složku. Rozložení okna, motiv a záložky platí pro aktuální spuštění.
-- Ctrl+G přepíná seznam a mřížku pro každou záložku. Ve složkách s převahou obrázků se mřížka může zapnout automaticky. V seznamu klikni na záhlaví pro řazení podle jména, velikosti nebo data. V mřížce slouží šipky k pohybu, Enter otevře položku.
-- Miniatury a větší náhledy podporují JPEG, PNG, WebP a GIF jako statický obrázek. Limit je 64 MiB a 12 000 bodů na stranu, velké obrázky může dále omezit paměť dekodéru. Textový náhled zobrazí nejvýše 64 KiB v UTF-8. PDF a kancelářské formáty nemají vlastní prohlížeč.
-- Přetažením do protějšího panelu připravíš kopírování, s přidrženým Shift přesun. Cílem je otevřená složka panelu i při puštění nad podsložkou. Ve čtyřech panelech spolu pracují vždy dva sousedé v jednom řádku.
-- Ctrl+3 zobrazí vedle aktivního panelu náhled. Ctrl+2 vrátí dvoupanelové rozložení. Pro pohodlnou práci se čtyřmi panely a terminálem doporučujeme alespoň 1100 × 750 bodů.
+- A mint stripe marks the active tab. Double click opens a folder or sends a file to its default application. Middle click opens a folder in a new tab or closes a tab. Right click opens an action menu.
+- The left sidebar contains available common folders, storage, favorites and recent locations. Click a path to enter another folder. The star saves or removes the current folder. Window layout, theme and tabs apply to the current run.
+- Ctrl+G switches list and grid per tab. Folders dominated by images can enable the grid automatically. In list mode, click headers to sort by name, size or date. In the grid, arrows navigate and Enter opens.
+- Thumbnails and larger previews support JPEG, PNG, WebP and GIF as static images. Limits are 64 MiB and 12,000 pixels per side; decoder memory can further limit large images. Text previews display up to 64 KiB of UTF-8. PDF and office formats have no built-in viewer.
+- Drag to the opposite panel to prepare copying; hold Shift for moving. The destination is the panel's open folder even when dropping over a subfolder. In four-panel mode, neighboring panels in each row work as a pair.
+- Ctrl+3 displays a preview beside the active panel. Ctrl+2 restores two panels. At least 1100 × 750 pixels is recommended for comfortable use of four panels and a terminal.
 
-## Příkazový řádek
+## Command line
 
-Alt+T v okně otevře příkazový řádek v aktivní složce. Ve výchozím nastavení používá cmd.exe na Windows a proměnnou SHELL nebo /bin/sh na Linuxu. Po otevření přijímá klávesy shell. Ctrl+C v něm přeruší běžící příkaz. Kliknutím na panel souborů se vrátíš k ovládání správce. Alt+T terminál skryje a znovu zobrazí, příkaz `exit` relaci ukončí. Při změně složky v panelu se adresář již spuštěného shellu nemění. Výstup je základní jednobarevný text, pro náročné celoobrazovkové aplikace použij samostatný terminál.
+Alt+T in the window opens a command line in the active folder. It defaults to cmd.exe on Windows and SHELL or /bin/sh on Linux. Once open, the shell receives keys. Ctrl+C interrupts a running command. Click a file panel to control the manager again. Alt+T hides and shows the terminal; `exit` ends the session. Navigating panels does not change an already-running shell's directory. Output is basic single-color text; use a separate terminal for demanding full-screen applications.
 
-V režimu --tui spustí Alt+T shell přímo v terminálu. Pomocí `exit` se vrátíš do správce. Některé terminály zachytí Ctrl+Tab nebo nerozliší Ctrl+H od Backspace, Ctrl+I od Tab či Ctrl+M od Enter. Příslušnou akci můžeš vybrat přes Ctrl+K. Na notebooku mohou funkční klávesy vyžadovat Fn.
+In --tui mode, Alt+T starts a shell directly in the terminal. Use `exit` to return. Some terminals intercept Ctrl+Tab or cannot distinguish Ctrl+H from Backspace, Ctrl+I from Tab or Ctrl+M from Enter. Choose the corresponding action using Ctrl+K. Function keys on laptops may require Fn.
 
-## Výchozí klávesy
+## Default keys
 
 ```text
-RYCHLÝ PŘÍSTUP
-Ctrl+K          Příkazy, soubory a oblíbené
-                > jen příkazy, @ jen oblíbené
-Ctrl+F nebo /   Najít název v aktuální složce
-Ctrl+L          Zadat cestu (~ je domovská složka)
-Alt+B           Přejít do postranního panelu
-                ↑ ↓ vybrat, Enter otevřít, Esc zpět
-Ctrl+D          Přidat nebo odebrat oblíbenou složku
-Ctrl+H          Zobrazit nebo skrýt skryté soubory
-Ctrl+R          Obnovit výpisy
-Alt+T           Terminál (exit ukončí shell)
-F1 nebo ?       Nápověda
-Alt+F1          O aplikaci Nexus FM (také kliknutí na název)
-F11             Nastavení · Relace a předvolby
-q nebo F10      Ukončit správce z hlavní obrazovky
+QUICK ACCESS
+Ctrl+K          Commands, files and favorites
+                > commands only, @ favorites only
+Ctrl+F or /     Find a name in the current folder
+Ctrl+L          Enter a path (~ is your home folder)
+Alt+B           Focus the sidebar
+                ↑ ↓ select, Enter open, Esc back
+Ctrl+D          Add or remove a favorite folder
+Ctrl+H          Show or hide hidden files
+Ctrl+R          Refresh listings
+Alt+T           Terminal (exit ends the shell)
+F1 or ?         Help
+Alt+F1          About Nexus FM (also click the title)
+                Command line: --help, --version, --about
+F11             Settings · Session and preferences
+q or F10        Quit from the main screen
 
-POHYB A ZÁLOŽKY
-Tab / Shift+Tab Další / předchozí panel
-Ctrl+1, 2, 4    Jeden, dva nebo čtyři panely
-Ctrl+3          Náhled vedle seznamu
-Ctrl+T / Ctrl+W Nová záložka / zavřít záložku
-Ctrl+Shift+T    Obnovit zavřenou záložku
-Ctrl+Tab        Další záložka (také Alt+N)
-Ctrl+Shift+Tab  Předchozí záložka
-Alt+← / Alt+→   Zpět / vpřed
-↑ ↓ nebo k j    Pohyb ve výpisu
-Home / End      První / poslední
-PgUp / PgDn     O stránku
-Enter           Otevřít složku nebo soubor ve výchozí aplikaci
-Ctrl+O          Otevřít v… (vybrat aplikaci)
-                F2  Vždy používat tento program v NFM
-                    Platí pro stejnou příponu i po restartu.
-                F4  Zrušit uložené přiřazení pro příponu
-                Bez zaškrtnutí platí volba jen jednou.
-Alt+O           Kontextová nabídka vybrané položky
-F3 / mezerník   Náhled souboru, ← → procházejí soubory
-Backspace       O úroveň výš (také Alt+↑)
-Alt+Enter       Vlastnosti
+NAVIGATION AND TABS
+Tab / Shift+Tab Next / previous panel
+Ctrl+1, 2, 4    One, two or four panels
+Ctrl+3          Preview beside the list
+Ctrl+T / Ctrl+W New tab / close tab
+Ctrl+Shift+T    Restore a closed tab
+Ctrl+Tab        Next tab (also Alt+N)
+Ctrl+Shift+Tab  Previous tab
+Alt+← / Alt+→   Back / forward
+↑ ↓ or k j      Move through the listing
+Home / End      First / last
+PgUp / PgDn     One page
+Enter           Open a folder or file in the default application
+Ctrl+O          Open with… (choose an application)
+                F2  Always use this program in NFM
+                    Applies to the same extension after restarting.
+                F4  Remove the saved association for the extension
+                Without the checkbox, applies only once.
+Alt+O           Context menu for the selected item
+F3 / Space      File preview, ← → browse files
+Backspace       Up one level (also Alt+↑)
+Alt+Enter       Properties
 
-VÝBĚR A SOUBORY
-Insert          Přepnout označení a přejít dál
-Shift+↑ / ↓     Označit rozsah
-Ctrl+A / Ctrl+I Označit vše / obrátit výběr
-Ctrl+M          Vybrat podle masky, např. *.jpg
-Ctrl+C / Ctrl+X Kopírovat / vyjmout v NFM
-Ctrl+V          Vložit do aktivní složky po potvrzení
-Ctrl+Z          Vrátit přesun, přejmenování či koš po jedné položce
-F2              Přejmenovat jednu položku
-F4              Nový prázdný soubor
-F5 / F6         Kopírovat / přesunout do protějšího panelu
-F7              Nová složka (také Ctrl+Shift+N)
-F8 nebo Delete  Do .NFM-trash po zadání ANO
-F9              Vrátit poslední odložení v této relaci
-Esc             Zrušit výběr a vyčistit schránku NFM
+SELECTION AND FILES
+Insert          Toggle selection and move on
+Shift+↑ / ↓     Select a range
+Ctrl+A / Ctrl+I Select all / invert selection
+Ctrl+M          Select by pattern, e.g. *.jpg
+Ctrl+C / Ctrl+X Copy / cut in NFM
+Ctrl+V          Paste into the active folder after confirmation
+Ctrl+Z          Undo move, rename or trash, one item at a time
+F2              Rename one item
+F4              New empty file
+F5 / F6         Copy / move to the opposite panel
+F7              New folder (also Ctrl+Shift+N)
+F8 or Delete    Move to .NFM-trash after typing YES
+F9              Restore the last trashed item in this session
+Esc             Clear selection and the NFM clipboard
 
-ZOBRAZENÍ
-Alt+S           Řadit podle názvu, velikosti nebo data
-Ctrl+G          Seznam / mřížka
-Ctrl+J          Světlý / tmavý motiv
-Ctrl+B          Skrýt nebo zobrazit postranní panel
+VIEW
+Alt+S           Sort by name, size or date
+Ctrl+G          List / grid
+Ctrl+J          Light / dark theme
+Ctrl+B          Show or hide sidebar
 
-GRAFICKÉ OKNO
-Ctrl + kolečko  Změnit velikost dlaždic (také Ctrl +/−)
-Ctrl+0          Výchozí velikost dlaždic
+GRAPHICAL WINDOW
+Ctrl + wheel    Change tile size (also Ctrl +/−)
+Ctrl+0          Default tile size
 
-TERMINÁL
-1 / 2 / 3 / 4   Panely jako u Ctrl+1 až Ctrl+4
-F12             Paleta příkazů (také Ctrl+K)
-Alt+J           Přepnout světlý a tmavý motiv
-Alt+M / I / H   Maska / obrátit výběr / skryté soubory
-Alt+N / P / R   Další / předchozí / obnovit záložku
-Pravé tlačítko  Označit nebo odznačit položku
-Alt + pravé     Kontextová nabídka
-Dvojklik        Otevřít položku
-Kolečko         Pohyb po třech řádcích
-Stálá lišta od 106 × 16, Alt+B funguje i v menším okně.
+TERMINAL
+1 / 2 / 3 / 4   Panels, as with Ctrl+1 through Ctrl+4
+F12             Command palette (also Ctrl+K)
+Alt+J           Switch light and dark themes
+Alt+M / I / H   Pattern / invert selection / hidden files
+Alt+N / P / R   Next / previous / restore tab
+Right click     Select or deselect an item
+Alt + right     Context menu
+Double click    Open an item
+Wheel           Scroll three rows
+Persistent sidebar from 106 × 16; Alt+B also works in smaller windows.
 
-NASTAVENÍ   F11
-← →             Změnit sekci
-↑ ↓             Vybrat položku
-Enter           Změnit nebo potvrdit
-Tab             Přejít do editoru zkratek a zpět
-Esc             Zrušit potvrzení nebo zavřít
-Obecné          Obnovit poslední relaci, výchozí složky
-Vzhled          Motiv, lišta, písmo a hustota v okně
-Panely          Rozložení, mřížka, řazení, sloupec data
-Aplikace        Zobrazit a zrušit uložená přiřazení
-Terminál        Vybrat shell pro příští spuštění
-Operace         Název kopie a ochrana koše
-Profily         Přenos předvoleb (.nfm), záloha konfigurace
-Aktualizace     Kontrola verze a volitelné upozornění
+SETTINGS   F11
+← →             Change section
+↑ ↓             Select an item
+Enter           Change or confirm
+Tab             Switch to the shortcut editor and back
+Esc             Cancel confirmation or close
+General         Restore last session, default folders, Language / Jazyk
+Appearance      Theme, sidebar, font and window density
+Panels          Layout, grid, sorting, date column
+Applications    View and remove saved associations
+Terminal        Choose the shell for the next launch
+Operations      Copy names and trash protection
+Profiles        Transfer preferences (.nfm), configuration backup
+Updates         Version check, optional notification, release page
 
-NASTAVENÍ ZKRATEK   F11 a potom Tab
-Piš název akce nebo zkratku. Ctrl+U vyčistí hledání.
-↑ ↓             Vybrat akci
-Enter           Začít změnu, stiskni novou kombinaci
-Enter / Esc     Uložit / zrušit návrh
-F2 / Delete     Obnovit výchozí / odebrat zkratku
-F9              Obnovit vše po potvrzení
-Esc             Zavřít nastavení
+COMMAND-LINE UPDATES AND BACKUPS
+--check-update           Check the published stable release
+--verify-download FILE   Verify SHA-256 and size using GitHub Release
+--backup-config          Back up configuration and print its path
+--lang en|cs             Language for this launch (also --lang=en)
+Default language: English. F11 → General → Language / Jazyk saves your choice.
 
-DIALOGY
-Ctrl+U          Vyčistit vstup
-Enter / Esc     Potvrdit / zrušit
-Esc při kopii   Zastavit, pracovní kopie může zůstat
+SHORTCUT SETTINGS   F11 then Tab
+Type an action name or shortcut. Ctrl+U clears the search.
+↑ ↓             Select an action
+Enter           Start editing, then press a new combination
+Enter / Esc     Save / cancel the proposal
+F2 / Delete     Restore default / remove shortcut
+F9              Restore all after confirmation
+Esc             Close settings
 
-Pokud terminál zachytí zkratku, vyhledej akci přes Ctrl+K.
+DIALOGS
+Ctrl+U          Clear input
+Enter / Esc     Confirm / cancel
+Esc while copying  Stop; a temporary copy may remain
+
+If the terminal intercepts a shortcut, find the action using Ctrl+K.
 ```
 
-## Nastavení a obnova relace
+## Settings and session restoration
 
-**F11** otevře nastavení v grafickém okně i v terminálu. V okně můžeš také kliknout na ozubené kolečko vpravo nahoře. V terminálu najdeš ve stejném rohu **Nastavení**. Pokud F11 zachytí terminál, použij paletu příkazů přes Ctrl+K nebo F12 a vyhledej „Nastavení“.
+**F11** opens settings in the graphical window and terminal. In the window, also click the gear at the top right. In the terminal, **Settings** is in the same corner. If the terminal intercepts F11, use the Ctrl+K or F12 palette and search for “Settings”.
 
-Šipky vlevo a vpravo mění sekci, nahoru a dolů vybírají položku. Enter nebo kliknutí změní hodnotu. Pokud se zobrazí dotaz, Enter ho potvrdí a Esc zruší. Běžné předvolby se ukládají hned. Esc zavře nastavení.
+Left and right arrows change sections; up and down select an item. Enter or a click changes a value. If a confirmation appears, Enter accepts and Esc cancels. Normal preferences save immediately. Esc closes settings.
 
-### Obecné
+### General
 
-Obnova relace je při prvním spuštění zapnutá. Při běžném ukončení přes F10, q nebo zavření grafického okna se uloží složky a pořadí záložek včetně aktivní záložky každého panelu, režim seznamu či mřížky, řazení, skryté soubory, kurzor aktivní záložky v každém panelu, rozložení, aktivní panel, motiv a postranní lišta. Okno i terminál na stejném účtu sdílejí poslední uloženou relaci. Při souběžném používání rozhoduje poslední běžně ukončená instance. Po pádu ani vynuceném ukončení se nová relace nemusí uložit.
+**Language / Jazyk** switches English and Czech immediately. The choice is saved in `language.v1`; `--lang en|cs` overrides it for one launch. Language is a local setting and is not included in exported `.nfm` appearance profiles.
 
-Při spuštění s jednou nebo dvěma cestami mají zadané složky přednost před relací. Nedostupné záložky se přeskočí. Pokud pro panel žádná nezbývá, použije se jeho výchozí složka nebo pracovní adresář. Volba **Nastavit výchozí složky** si po potvrzení zapamatuje první dva panely.
+Session restoration starts enabled. Normal exit using F10, q or closing the window saves folders and tab order, including each panel's active tab, list/grid mode, sorting, hidden files, active-tab cursor in each panel, layout, active panel, theme and sidebar. The window and terminal on the same account share the last saved session. With concurrent instances, the last normal exit wins. Crashes or forced termination may not save the new session.
 
-**F11 → Obecné → Obnovit poslední relaci** umožní obnovu vypnout. Po potvrzení se odstraní uložená relace. Výchozí složky lze smazat zvlášť. Soubor session.v1 obsahuje místní cesty a názvy vybraných položek v nešifrované podobě. Neobsahuje obsah souborů, schránku, označené skupiny, dialogy, historii shellu ani rozpracované operace. Předvolby se ukládají do preferences.v2 ve stejné složce jako keys.txt.
+Paths provided at launch take precedence over the session. Unavailable tabs are skipped. If none remain for a panel, its default folder or working directory is used. **Set default folders** remembers the first two panels after confirmation.
 
-### Další sekce
+**F11 → General → Restore last session** disables restoration. Confirmation deletes the saved session. Default folders can be cleared separately. `session.v1` contains local paths and selected names without encryption. It contains no file contents, clipboard, selected groups, dialogs, shell history or pending operations. Preferences are saved in `preferences.v2` beside `keys.txt`.
 
-- **Vzhled** přepíná světlý a tmavý motiv, postranní lištu, velikost písma názvů a hustotu řádků v grafickém okně. Velikost písma a rozteč v terminálu řídí jeho emulátor.
-- **Panely** mění rozložení, zobrazení aktuální a nových záložek, řazení, skryté soubory a viditelnost data. Uložená relace má při spuštění přednost před výchozími hodnotami.
-- **Aplikace** zobrazuje uložená přiřazení podle přípony. Enter nabídne odstranění přiřazení. Nový program vyber u souboru pomocí Ctrl+O.
-- **Terminál** přepíná dostupné shelly. Vedle výchozího shellu se na Windows nabízí Windows PowerShell a PowerShell 7, na Linuxu sh, bash a zsh ze složky /bin. Změna se projeví při dalším spuštění shellu.
-- **Operace** mohou při kopírování jedné položky navrhnout volný název s číslem. Existující soubory se nepřepisují. Přesun do koše vyžaduje ANO nebo jej lze úplně zablokovat.
-- **Profily** exportují vzhled, aktuální nastavení panelů a volby operací do nového souboru NFM-profile.nfm v aktivní složce. Pro import nejprve vyber soubor .nfm v seznamu a pak v nastavení potvrď import. Profil neobsahuje cesty, relaci, zkratky, shell ani přiřazené aplikace.
+### Other sections
 
-### Nastavení klávesových zkratek
+- **Appearance** controls light/dark theme, sidebar, filename font size and row density in the window. Terminal font size and spacing are controlled by its emulator.
+- **Panels** controls layout, current and new tab views, sorting, hidden files and date visibility. A saved session takes precedence over defaults at startup.
+- **Applications** lists saved associations by extension. Enter offers removal. Choose a new program using Ctrl+O on a file.
+- **Terminal** cycles available shells. Besides the default, Windows offers Windows PowerShell and PowerShell 7; Linux offers sh, bash and zsh from /bin. Changes apply when the next shell starts.
+- **Operations** can suggest an available numbered name for a single copy. Existing files are never overwritten. Trashing requires YES (ANO in Czech) or can be blocked entirely.
+- **Profiles** exports appearance, current panel settings and operation options into a new `NFM-profile.nfm` in the active folder. To import, select an .nfm file in the list and confirm import in settings. Profiles contain no paths, session, shortcuts, language, shell or associated applications.
 
-Po otevření nastavení stiskni **Tab** nebo klikni na **Klávesové zkratky**. Tab v seznamu zkratek se vrátí na hlavní stránku nastavení.
+### Keyboard shortcut settings
 
-1. Začni psát název akce nebo zkratku. Názvy můžeš hledat i bez diakritiky, například „otevrit v“. Ctrl+U vyčistí hledání.
-2. Vyber řádek šipkami a stiskni **Enter** nebo na řádek klikni.
-3. Stiskni novou kombinaci. Třeba pro výměnu zkratek kontextové nabídky a „Otevřít v…“ vyber kontextovou nabídku a stiskni Ctrl+O.
-4. Zkontroluj návrh. U obsazené zkratky se zobrazí i druhá akce. **Enter** změnu uloží, **Esc** ji zruší. Dalším Esc se vrátíš k souborům.
+After opening settings, press **Tab** or click **Keyboard shortcuts**. Tab in the shortcut list returns to main settings.
 
-V seznamu použij **F2** pro návrat k výchozí zkratce vybrané akce, **Delete** pro odebrání zkratky a **F9** pro obnovení všech výchozích zkratek. Každou z těchto změn potvrď Enterem. Obnovení všech zkratek odstraní také ručně přidané alternativy k uvedeným akcím. Ostatní nastavení a přiřazení aplikací zůstanou zachovaná.
+1. Type an action name or shortcut. Names can be searched without accents, for example “otevrit v” in Czech. Ctrl+U clears the search.
+2. Select a row with arrows and press **Enter**, or click it.
+3. Press a new combination. For example, to swap context menu and Open with… shortcuts, select Context menu and press Ctrl+O.
+4. Review the proposal. An occupied shortcut also shows the other action. **Enter** saves and **Esc** cancels. Another Esc returns to files.
 
-Zkratky platí pro hlavní obrazovku správce. Dialogy a aktivní příkazový řádek mají vlastní ovládání. F11, Esc a některé navigační klávesy jsou vyhrazené. Nastavení zachytí kombinaci tak, jak ji předá systém nebo terminál. Před potvrzením vždy zkontroluj zobrazenou klávesu. Nápověda F1 uvádí upravené zkratky před přehledem výchozích kláves.
+Use **F2** to restore the selected action's default shortcut, **Delete** to remove it and **F9** to restore all defaults. Confirm each change with Enter. Restoring all shortcuts also removes manually added alternatives for the listed actions. Other settings and application associations remain.
 
-Změny se projeví okamžitě v aktuální instanci. Pokud máš současně otevřené další okno nebo terminál, otevři v něm nastavení znovu, aby načetlo změny. Když někdo mezitím změní soubor se zkratkami, správce tě upozorní a změny nepřepíše.
+Shortcuts apply on the main manager screen. Dialogs and an active command line have their own controls. F11, Esc and some navigation keys are reserved. Settings capture combinations as delivered by the system or terminal; check the displayed key before confirming. F1 help lists modified shortcuts before default controls.
 
-### Uložení nastavení
+Changes apply immediately in the current instance. If another window or terminal is open, reopen its settings to reload changes. If someone changes the shortcut file in the meantime, the manager warns you and does not overwrite their changes.
 
-Nastavení je ve složce `%APPDATA%\NFM` na Windows nebo `$XDG_CONFIG_HOME/NFM` na Linuxu (obvykle `~/.config/NFM`). Oblíbené složky se ukládají do `favorites.txt`. Editor ukládá zkratky ve stejné složce do souboru `keys.txt` v UTF-8. Na levé straně uveď novou kombinaci a na pravé výchozí klávesu příkazu. Dodrž velikost písmen. Ruční změny se načtou při otevření nastavení nebo při spuštění.
+### Storing settings
+
+Settings are in `%APPDATA%\NFM` on Windows or `$XDG_CONFIG_HOME/NFM` on Linux (usually `~/.config/NFM`). Favorites are in `favorites.txt`. The editor stores shortcuts in `keys.txt` in the same folder, in UTF-8. Put the new combination on the left and the command's original key on the right, matching case. Manual changes load when opening settings or starting the program.
 
 ```text
 Alt+F=Ctrl+F
@@ -307,45 +329,45 @@ Alt+M=Ctrl+M
 Alt+H=Ctrl+H
 ```
 
-Tím přidáš alternativy pro hledání, výběr podle masky a zobrazení skrytých souborů. Prázdná pravá strana vypíná původní klávesu. Nabídky ukazují hlavní zkratku akce.
+This adds alternatives for search, pattern selection and hidden files. An empty right side disables the original key. Menus display the action's primary shortcut.
 
-## Co se děje s daty
+## What happens to your data
 
-- Nejdřív vyzkoušej operace na kopiích. Program nezamyká zdroj proti změnám jinými procesy. Pracuj v důvěryhodných složkách a během kopírování obsah neměň.
-- Ctrl+C, Ctrl+X a Ctrl+V pracují s interní schránkou souborů NFM. Vyjmutí přesune položky až po potvrzení vložení. Při hromadném kopírování a přesunu se předem ověří cílová jména. Při další chybě během dávky zůstávají dokončené položky na místě.
-- Ctrl+Z vrací přesun, přejmenování nebo odložení do koše vždy po jedné položce a pouze v aktuálním spuštění. Kopírování ani vytvoření souboru nevrací. Historie používá cesty, proto ji nepoužívej po výměně souborů jiným programem.
-- F8 přesune položku do podsložky `.NFM-trash` ve stejné složce. Tento koš je oddělený od systémového koše a zabírá místo na disku. Po ukončení můžeš pomocí Ctrl+H zobrazit a otevřít `.NFM-trash`, vybrat složku s číselným identifikátorem a přesunout položku zpět klávesou F6. Automatické vyprazdňování není zapnuté.
-- Kopie se nejprve ukládá do `.NFM-part-…` v cílové složce. Po chybě nebo přerušení tam může zůstat pracovní kopie. Hotová kopie získá zvolené jméno až po úspěšném dokončení. Během operace je dostupné jen zrušení, které se projeví po dokončení aktuálního čtení či zápisu.
-- F6 podporuje přesun v rámci jednoho souborového systému. Mezi disky použij F5 a původní položku odlož až po kontrole kopie. Zápis vyžaduje podporu přejmenování bez přepsání cíle.
-- Kopírování nezachovává všechna metadata, oprávnění ACL ani časové značky. Symbolické odkazy, speciální soubory a struktury hlubší než 96 úrovní kopírování zastaví. Pro nové názvy se používají pravidla společná oběma systémům.
-- Nastavení, zkratky, oblíbené složky a přiřazení programů se čtou jen z běžných souborů do 8 MiB. Modul `src/storage.rs` zapisuje změny do dočasného souboru ve stejné složce a hotový soubor přejmenuje. Symbolický odkaz místo konfiguračního souboru se při čtení odmítne.
+- Try operations on copies first. The program does not lock sources against changes by other processes. Work in trusted folders and do not change contents during copying.
+- Ctrl+C, Ctrl+X and Ctrl+V use NFM's internal file clipboard. Cutting moves items only after confirming paste. Bulk copying and moving validates destination names first. If a later batch error occurs, completed items remain in place.
+- Ctrl+Z undoes move, rename or trash operations one item at a time in the current run only. It does not undo copying or creation. History uses paths, so do not use it after another program replaces files.
+- F8 moves an item into a `.NFM-trash` subfolder of the same folder. This is separate from system trash and consumes disk space. After restarting, show hidden files with Ctrl+H, open `.NFM-trash`, select a folder with a numeric identifier and move the item back using F6. Automatic emptying is not enabled.
+- Copies are first written to `.NFM-part-…` in the destination folder. Errors or cancellation may leave a temporary copy. A completed copy receives the chosen name only on success. During operations, only cancellation is available; it takes effect after the current read or write finishes.
+- F6 moves within one filesystem. Between drives, use F5 and trash originals only after checking the copy. Writing requires rename support without replacing the destination.
+- Copying does not preserve all metadata, ACLs or timestamps. Symbolic links, special files and structures deeper than 96 levels stop copying. New names follow rules shared by both systems.
+- Settings, shortcuts, favorites and associations are read only from regular files up to 8 MiB. `src/storage.rs` writes changes to a temporary file in the same folder and renames the completed file. Symbolic links in place of configuration files are rejected on read.
 
-## 0.9.1 – Stabilizace a kontrola kódu
+## 0.9.1 – Stabilization and code review
 
-Program se nyní jmenuje **NFM**. Pokud ještě neexistuje složka nastavení `NFM`, program použije původní složku a načte i starší relaci. Nové soubory odkládá do `.NFM-trash`. Pokud existuje jen původní koš, otevře ho i tlačítko koše. Jsou-li ve složce oba, původní koš najdeš po zobrazení skrytých položek přes Ctrl+H.
+The program is now called **NFM**. If the `NFM` settings folder does not yet exist, the program uses the original folder and can load older sessions. New trash items go into `.NFM-trash`. If only the original trash exists, the trash button opens it. If both exist, reveal hidden items using Ctrl+H to find the original.
 
-Verze opravuje zápis oblíbených do nesprávného profilu, rozdělení českého znaku na hranici 64 KiB náhledu a čekání vestavěného terminálu Windows na úvodní polohu kurzoru. Kopírování používá jeden 128KiB blok pro celý strom a kontroluje počet přečtených bajtů před zveřejněním kopie. Fronta hotových obrázků čekajících na vykreslení pojme nejvýše dva výsledky.
+This version fixes favorites being written to the wrong profile, Czech characters split at the 64 KiB preview boundary and the embedded Windows terminal waiting for the initial cursor position. Copying uses one 128 KiB buffer for the whole tree and checks bytes read before publishing a copy. The queue of completed images awaiting rendering holds at most two results.
 
-| Lokální kontrola | Windows x64, sestavení 26300 | Ubuntu 24.04, WSL 2 |
+| Local check | Windows x64, build 26300 | Ubuntu 24.04, WSL 2 |
 | --- | ---: | ---: |
 | Rust | 1.101.0 | 1.88.0 |
-| Výchozí testy včetně GUI | 53 + 1 v ConPTY | 56 |
-| Testy bez výchozích funkcí | 36 | 38 |
-| Kopie 128 MiB včetně synchronizace | 157 ms | 320 ms |
-| Výpis a řazení 10 000 souborů | 14 ms | 49 ms |
-| Špičková rezidentní paměť zátěžového testu | 11,0 MiB | 9,4 MiB |
+| Default tests including GUI | 53 + 1 in ConPTY | 56 |
+| Tests without default features | 36 | 38 |
+| 128 MiB copy including synchronization | 157 ms | 320 ms |
+| Listing and sorting 10,000 files | 14 ms | 49 ms |
+| Peak resident memory in stress test | 11.0 MiB | 9.4 MiB |
 
-Na Windows proběhly testy i po přejmenování na NFM včetně kontroly zpětné kompatibility. Výsledky pro Linux pocházejí z běhu před přejmenováním.
+Windows tests also ran after renaming to NFM, including compatibility checks. Linux results are from a run before the rename.
 
-Časy jsou orientační výsledky jednoho běhu v testovacím profilu na místních dočasných souborových systémech. Zátěžový test běží samostatně, ověřuje celý obsah kopie a nezahrnuje paměť grafického okna. Spustíš ho příkazem `cargo test --locked large_file_and_directory -- --ignored --nocapture`. Počítej s přibližně 256 MiB volného místa a 10 000 malými soubory.
+Times are indicative results from one run in the test profile on local temporary filesystems. The separate stress test verifies full copied contents and excludes graphical window memory. Run it with `cargo test --locked large_file_and_directory -- --ignored --nocapture`. Allow approximately 256 MiB of free space and 10,000 small files.
 
-- Testy pokryly české názvy a cesty delší než 260 znaků včetně přesunu do koše a obnovy. Na Windows ověřily odmítnutí přístupu k souboru otevřenému bez sdílení, na Linuxu režim 000 a odstranění bitů setuid a setgid z kopie.
-- Společný test GUI a terminálu porovnává výběr, aktivní panel, dialogy a náhled po End, F2 až F8 a Tab. Na Windows prošlo kopírování a ukončení přes ConPTY, na Linuxu všechny tři scénáře v pseudoterminálu. Nativní okno bylo spuštěno na Windows a přes WSLg na Waylandu i X11.
-- Samostatná instalace Linuxu mimo WSL, rozsáhlé kombinace Windows ACL a dlouhodobá spotřeba paměti GUI zůstávají neověřené. Kontroly odkazů nechrání před souběžnou výměnou nadřazené složky. Změnu obsahu při zachování délky nelze z počtu bajtů poznat.
+- Tests covered Czech names and paths longer than 260 characters, including trash and restore. Windows tests verified access denial for a file opened without sharing; Linux verified mode 000 and removal of setuid and setgid bits from copies.
+- Shared GUI and terminal tests compare selection, active panel, dialogs and preview after End, F2 through F8 and Tab. Copying and exit passed using ConPTY on Windows; all three pseudoterminal scenarios passed on Linux. Native windows ran on Windows and through WSLg using Wayland and X11.
+- Linux installations outside WSL, extensive Windows ACL combinations and long-term GUI memory use remain unverified. Link checks do not protect against concurrent parent-folder replacement. Byte counts cannot detect content changes that preserve length.
 
-## Vývoj ze zdrojového balíčku
+## Developing from a source package
 
-Nainstaluj Rust 1.88 nebo novější s Cargo a systémovým linkerem. První sestavení stáhne závislosti. Ve složce s Cargo.toml spusť
+Install Rust 1.88 or newer with Cargo and a system linker. The first build downloads dependencies. In the folder containing Cargo.toml, run:
 
 ```sh
 cargo test --locked
@@ -354,6 +376,8 @@ cargo run --release --locked -- --gui
 cargo run --release --locked -- --tui
 ```
 
-Odlehčenou terminálovou variantu bez načítání obrázků a bez sloupce s datem lze sestavit přes `cargo build --release --locked --no-default-features`. Hotový program najdeš v `target/release`. Na Linuxu lze po sestavení spustit i `python3 tests/terminal.py`. Obnovu po restartu a vypnutí relace prověří příkaz python3 tests/session.py. Příkaz python3 tests/association.py ověří výchozí aplikaci, jednorázové otevření, uložení volby, otevření jiného souboru po restartu i návrat k systémovému přiřazení. Také zkontroluje změnu zkratek, jejich načtení po restartu a návrat k výchozím hodnotám. Vyžaduje xdg-open a gio a používá dočasnou registraci aplikace pro textové soubory v izolovaném adresáři. Součástí je konfigurace GitHub Actions pro Windows a Linux. V tomto projektu zatím nebyla na GitHubu spuštěna.
+Build a lighter terminal variant without image loading or date columns with `cargo build --release --locked --no-default-features`. The program is in `target/release`. On Linux, also run `python3 tests/terminal.py` after building. `python3 tests/session.py` checks restoration after restart and disabling sessions. `python3 tests/association.py` checks default and one-time opening, saved choices, another file after restart and returning to system associations. It also checks shortcut changes, reloading after restart and restoring defaults. It needs xdg-open and gio and temporarily registers a text-file application in an isolated directory. GitHub Actions configuration for Windows and Linux is included. At the time of the original documentation, it had not been run on GitHub.
 
-Soubor `src/files.rs` obsahuje operace se soubory, `src/app.rs` řídí panely a klávesy, `src/gui.rs` vykresluje okno pomocí egui, `src/ui.rs` vykresluje terminálové rozhraní, `src/main.rs` obsluhuje terminál, `src/shell.rs` zajišťuje příkazový řádek a `src/photos.rs` načítá obrázky. Editor a ukládání zkratek zajišťuje modul shortcuts. Výběr aplikace řeší moduly chooser, windows_apps a opener. Přiřazení ukládá modul associations. Přehled licencí závislostí je ve složce notices.
+`src/files.rs` implements file operations; `src/app.rs` controls panels and keys; `src/gui.rs` renders the egui window; `src/ui.rs` renders the terminal interface; `src/main.rs` runs the terminal; `src/shell.rs` provides the command line; and `src/photos.rs` loads images. `shortcuts` edits and stores shortcuts. `chooser`, `windows_apps` and `opener` select and launch applications. `associations` stores application associations. `i18n` provides the shared language setting and translations. Dependency license notices are in `notices`.
+
+Prepare a new version using `python3 scripts/prepare-version.py 0.9.9 --notes "- Changes." --notes-cs "- Popis změn."`. It updates the version, lockfile, license inventory, both README headings and both CHANGELOG files and verifies consistency. Without a version, it synchronizes current files. See the [release guide](docs/RELEASING.md) for checks and tag creation.

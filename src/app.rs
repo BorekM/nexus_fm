@@ -100,7 +100,7 @@ impl Pane {
         let t = &self.tabs[self.tab];
         let path = if back { &t.back } else { &t.forward }
             .last()
-            .ok_or_else(|| error("Žádná další složka v historii."))?
+            .ok_or_else(|| error(crate::i18n::text("Žádná další složka v historii.")))?
             .clone();
         self.load(path.clone())?;
         let t = &mut self.tabs[self.tab];
@@ -124,14 +124,14 @@ impl Pane {
         let t = self
             .tabs
             .get(i)
-            .ok_or_else(|| error("Záložka neexistuje."))?;
+            .ok_or_else(|| error(crate::i18n::text("Záložka neexistuje.")))?;
         self.load(t.path.clone())?;
         self.tab = i;
         Ok(())
     }
     pub fn close(&mut self, i: usize) -> io::Result<()> {
         if self.tabs.len() <= 1 {
-            return Err(error("Poslední záložku nelze zavřít."));
+            return Err(error(crate::i18n::text("Poslední záložku nelze zavřít.")));
         }
         if self.tab == i {
             self.switch(if i == 0 { 1 } else { i - 1 })?
@@ -146,7 +146,7 @@ impl Pane {
         let t = self
             .closed
             .last()
-            .ok_or_else(|| error("Žádná zavřená záložka."))?;
+            .ok_or_else(|| error(crate::i18n::text("Žádná zavřená záložka.")))?;
         self.load(t.path.clone())?;
         self.tab = self.tabs.len();
         self.tabs.push(self.closed.pop().unwrap());
@@ -169,7 +169,7 @@ impl Pane {
         let entry = self
             .current()
             .filter(|e| e.kind != Kind::Parent)
-            .ok_or_else(|| error("Vyber soubor nebo složku."))?;
+            .ok_or_else(|| error(crate::i18n::text("Vyber soubor nebo složku.")))?;
         Ok(self.path.join(&entry.name))
     }
     fn sources(&self) -> io::Result<Vec<PathBuf>> {
@@ -226,18 +226,18 @@ impl Action {
     }
     pub fn label(self) -> &'static str {
         match self {
-            Self::Go => "Přejít do složky",
-            Self::Rename => "Nový název",
-            Self::New => "Nový soubor",
-            Self::Copy => "Kopírovat do druhého panelu jako",
-            Self::Move => "Přesunout do druhého panelu jako",
-            Self::Folder => "Nová složka",
-            Self::Trash => "Přesunout do .NFM-trash? Napiš ANO",
-            Self::Find => "Najít v tomto panelu",
-            Self::OpenWith => "Otevřít v…",
-            Self::Context => "Kontextová nabídka",
-            Self::Palette => "Příkazy a soubory  ·  > příkaz   @ oblíbené",
-            Self::Mask => "Označit podle masky, např. *.jpg",
+            Self::Go => crate::i18n::text("Přejít do složky"),
+            Self::Rename => crate::i18n::text("Nový název"),
+            Self::New => crate::i18n::text("Nový soubor"),
+            Self::Copy => crate::i18n::text("Kopírovat do druhého panelu jako"),
+            Self::Move => crate::i18n::text("Přesunout do druhého panelu jako"),
+            Self::Folder => crate::i18n::text("Nová složka"),
+            Self::Trash => crate::i18n::text("Přesunout do .NFM-trash? Napiš ANO"),
+            Self::Find => crate::i18n::text("Najít v tomto panelu"),
+            Self::OpenWith => crate::i18n::text("Otevřít v…"),
+            Self::Context => crate::i18n::text("Kontextová nabídka"),
+            Self::Palette => crate::i18n::text("Příkazy a soubory  ·  > příkaz   @ oblíbené"),
+            Self::Mask => crate::i18n::text("Označit podle masky, např. *.jpg"),
         }
     }
 }
@@ -438,8 +438,9 @@ impl App {
                     .collect()
             }
         }
-        a.status = format!(
+        a.status = crate::i18n::format!(
             "1–4 rozložení   ·   {} panel   ·   {} mřížka   ·   {} do lišty   ·   {} řazení",
+            "1–4 layout   ·   {} panel   ·   {} grid   ·   {} sidebar   ·   {} sort",
             a.shortcuts.label("Tab"),
             a.shortcuts.label("Ctrl+G"),
             a.shortcuts.label("Alt+B"),
@@ -472,7 +473,8 @@ impl App {
                 p.marked.clear();
                 p.anchor = 0;
                 self.failed = true;
-                self.status = format!("Panel nelze obnovit – {e}");
+                self.status =
+                    crate::i18n::format!("Panel nelze obnovit – {e}", "Cannot refresh panel – {e}");
                 continue;
             }
             if let Some(f) = focus
@@ -504,8 +506,9 @@ impl App {
         }
         if let Some(j) = &self.job {
             if !j.handle.is_finished() {
-                self.status = format!(
+                self.status = crate::i18n::format!(
                     "Kopíruji  {} KiB    ·    Esc zruší kopírování",
+                    "Copying  {} KiB    ·    Esc cancels copying",
                     j.progress.bytes.load(Ordering::Relaxed) / 1024
                 );
                 return false;
@@ -514,9 +517,9 @@ impl App {
             match j
                 .handle
                 .join()
-                .unwrap_or_else(|_| Err(error("Vlákno kopírování selhalo.")))
+                .unwrap_or_else(|_| Err(error(crate::i18n::text("Vlákno kopírování selhalo."))))
             {
-                Ok(()) => self.status = "Zkopírováno.".into(),
+                Ok(()) => self.status = crate::i18n::text("Zkopírováno.").into(),
                 Err(e) => self.fail(e),
             }
             self.refresh(Some(&j.dest))
@@ -530,13 +533,15 @@ impl App {
     pub fn ask(&mut self, action: Action) -> io::Result<()> {
         use Action::*;
         if action == Trash && self.prefs.protect_trash {
-            return Err(error("Odložení do koše je vypnuto v nastavení operací."));
+            return Err(error(crate::i18n::text(
+                "Odložení do koše je vypnuto v nastavení operací.",
+            )));
         }
         let moving = matches!(action, Copy | Move);
         if moving && matches!(self.layout, 1 | 3) {
-            return Err(error(
+            return Err(error(crate::i18n::text(
                 "Otevři dva panely (Ctrl+2), nebo použij Ctrl+C/X a Ctrl+V.",
-            ));
+            )));
         }
         let sources = if matches!(action, Copy | Move | Rename | Trash) {
             self.pane().sources()?
@@ -544,7 +549,9 @@ impl App {
             vec![]
         };
         if action == Rename && sources.len() > 1 {
-            return Err(error("Pro přejmenování vyber jedinou položku."));
+            return Err(error(crate::i18n::text(
+                "Pro přejmenování vyber jedinou položku.",
+            )));
         }
         let dest = self.panes[if moving { self.active ^ 1 } else { self.active }]
             .path
@@ -563,17 +570,19 @@ impl App {
             if matches!(action, Move | Rename | Trash)
                 && self.panes.iter().any(|p| p.path.starts_with(src))
             {
-                return Err(error("Nejprve opusť vybranou složku v ostatních panelech."));
+                return Err(error(crate::i18n::text(
+                    "Nejprve opusť vybranou složku v ostatních panelech.",
+                )));
             }
             if matches!(action, Move | Copy) && dest.starts_with(src) {
-                return Err(error("Nelze vložit složku do sebe."));
+                return Err(error(crate::i18n::text("Nelze vložit složku do sebe.")));
             }
         }
         let mut input = if sources.len() == 1 && !matches!(action, Trash | OpenWith) {
             sources[0]
                 .file_name()
                 .and_then(|x| x.to_str())
-                .ok_or_else(|| error("Neplatný název."))?
+                .ok_or_else(|| error(crate::i18n::text("Neplatný název.")))?
                 .into()
         } else {
             String::new()
@@ -602,7 +611,9 @@ impl App {
     fn choose_program(&mut self) -> io::Result<()> {
         let path = self.pane().selected()?;
         if !fs::metadata(&path)?.is_file() {
-            return Err(error("Pro volbu Otevřít v… vyber soubor."));
+            return Err(error(crate::i18n::text(
+                "Pro volbu Otevřít v… vyber soubor.",
+            )));
         }
         let extension = crate::associations::extension(&path);
         let mut apps = crate::chooser::choose(&path);
@@ -619,12 +630,16 @@ impl App {
                             }
                         };
                     let name = current.name.clone();
-                    current.name = format!("{}    ·    uloženo pro .{ext}", current.name);
+                    current.name = crate::i18n::format!(
+                        "{}    ·    uloženo pro .{ext}",
+                        "{}    ·    saved for .{ext}",
+                        current.name
+                    );
                     apps.insert(0, current);
                     Some(name)
                 }
                 Ok(None) => None,
-                Err(_) => Some("Nelze načíst přiřazení".into()),
+                Err(_) => Some(crate::i18n::text("Nelze načíst přiřazení").into()),
             }
         } else {
             None
@@ -653,7 +668,10 @@ impl App {
             return Ok(());
         };
         self.associations.clear(ext)?;
-        self.status = format!("Pro .{ext} se znovu použije výchozí aplikace systému.");
+        self.status = crate::i18n::format!(
+            "Pro .{ext} se znovu použije výchozí aplikace systému.",
+            "The system default application will be used for .{ext} again."
+        );
         self.prompt = None;
         Ok(())
     }
@@ -663,7 +681,7 @@ impl App {
         if p.action == Action::OpenWith {
             if Path::new(text).is_absolute() {
                 return vec![(
-                    format!("Spustit   {text}"),
+                    crate::i18n::format!("Spustit   {text}", "Run   {text}"),
                     Choice::Program(crate::chooser::Program::Executable(PathBuf::from(text))),
                 )];
             }
@@ -678,7 +696,7 @@ impl App {
             #[cfg(windows)]
             if !p.remember && needle.is_empty() {
                 rows.push((
-                    "Další aplikace ve Windows…   ·   jednorázově".into(),
+                    crate::i18n::text("Další aplikace ve Windows…   ·   jednorázově").into(),
                     Choice::NativeOnce,
                 ))
             }
@@ -692,12 +710,13 @@ impl App {
                 .is_some_and(|e| matches!(e.kind, Kind::File | Kind::Link));
             return CONTEXT_MENU
                 .iter()
-                .filter(|&&(name, key)| {
+                .map(|&(name, key)| (crate::i18n::text(name), key))
+                .filter(|&(name, key)| {
                     (file || key != OPEN_WITH_KEY)
                         && (name.to_lowercase().contains(&needle)
                             || self.shortcuts.label(key).to_lowercase().contains(&needle))
                 })
-                .map(|&(name, key)| {
+                .map(|(name, key)| {
                     (
                         format!("{name}    {}", self.shortcuts.label(key)),
                         Choice::Run(key),
@@ -712,6 +731,7 @@ impl App {
         let mut out = vec![];
         if !text.starts_with('@') {
             for &(name, k) in COMMANDS {
+                let name = crate::i18n::text(name);
                 if name.to_lowercase().contains(&q)
                     || self.shortcuts.label(k).to_lowercase().contains(&q)
                 {
@@ -759,21 +779,26 @@ impl App {
                     .1;
                 match selected {
                     Choice::Program(program) => {
-                        let path = sources.first().ok_or_else(|| error("Vyber soubor."))?;
+                        let path = sources
+                            .first()
+                            .ok_or_else(|| error(crate::i18n::text("Vyber soubor.")))?;
                         let ext = prompt.extension.as_deref().filter(|_| prompt.remember);
                         self.opener
                             .open_with(path, program.clone(), ext.is_some())?;
-                        self.status = format!(
+                        self.status = crate::i18n::format!(
                             "Otevírám   {}",
+                            "Opening   {}",
                             path.file_name().unwrap_or_default().to_string_lossy()
                         );
                         if let Some(ext) = ext {
                             match self.associations.save(ext, &program) {
-                                Ok(()) => {
-                                    self.status.push_str(&format!("   ·   Uloženo pro .{ext}"))
-                                }
-                                Err(e) => self.fail(error(&format!(
-                                    "Program spuštěn, ale přiřazení se neuložilo. {e}"
+                                Ok(()) => self.status.push_str(&crate::i18n::format!(
+                                    "   ·   Uloženo pro .{ext}",
+                                    "   ·   Saved for .{ext}"
+                                )),
+                                Err(e) => self.fail(error(&crate::i18n::format!(
+                                    "Program spuštěn, ale přiřazení se neuložilo. {e}",
+                                    "Program started, but the association could not be saved. {e}"
                                 ))),
                             }
                         }
@@ -791,8 +816,9 @@ impl App {
             Go => {
                 let input = Path::new(&text);
                 if let Ok(rel) = input.strip_prefix("~") {
-                    let home = std::env::home_dir()
-                        .ok_or_else(|| error("Domovská složka není dostupná."))?;
+                    let home = std::env::home_dir().ok_or_else(|| {
+                        error(crate::i18n::text("Domovská složka není dostupná."))
+                    })?;
                     self.go(&home.join(rel))?
                 } else {
                     self.go(&dest.join(input))?
@@ -826,7 +852,7 @@ impl App {
                     })
                     .map(|(i, _)| i)
                     .collect();
-                self.status = format!("Vybráno {}", p.marked.len());
+                self.status = crate::i18n::format!("Vybráno {}", "Selected {}", p.marked.len());
             }
             New | Folder => {
                 let path = dest.join(files::valid_name(&text)?);
@@ -835,12 +861,18 @@ impl App {
                 } else {
                     fs::create_dir(&path)?;
                 }
-                self.status = format!("Hotovo   ·   {text}");
+                self.status = crate::i18n::format!("Hotovo   ·   {text}", "Done   ·   {text}");
                 self.refresh(Some(&path))
             }
             Trash => {
-                if !text.eq_ignore_ascii_case("ano") {
-                    return Err(error("Pro potvrzení napiš ANO."));
+                if !text.eq_ignore_ascii_case(
+                    if crate::i18n::current() == crate::i18n::Language::English {
+                        "YES"
+                    } else {
+                        crate::i18n::text("ANO")
+                    },
+                ) {
+                    return Err(error(crate::i18n::text("Pro potvrzení napiš ANO.")));
                 }
                 self.prompt = None;
                 for (i, src) in sources.iter().enumerate() {
@@ -848,12 +880,17 @@ impl App {
                         Ok(path) => self.undo.push((path, src.clone(), true)),
                         Err(e) => {
                             self.refresh(None);
-                            return Err(error(&format!("Odloženo {i} z {}. {e}", sources.len())));
+                            return Err(error(&crate::i18n::format!(
+                                "Odloženo {i} z {}. {e}",
+                                "Trashed {i} of {}. {e}",
+                                sources.len()
+                            )));
                         }
                     }
                 }
-                self.status = format!(
+                self.status = crate::i18n::format!(
                     "Odloženo do .NFM-trash ({})   ·   F9 vrátí poslední položku",
+                    "Moved to .NFM-trash ({})   ·   F9 restores the last item",
                     sources.len()
                 );
                 self.refresh(None)
@@ -877,7 +914,11 @@ impl App {
                     let handle = thread::Builder::new().spawn(move || {
                         for (i, (src, to)) in pairs.iter().enumerate() {
                             files::copy(src, to, &monitor).map_err(|e| {
-                                error(&format!("Hotovo {i} z {}. {e}", pairs.len()))
+                                error(&crate::i18n::format!(
+                                    "Hotovo {i} z {}. {e}",
+                                    "Completed {i} of {}. {e}",
+                                    pairs.len()
+                                ))
                             })?;
                         }
                         Ok(())
@@ -895,11 +936,16 @@ impl App {
                     for (i, (src, to)) in pairs.iter().enumerate() {
                         if let Err(e) = files::move_to(src, to) {
                             self.refresh(None);
-                            return Err(error(&format!("Přesunuto {i} z {}. {e}", pairs.len())));
+                            return Err(error(&crate::i18n::format!(
+                                "Přesunuto {i} z {}. {e}",
+                                "Moved {i} of {}. {e}",
+                                pairs.len()
+                            )));
                         }
                         self.undo.push((to.clone(), src.clone(), false));
                     }
-                    self.status = format!("Hotovo   ·   {}", pairs.len());
+                    self.status =
+                        crate::i18n::format!("Hotovo   ·   {}", "Done   ·   {}", pairs.len());
                     self.refresh(Some(&focus))
                 }
             }
@@ -912,10 +958,12 @@ impl App {
             .undo
             .iter()
             .rposition(|(_, _, trash)| !trash_only || *trash)
-            .ok_or_else(|| error("V tomto spuštění není co vrátit."))?;
+            .ok_or_else(|| error(crate::i18n::text("V tomto spuštění není co vrátit.")))?;
         let (src, dst, trash) = &self.undo[i];
         if self.panes.iter().any(|p| p.path.starts_with(src)) {
-            return Err(error("Nejprve opusť přesouvanou složku."));
+            return Err(error(crate::i18n::text(
+                "Nejprve opusť přesouvanou složku.",
+            )));
         }
         files::move_to(src, dst)?;
         if *trash {
@@ -924,7 +972,8 @@ impl App {
             }
         }
         let (_, dest, _) = self.undo.remove(i);
-        self.status = format!("Obnoveno   ·   {}", dest.display());
+        self.status =
+            crate::i18n::format!("Obnoveno   ·   {}", "Restored   ·   {}", dest.display());
         self.refresh(Some(&dest));
         Ok(())
     }
@@ -951,27 +1000,33 @@ impl App {
             let m = fs::symlink_metadata(&path)?;
             let mut lines = vec![
                 path.display().to_string(),
-                format!(
+                crate::i18n::format!(
                     "Typ    {}",
+                    "Type    {}",
                     match e.kind {
-                        Kind::Dir => "Složka",
-                        Kind::File => "Soubor",
-                        Kind::Link => "Odkaz",
-                        _ => "Jiné",
+                        Kind::Dir => crate::i18n::text("Složka"),
+                        Kind::File => crate::i18n::text("Soubor"),
+                        Kind::Link => crate::i18n::text("Odkaz"),
+                        _ => crate::i18n::text("Jiné"),
                     }
                 ),
-                format!("Velikost    {} B", m.len()),
-                format!(
+                crate::i18n::format!("Velikost    {} B", "Size    {} B", m.len()),
+                crate::i18n::format!(
                     "Jen ke čtení    {}",
+                    "Read-only    {}",
                     if m.permissions().readonly() {
-                        "Ano"
+                        crate::i18n::text("Ano")
                     } else {
-                        "Ne"
+                        crate::i18n::text("Ne")
                     }
                 ),
             ];
             if e.kind == Kind::Dir {
-                lines.push(format!("Položky    {}", fs::read_dir(&path)?.count()))
+                lines.push(crate::i18n::format!(
+                    "Položky    {}",
+                    "Items    {}",
+                    fs::read_dir(&path)?.count()
+                ))
             }
             if !properties && e.kind == Kind::File {
                 file = Some(path)
@@ -1159,8 +1214,9 @@ impl App {
             "Ctrl+H" => {
                 p.hidden = !p.hidden;
                 p.load(p.path.clone())?;
-                self.status = format!(
+                self.status = crate::i18n::format!(
                     "Skryté položky   {}",
+                    "Hidden items   {}",
                     if p.hidden { "zobrazeny" } else { "skryty" }
                 )
             }
@@ -1168,24 +1224,24 @@ impl App {
                 let mut list = self.bookmarks.clone();
                 if let Some(j) = list.iter().position(|v| v == &p.path) {
                     list.remove(j);
-                    self.status = "Odebráno z oblíbených.".into()
+                    self.status = crate::i18n::text("Odebráno z oblíbených.").into()
                 } else {
                     list.push(p.path.clone());
-                    self.status = "Přidáno do oblíbených.".into()
+                    self.status = crate::i18n::text("Přidáno do oblíbených.").into()
                 }
                 let data = list
                     .iter()
                     .map(|p| {
                         p.to_str()
                             .filter(|s| !s.contains(['\n', '\r']))
-                            .ok_or_else(|| error("Cestu nelze uložit."))
+                            .ok_or_else(|| error(crate::i18n::text("Cestu nelze uložit.")))
                     })
                     .collect::<io::Result<Vec<_>>>()?
                     .join("\n");
                 let dir = self
                     .settings_dir
                     .as_ref()
-                    .ok_or_else(|| error("Chybí složka nastavení."))?;
+                    .ok_or_else(|| error(crate::i18n::text("Chybí složka nastavení.")))?;
                 crate::storage::write(&dir.join("favorites.txt"), &data)?;
                 self.bookmarks = list;
             }
@@ -1207,13 +1263,14 @@ impl App {
             }
             "Ctrl+C" | "Ctrl+X" => {
                 let items = p.sources()?;
-                self.status = format!(
+                self.status = crate::i18n::format!(
                     "{} ve schránce   ·   Ctrl+V {} ",
+                    "{} in clipboard   ·   Ctrl+V {} ",
                     items.len(),
                     if k == "Ctrl+X" {
-                        "přesune"
+                        crate::i18n::text("přesune")
                     } else {
-                        "zkopíruje"
+                        crate::i18n::text("zkopíruje")
                     }
                 );
                 self.clip = Some((items, k == "Ctrl+X"));
@@ -1222,7 +1279,7 @@ impl App {
                 let (sources, cut) = self
                     .clip
                     .clone()
-                    .ok_or_else(|| error("Schránka Nexus FM je prázdná."))?;
+                    .ok_or_else(|| error(crate::i18n::text("Schránka Nexus FM je prázdná.")))?;
                 let dest = p.path.clone();
                 self.make_prompt(if cut { Move } else { Copy }, sources, dest, true)?
             }
@@ -1231,9 +1288,9 @@ impl App {
                 self.sidebar = !self.sidebar;
                 if !self.visual {
                     self.status = if self.sidebar {
-                        "Postranní panel zapnutý od 106 × 16"
+                        crate::i18n::text("Postranní panel zapnutý od 106 × 16")
                     } else {
-                        "Postranní panel skrytý"
+                        crate::i18n::text("Postranní panel skrytý")
                     }
                     .into()
                 }
@@ -1251,9 +1308,14 @@ impl App {
                 if let Some(path) = old {
                     p.select(&path)
                 }
-                self.status = format!(
+                self.status = crate::i18n::format!(
                     "Řazení   {}",
-                    ["název ↑", "velikost ↓", "datum změny ↓"][p.sort as usize]
+                    "Sorting   {}",
+                    [
+                        crate::i18n::text("název ↑"),
+                        crate::i18n::text("velikost ↓"),
+                        crate::i18n::text("datum změny ↓")
+                    ][p.sort as usize]
                 );
             }
             "Alt+T" => self.shell = !self.shell,
@@ -1262,14 +1324,15 @@ impl App {
                 let layout = k.as_bytes()[5] as usize - 48;
                 self.set_layout(layout)?;
                 if !self.visual {
-                    self.status = format!(
+                    self.status = crate::i18n::format!(
                         "{}   ·   1 jeden panel   2 dva   3 náhled   4 čtyři",
+                        "{}   ·   1 one panel   2 two   3 preview   4 four",
                         [
                             "",
-                            "Jeden panel",
-                            "Dva panely",
-                            "Panel a náhled",
-                            "Čtyři panely"
+                            crate::i18n::text("Jeden panel"),
+                            crate::i18n::text("Dva panely"),
+                            crate::i18n::text("Panel a náhled"),
+                            crate::i18n::text("Čtyři panely")
                         ][layout]
                     );
                 }
@@ -1318,7 +1381,9 @@ impl App {
                 self.go(&dest)?
             }
             "Enter" | "Right" | "F3" => {
-                let e = p.current().ok_or_else(|| error("Prázdný panel."))?;
+                let e = p
+                    .current()
+                    .ok_or_else(|| error(crate::i18n::text("Prázdný panel.")))?;
                 if matches!(e.kind, Kind::Parent | Kind::Dir) {
                     let dest = p.path.join(&e.name);
                     self.go(&dest)?
@@ -1332,13 +1397,20 @@ impl App {
                             .transpose()?
                             .flatten();
                         if let Some(program) = preferred {
-                            self.opener
-                                .open_with(&path, program, false)
-                                .map_err(|e| error(&format!("Změň aplikaci přes Otevřít v… {e}")))?
+                            self.opener.open_with(&path, program, false).map_err(|e| {
+                                error(&crate::i18n::format!(
+                                    "Změň aplikaci přes Otevřít v… {e}",
+                                    "Change the application using Open with… {e}"
+                                ))
+                            })?
                         } else {
                             self.opener.open(&path)?
                         }
-                        self.status = format!("Otevírám   {}", e.name.to_string_lossy());
+                        self.status = crate::i18n::format!(
+                            "Otevírám   {}",
+                            "Opening   {}",
+                            e.name.to_string_lossy()
+                        );
                     }
                 } else {
                     self.preview(false)?
@@ -1347,7 +1419,7 @@ impl App {
             "Space" | "Alt+Enter" => self.preview(k == "Alt+Enter")?,
             "F1" | "?" => {
                 self.view = Some(View {
-                    title: "Nápověda".into(),
+                    title: crate::i18n::text("Nápověda").into(),
                     lines: self.shortcuts.help(),
                     offset: 0,
                     file: None,
@@ -1355,7 +1427,7 @@ impl App {
             }
             crate::identity::ABOUT_KEY => {
                 self.view = Some(View {
-                    title: "O aplikaci Nexus FM".into(),
+                    title: crate::i18n::text("O aplikaci Nexus FM").into(),
                     lines: crate::identity::about(),
                     offset: 0,
                     file: None,

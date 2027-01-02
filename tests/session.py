@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
     def run(paths, steps):
         master, slave = pty.openpty()
         fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH',24,134,0,0))
-        proc = subprocess.Popen([binary, '--tui', *paths], cwd=root, env=env,
+        proc = subprocess.Popen([binary, '--lang', 'cs', '--tui', *paths], cwd=root, env=env,
                                 start_new_session=True, stdin=slave, stdout=slave, stderr=slave)
         try:
             for keys, expected in steps + [('q', '\x1b[?1049l')]:

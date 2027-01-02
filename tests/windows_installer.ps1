@@ -94,6 +94,9 @@ try {
     Assert-True (Test-Path -LiteralPath $exe) 'NFM.exe was not installed.'
     Assert-True (Test-Path -LiteralPath (Join-Path $installDir 'LICENSE')) 'Missing license.'
     Assert-True (Test-Path -LiteralPath (Join-Path $installDir 'docs/UZIVATELSKA-PRIRUCKA.md')) 'Missing documentation.'
+    foreach ($document in @('README.md', 'README.cs.md', 'CHANGELOG.md', 'CHANGELOG.cs.md', 'docs/USER-GUIDE.md')) {
+        Assert-True (Test-Path -LiteralPath (Join-Path $installDir $document)) "Missing bilingual documentation: $document"
+    }
     Assert-True ((Path-Count) -eq 1) 'PATH entry missing or duplicated.'
     Assert-True ((User-Path).StartsWith($baseline + ';')) 'Existing PATH content changed.'
     Assert-True ($environmentKey.GetValueKind('Path') -eq 'ExpandString') 'PATH type changed.'

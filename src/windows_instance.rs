@@ -16,7 +16,10 @@ impl Running {
         unsafe { CreateMutexW(None, false, w!("Local\\NexusFM.Running")) }
             .map(Self)
             .map_err(|error| {
-                io::Error::other(format!("Nelze zaregistrovat běžící Nexus FM: {error}"))
+                io::Error::other(crate::i18n::format!(
+                    "Nelze zaregistrovat běžící Nexus FM: {error}",
+                    "Cannot register the running Nexus FM instance: {error}"
+                ))
             })
     }
 }

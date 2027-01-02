@@ -10,7 +10,7 @@ const LIMIT: u64 = 8 * 1024 * 1024;
 pub fn invalid() -> io::Error {
     io::Error::new(
         io::ErrorKind::InvalidData,
-        "Neplatný obsah uloženého nastavení nebo relace.",
+        crate::i18n::text("Neplatný obsah uloženého nastavení nebo relace."),
     )
 }
 pub fn read(path: &Path) -> io::Result<String> {

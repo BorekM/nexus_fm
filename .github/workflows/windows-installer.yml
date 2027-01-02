@@ -14,8 +14,8 @@ on:
       - 'assets/**'
       - 'notices/**'
       - 'docs/**'
-      - 'README.md'
-      - 'CHANGELOG.md'
+      - 'README*.md'
+      - 'CHANGELOG*.md'
       - 'build.rs'
 permissions:
   contents: read
@@ -60,7 +60,7 @@ jobs:
           $name = "NexusFM-$version-source"
           $parent = Join-Path $repo 'target/installer-source'
           $source = New-Item -ItemType Directory -Path (Join-Path $parent $name) -Force
-          foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', '.gitattributes', 'tests', 'docs', 'README.md', 'CHANGELOG.md', 'LICENSE', 'notices')) {
+          foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', '.gitattributes', 'tests', 'docs', 'README.md', 'README.cs.md', 'CHANGELOG.md', 'CHANGELOG.cs.md', 'LICENSE', 'notices')) {
             Copy-Item -LiteralPath (Join-Path $repo $entry) -Destination $source.FullName -Recurse
           }
           Push-Location $source.FullName

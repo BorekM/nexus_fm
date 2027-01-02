@@ -1,8 +1,14 @@
 # Nexus FM – uživatelská příručka
 
+[English](USER-GUIDE.md) | **Čeština**
+
 **F11 → Aktualizace** nabízí ruční kontrolu verze, odkaz na vydání a volitelné upozornění při spuštění. Upozornění je zpočátku vypnuté. **F11 → Profily → Zálohovat konfiguraci** vytvoří ruční zálohu; před migrací do nové verze vzniká záloha automaticky. [Podrobný postup včetně ověření stažených souborů a obnovy](AKTUALIZACE.md).
 
 Nexus FM spravuje místní soubory v jednom až čtyřech panelech. Stejný program umí grafické okno i terminál a sdílí mezi nimi nastavení. Nejdřív si operace vyzkoušej ve složce s kopiemi souborů.
+
+## Jazyk
+
+Výchozí jazyk je angličtina. Přes **F11 → General → Language / Jazyk** zvol **Češtinu**; změna platí ihned a uloží se pro příští spuštění. Zpět přepneš přes **F11 → Obecné → Jazyk / Language**. `--lang en` nebo `--lang cs` změní jazyk pouze pro dané spuštění, také pro nápovědu a příkazy. Dokumentace má vlastní přepínání odkazy nahoře na každé stránce. Anglické potvrzení koše je **YES**, české **ANO**.
 
 ## Spuštění
 
@@ -80,4 +86,4 @@ Uživatelskou integraci odebere `nexus --unintegrate` (u přenosné verze přís
 
 Chybu nahlas v [repozitáři Nexus FM](https://github.com/BorekM/nexus_fm/issues). Přilož výstup `NFM --version`, systém, režim GUI/TUI, kroky k zopakování a přesné chybové hlášení. Soukromé cesty a názvy souborů před zveřejněním nahraď příkladem.
 
-Úplný přehled funkcí, omezení kopírování a ukládání dat je v [README](../README.md). Podmínky použití jsou v [LICENSE](../LICENSE), licence knihoven a fontů v [notices](../notices/README.md).
+Úplný přehled funkcí, omezení kopírování a ukládání dat je v [README](../README.cs.md). Podmínky použití jsou v [LICENSE](../LICENSE), licence knihoven a fontů v [notices](../notices/README.cs.md).

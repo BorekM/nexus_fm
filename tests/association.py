@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as root:
     result = home / "result"
     master, slave = pty.openpty()
     fcntl.ioctl(slave, termios.TIOCSWINSZ, struct.pack('HHHH',24,100,0,0))
-    proc = subprocess.Popen([binary, "--tui", docs], start_new_session=True, stdin=slave, stdout=slave, stderr=slave, env=env)
+    proc = subprocess.Popen([binary, "--lang", "cs", "--tui", docs], start_new_session=True, stdin=slave, stdout=slave, stderr=slave, env=env)
     def check_result(path):
         for _ in range(100):
             if path.exists() and path.stat().st_size:
@@ -112,7 +112,7 @@ with tempfile.TemporaryDirectory() as root:
         assert proc.wait(timeout=3)==0
         alternate_result.unlink()
         target = target.rename(docs / "Jiný soubor.TXT")
-        proc = subprocess.Popen([binary, "--tui", docs], start_new_session=True, stdin=slave, stdout=slave,
+        proc = subprocess.Popen([binary, "--lang", "cs", "--tui", docs], start_new_session=True, stdin=slave, stdout=slave,
                                 stderr=slave, env=env)
         step(b"", target.name)
         step(b"\r", "Otevírám")
@@ -144,7 +144,7 @@ with tempfile.TemporaryDirectory() as root:
         assert "Alt+D=Alt+O" in config.read_text().splitlines()
         step(b"q", "\x1b[?1049l")
         assert proc.wait(timeout=3)==0
-        proc = subprocess.Popen([binary, "--tui", docs], start_new_session=True, stdin=slave, stdout=slave,
+        proc = subprocess.Popen([binary, "--lang", "cs", "--tui", docs], start_new_session=True, stdin=slave, stdout=slave,
                                 stderr=slave, env=env)
         step(b"", target.name)
         step(b"\x1bd", "Kontextová nabídka")

@@ -58,10 +58,11 @@ pub fn native_once(file: &Path) -> io::Result<()> {
             }
         })?
         .join()
-        .map_err(|_| io::Error::other("Výběr aplikace selhal."))?;
+        .map_err(|_| io::Error::other(crate::i18n::text("Výběr aplikace selhal.")))?;
     if result < 0 && !matches!(result as u32, 0x800704c7 | 0x80004004) {
-        return Err(io::Error::other(format!(
-            "Výběr aplikace selhal (0x{result:08X})."
+        return Err(io::Error::other(crate::i18n::format!(
+            "Výběr aplikace selhal (0x{result:08X}).",
+            "Application selection failed (0x{result:08X})."
         )));
     }
     Ok(())
@@ -156,7 +157,11 @@ mod linux {
                 "Type" => app = val.trim() == "Application",
                 "Exec" => exec = ["%f", "%F", "%u", "%U"].iter().any(|key| val.contains(key)),
                 "Name" => name = Some(val.trim()),
-                "Name[cs]" | "Name[cs_CZ]" => local = Some(val.trim()),
+                "Name[cs]" | "Name[cs_CZ]"
+                    if crate::i18n::current() == crate::i18n::Language::Czech =>
+                {
+                    local = Some(val.trim())
+                }
                 _ => (),
             }
         }
@@ -194,7 +199,10 @@ mod linux {
                 name: if other {
                     name
                 } else {
-                    format!("{name}    ·    pro tento typ")
+                    crate::i18n::format!(
+                        "{name}    ·    pro tento typ",
+                        "{name}    ·    for this file type"
+                    )
                 },
                 program: Program::Desktop(path),
             })
