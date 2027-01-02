@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -81,7 +82,10 @@ def check(root, expected=None):
 
 
 def run(command, root, quiet=False):
-    subprocess.run(command, cwd=root, check=True, stdout=subprocess.DEVNULL if quiet else None)
+    # Child Python tools inherit the same UTF-8 output contract as this CLI.
+    environment = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    subprocess.run(command, cwd=root, check=True, env=environment,
+                   stdout=subprocess.DEVNULL if quiet else None)
 
 
 def prepare(root, version=None, notes=None, offline=False, notes_cs=None):
@@ -123,6 +127,10 @@ def prepare(root, version=None, notes=None, offline=False, notes_cs=None):
 
 
 def main():
+    # Redirected Windows output may otherwise use cp1252, which cannot encode
+    # Czech diagnostics. Configure both streams before argparse or error output.
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", nargs="?", help="nová verze; bez argumentu opraví současnou verzi")
     parser.add_argument("--notes", help="English CHANGELOG section for this version")

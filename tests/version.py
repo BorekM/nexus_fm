@@ -162,6 +162,34 @@ class VersionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(self.snapshot(), before)
 
+    def test_cli_uses_utf8_with_legacy_console_encodings_and_child_tools(self):
+        self.prepare()
+        before = self.snapshot()
+        command = [sys.executable, str(self.root / "scripts/prepare-version.py")]
+        for encoding in ("cp1252", "ascii"):
+            with self.subTest(encoding=encoding):
+                options = dict(capture_output=True, encoding="utf-8",
+                               env=dict(os.environ, PYTHONUTF8="0",
+                                        PYTHONIOENCODING=encoding + ":strict"))
+                result = subprocess.run([*command, "--check"], **options)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("hash inventáře", result.stdout)
+
+                result = subprocess.run([*command, "--check", "1.0.1"], **options)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("Příprava verze selhala: Očekávaná verze", result.stderr)
+                self.assertNotIn("UnicodeEncodeError", result.stderr)
+
+                result = subprocess.run([*command, "--help"], **options)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("použít místní Cargo cache", result.stdout)
+
+                result = subprocess.run([*command, "--offline"], **options)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("Připraveno: 1.0.0", result.stdout)
+                self.assertIn("cílové platformy", result.stdout)
+                self.assertEqual(self.snapshot(), before)
+
 
 if __name__ == "__main__":
     unittest.main()
