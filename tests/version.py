@@ -139,14 +139,25 @@ class VersionTests(unittest.TestCase):
                 (self.root / filename).write_bytes(valid[filename])
 
     def test_preserves_crlf_in_edited_text_files(self):
-        for name in ("Cargo.toml", "CHANGELOG.md", "CHANGELOG.cs.md", "README.md", "README.cs.md"):
-            path = self.root / name
-            path.write_bytes(path.read_bytes().replace(b'\n', b'\r\n'))
-        self.prepare("1.0.1", "- New release.")
-        for name in ("Cargo.toml", "CHANGELOG.md", "CHANGELOG.cs.md", "README.md", "README.cs.md"):
-            data = (self.root / name).read_bytes()
-            self.assertIn(b'\r\n', data)
-            self.assertNotIn(b'\n', data.replace(b'\r\n', b''))
+        names = ("Cargo.toml", "CHANGELOG.md", "CHANGELOG.cs.md", "README.md", "README.cs.md")
+        originals = {name: (self.root / name).read_text(encoding="utf-8").encode("utf-8")
+                     for name in names}
+        # Exercise both native fixture formats on every OS. Windows write_text
+        # already produces CRLF, so adding CR before every LF would make CRCRLF.
+        for initial_newline in (b'\n', b'\r\n'):
+            with self.subTest(initial_newline=initial_newline):
+                for name, data in originals.items():
+                    path = self.root / name
+                    path.write_bytes(data.replace(b'\n', initial_newline))
+                    data = path.read_bytes().replace(b'\r\n', b'\n')
+                    path.write_bytes(data.replace(b'\n', b'\r\n'))
+                self.prepare("1.0.1", "- New release.")
+                for name in names:
+                    data = (self.root / name).read_bytes()
+                    self.assertIn(b'\r\n', data)
+                    remainder = data.replace(b'\r\n', b'')
+                    self.assertNotIn(b'\n', remainder)
+                    self.assertNotIn(b'\r', remainder)
 
     def test_cli_preparation_and_offline_read_only_check(self):
         command = [sys.executable, str(self.root / "scripts/prepare-version.py")]
