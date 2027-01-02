@@ -1,24 +1,24 @@
-# Nexus FM 0.9.9
+# N+1 FM 0.9.9
 
 **English** | [Čeština](README.cs.md)
 
-<img src="assets/nexus-fm.svg" width="96" height="96" alt="Nexus FM logo">
+<img src="assets/n1fm.svg" width="96" height="96" alt="N+1 FM logo">
 
 A multi-panel local file manager for Windows and Linux, available in English and Czech. One program provides a graphical window and a terminal mode. Both interfaces share file operations and most keyboard shortcuts.
 Created with AI assistance.
 
 [Quick user guide](docs/USER-GUIDE.md) · [License](LICENSE) · [Library licenses](notices/README.md) · [Identity and icons](docs/IDENTITY.md) · [Release procedure](docs/RELEASING.md)
 
-The display name is **Nexus FM**. On Linux, launch it with **`nexus`**; `NFM` remains available for compatibility. The internal binary and Windows program are still named `NFM` / `NFM.exe`; configuration and working filenames are also unchanged.
+The official name is **N+1 FM**, the graphical wordmark is **N+1FM**, and the full name is **N+1 File Manager**. Pronunciation: **En plus jedna ef em**. Run **`n1fm.exe`** on Windows or **`n1fm`** on Linux; terminal mode is **`n1fm --tui`**. The GitHub repository and Rust crate are named **`n1fm`**. Existing configuration and working filenames remain compatible.
 
 ## Language
 
 English is the default. **F11 → General → Language / Jazyk** switches to **Čeština** immediately and saves the choice for future launches. In Czech, use **F11 → Obecné → Jazyk / Language** to switch back. `--lang en` or `--lang cs` overrides the saved language for one invocation, including command-line help, About and update checks:
 
 ```sh
-nexus --lang cs --tui
-nexus --lang en --help
-# Windows: .\NFM.exe --lang cs --gui
+n1fm --lang cs --tui
+n1fm --lang en --help
+# Windows: .\n1fm.exe --lang cs --gui
 ```
 
 Every documentation page has **English | Čeština** links at the top. They work on GitHub and in local Markdown readers, independently of the application's language setting. Legal license texts remain in their original form.
@@ -37,9 +37,9 @@ Use **F11 → Updates** to check releases and open the release page. Create a ba
 
 - [x] DEB for Debian, Ubuntu and Mint; RPM for Fedora and openSUSE.
 - [x] AppImage and portable TAR.GZ for Linux x86-64 with glibc 2.35 or newer.
-- [x] Nexus FM application menu entry and `nexus` command.
+- [x] N+1 FM application menu entry and `n1fm` command.
 - [x] Dolphin and Nemo context menus; user integration for Nautilus and Thunar.
-- [x] Manage integration using `nexus --integrate`, optionally `--thunar`, and `nexus --unintegrate`.
+- [x] Manage integration using `n1fm --integrate`, optionally `--thunar`, and `n1fm --unintegrate`.
 
 [Installation, supported environments and Linux package builds](docs/LINUX-DISTRIBUTION.md). Build outputs, including checksums, are in `dist/linux/`. DEB/RPM installation preserves settings and does not change the default file manager.
 
@@ -49,7 +49,7 @@ Use **F11 → Updates** to check releases and open the release page. Create a ba
 - [x] Current-user installation without administrator rights.
 - [x] Start menu shortcut and optional desktop shortcut.
 - [x] Optional user PATH entry.
-- [x] Optional **Open in Nexus FM** context menu for folders, drives and Explorer backgrounds.
+- [x] Optional **Open in N+1 FM** context menu for folders, drives and Explorer backgrounds.
 - [x] Updates preserve settings and protect against overwriting a running application.
 - [x] Uninstaller preserves user data.
 - [x] Signing preparation for the application, installer and uninstaller using Windows SDK SignTool.
@@ -58,9 +58,9 @@ Use **F11 → Updates** to check releases and open the release page. Create a ba
 
 ## 0.9.2 – Application identity
 
-- [x] Nexus FM logo and shared window and header icon.
+- [x] N+1 FM logo and shared window and header icon.
 - [x] Windows ICO and Linux SVG/PNG icons, including `.desktop` file.
-- [x] **About Nexus FM** dialog using Alt+F1, clicking the logo or the command palette. Command-line equivalent: `--about`.
+- [x] **About N+1 FM** dialog using Alt+F1, clicking the logo or the command palette. Command-line equivalent: `--about`.
 - [x] Original code, documentation and new logo under **GPL-3.0-only**, full text in `LICENSE`.
 - [x] Inventory and declared license checks for libraries used on Linux and Windows; procedure and scope in `notices/README.md`.
 - [x] Version 0.9.2, shared display name and Windows metadata derived from Cargo.toml.
@@ -68,7 +68,7 @@ Use **F11 → Updates** to check releases and open the release page. Create a ba
 
 Native Windows icon and EXE property verification is part of the [release procedure](docs/RELEASING.md). This version does not change persisted data formats.
 
-Copyright (C) 2026–2027 Nexus FM contributors. You may redistribute and modify the program under GPL version 3. It comes without warranty. Libraries and fonts retain their own licenses listed in `notices/`.
+Copyright (C) 2026–2027 N+1 FM contributors. You may redistribute and modify the program under GPL version 3. It comes without warranty. Libraries and fonts retain their own licenses listed in `notices/`.
 
 ## Starting
 
@@ -76,33 +76,33 @@ Extract the archive for your system. The built program requires neither Rust nor
 
 ### Windows 10 or 11, x64
 
-Run `NexusFM-0.9.6-windows-x64-setup.exe`. The wizard defaults to `%LOCALAPPDATA%\Programs\Nexus FM`, lets you choose another writable folder and does not require administrator rights. A Start menu shortcut is created; desktop, PATH and folder menus are wizard options. Run newer installers over the existing installation. Uninstall using Windows Settings → Apps; Nexus FM settings are preserved.
+Run `n1fm-0.9.6-windows-x64-setup.exe`. The wizard defaults to `%LOCALAPPDATA%\Programs\N+1 FM`, lets you choose another writable folder and does not require administrator rights. A Start menu shortcut is created; desktop, PATH and folder menus are wizard options. Run newer installers over the existing installation. Uninstall using Windows Settings → Apps; N+1 FM settings are preserved.
 
-For a portable archive, double click NFM.exe to open the graphical window. A console may appear alongside it; leave it open. In PowerShell, use either command:
+For a portable archive, double click n1fm.exe to open the graphical window. A console may appear alongside it; leave it open. In PowerShell, use either command:
 
 ```powershell
-.\NFM.exe --gui "$HOME" "$HOME"
-.\NFM.exe --tui
+.\n1fm.exe --gui "$HOME" "$HOME"
+.\n1fm.exe --tui
 ```
 
 The program is not digitally signed. Use terminal mode if OpenGL support is disabled or you run on a server.
 
 ### Linux, x86-64 with glibc
 
-Install DEB on Debian, Ubuntu and Mint, or RPM on Fedora or openSUSE. Launch from the application menu or with `nexus`. See the [Linux guide](docs/LINUX-DISTRIBUTION.md) for details.
+Install DEB on Debian, Ubuntu and Mint, or RPM on Fedora or openSUSE. Launch from the application menu or with `n1fm`. See the [Linux guide](docs/LINUX-DISTRIBUTION.md) for details.
 
 Extract the portable archive, open a terminal there and run:
 
 ```sh
-./nexus --gui "$HOME" /tmp
-./nexus --tui
+./n1fm --gui "$HOME" /tmp
+./n1fm --tui
 ```
 
-Use `nexus --tui` over SSH. The graphical window needs X11 or Wayland and working OpenGL. DEB/RPM installs libraries through the package manager; AppImage and TAR.GZ bundle common X11, Wayland and xkbcommon libraries. Graphics drivers remain system-provided. Without a mode option, the program selects the graphical interface when DISPLAY or WAYLAND_DISPLAY is set, otherwise terminal mode. Version 0.9.6 packages require glibc 2.35 or newer and do not target pure musl.
+Use `n1fm --tui` over SSH. The graphical window needs X11 or Wayland and working OpenGL. DEB/RPM installs libraries through the package manager; AppImage and TAR.GZ bundle common X11, Wayland and xkbcommon libraries. Graphics drivers remain system-provided. Without a mode option, the program selects the graphical interface when DISPLAY or WAYLAND_DISPLAY is set, otherwise terminal mode. Version 0.9.6 packages require glibc 2.35 or newer and do not target pure musl.
 
 ### Choosing folders and mode
 
-Without paths, the last session or default folders are restored. On first launch, the current folder opens. One argument opens that folder in both panels. You may also supply two different existing folders, for example `.\NFM.exe --gui "C:\Work" "D:\Backups"`. Other options include `--help`, `--version`, `--about` and `--lang en|cs`. Terminal mode requires at least 54 columns and 11 rows.
+Without paths, the last session or default folders are restored. On first launch, the current folder opens. One argument opens that folder in both panels. You may also supply two different existing folders, for example `.\n1fm.exe --gui "C:\Work" "D:\Backups"`. Other options include `--help`, `--version`, `--about` and `--lang en|cs`. Terminal mode requires at least 54 columns and 11 rows.
 
 ## Open with…
 
@@ -112,7 +112,7 @@ Without paths, the last session or default folders are restored. On first launch
 
 **Enter and double click** subsequently use the saved program for that extension in all folders. Only the last extension matters, case-insensitively: .txt and .TXT are equivalent; for archive.tar.gz, .gz applies. Files without extensions can use another program only once.
 
-Associations apply only inside NFM and survive restarts. The window and terminal share the `associations` subfolder in user settings. Operating system defaults are unchanged. The saved application appears first. To change it, use **Ctrl+O** again, enable the checkbox and choose a different program. To return to the system default, press **F4** in the menu or click **Remove association**. This does not open the file.
+Associations apply only inside N+1 FM and survive restarts. The window and terminal share the `associations` subfolder in user settings. Operating system defaults are unchanged. The saved application appears first. To change it, use **Ctrl+O** again, enable the checkbox and choose a different program. To return to the system default, press **F4** in the menu or click **Remove association**. This does not open the file.
 
 On Windows, the menu shows programs registered for the extension. **More Windows applications…** opens the system dialog for a one-time choice. On Linux, programs are discovered using gio and .desktop files. On both systems, enter a full program path without quotes or arguments, even if it contains spaces. The selected file is passed as the only argument.
 
@@ -123,12 +123,12 @@ In terminal mode, Alt with right click also opens the context menu if the termin
 - **Alt+B** focuses the sidebar in both interfaces. A hidden sidebar appears temporarily. In a small terminal, it overlays part of the listing. **Ctrl+B** continues to toggle persistent visibility.
 - Select locations using ↑ and ↓. Home and End go to the start and end; PgUp and PgDn skip several rows. Enter opens the selected folder in the active panel. Favorites opens the saved path picker. Esc, Tab, → or Alt+B again returns to the same file selection.
 - If the terminal intercepts Alt+B, press Ctrl+K or F12, find “Focus sidebar” and confirm. When the window's command line has focus, return to the manager with Alt+T first.
-- **Enter** and double click open the selected file using its saved extension association, otherwise the system default. Folders still open inside the manager. With multiple selections, only the item under the cursor opens. The system may execute executable files. Use **F3** or **Space** for a quick NFM preview.
-- System associations use ShellExecuteW on Windows and xdg-open on Linux, falling back to gio open if unavailable. Over SSH, applications start on the machine running NFM. Graphical applications need access to a graphical environment. Opening files does not change their associations.
+- **Enter** and double click open the selected file using its saved extension association, otherwise the system default. Folders still open inside the manager. With multiple selections, only the item under the cursor opens. The system may execute executable files. Use **F3** or **Space** for a quick N+1 FM preview.
+- System associations use ShellExecuteW on Windows and xdg-open on Linux, falling back to gio open if unavailable. Over SSH, applications start on the machine running N+1 FM. Graphical applications need access to a graphical environment. Opening files does not change their associations.
 
 ## Terminal interface
 
-From the extracted program folder, run `.\NFM.exe --tui` in PowerShell or `./NFM --tui` on Linux. Both modes are part of the same program.
+From the extracted program folder, run `.\n1fm.exe --tui` in PowerShell or `./n1fm --tui` on Linux. Both modes are part of the same program.
 
 - Press **3** and navigate using arrows. Beside the listing, see folder contents, the start of text or an image rendered with colored characters. Space opens a larger preview, Esc closes it and **2** returns to two panels. **1** shows one panel and **4** shows four. Below 18 rows, four-panel mode shows only the active panel.
 - Tabs in each panel have names. Ctrl+T creates another, Alt+N and Alt+P switch between them. Ctrl+W closes a tab and Alt+R restores it.
@@ -174,7 +174,7 @@ Ctrl+H          Show or hide hidden files
 Ctrl+R          Refresh listings
 Alt+T           Terminal (exit ends the shell)
 F1 or ?         Help
-Alt+F1          About Nexus FM (also click the title)
+Alt+F1          About N+1 FM (also click the title)
                 Command line: --help, --version, --about
 F11             Settings · Session and preferences
 q or F10        Quit from the main screen
@@ -193,7 +193,7 @@ Home / End      First / last
 PgUp / PgDn     One page
 Enter           Open a folder or file in the default application
 Ctrl+O          Open with… (choose an application)
-                F2  Always use this program in NFM
+                F2  Always use this program in N+1 FM
                     Applies to the same extension after restarting.
                 F4  Remove the saved association for the extension
                 Without the checkbox, applies only once.
@@ -207,7 +207,7 @@ Insert          Toggle selection and move on
 Shift+↑ / ↓     Select a range
 Ctrl+A / Ctrl+I Select all / invert selection
 Ctrl+M          Select by pattern, e.g. *.jpg
-Ctrl+C / Ctrl+X Copy / cut in NFM
+Ctrl+C / Ctrl+X Copy / cut in N+1 FM
 Ctrl+V          Paste into the active folder after confirmation
 Ctrl+Z          Undo move, rename or trash, one item at a time
 F2              Rename one item
@@ -216,7 +216,7 @@ F5 / F6         Copy / move to the opposite panel
 F7              New folder (also Ctrl+Shift+N)
 F8 or Delete    Move to .NFM-trash after typing YES
 F9              Restore the last trashed item in this session
-Esc             Clear selection and the NFM clipboard
+Esc             Clear selection and the N+1 FM clipboard
 
 VIEW
 Alt+S           Sort by name, size or date
@@ -334,7 +334,7 @@ This adds alternatives for search, pattern selection and hidden files. An empty 
 ## What happens to your data
 
 - Try operations on copies first. The program does not lock sources against changes by other processes. Work in trusted folders and do not change contents during copying.
-- Ctrl+C, Ctrl+X and Ctrl+V use NFM's internal file clipboard. Cutting moves items only after confirming paste. Bulk copying and moving validates destination names first. If a later batch error occurs, completed items remain in place.
+- Ctrl+C, Ctrl+X and Ctrl+V use N+1 FM's internal file clipboard. Cutting moves items only after confirming paste. Bulk copying and moving validates destination names first. If a later batch error occurs, completed items remain in place.
 - Ctrl+Z undoes move, rename or trash operations one item at a time in the current run only. It does not undo copying or creation. History uses paths, so do not use it after another program replaces files.
 - F8 moves an item into a `.NFM-trash` subfolder of the same folder. This is separate from system trash and consumes disk space. After restarting, show hidden files with Ctrl+H, open `.NFM-trash`, select a folder with a numeric identifier and move the item back using F6. Automatic emptying is not enabled.
 - Copies are first written to `.NFM-part-…` in the destination folder. Errors or cancellation may leave a temporary copy. A completed copy receives the chosen name only on success. During operations, only cancellation is available; it takes effect after the current read or write finishes.
@@ -344,7 +344,7 @@ This adds alternatives for search, pattern selection and hidden files. An empty 
 
 ## 0.9.1 – Stabilization and code review
 
-The program is now called **NFM**. If the `NFM` settings folder does not yet exist, the program uses the original folder and can load older sessions. New trash items go into `.NFM-trash`. If only the original trash exists, the trash button opens it. If both exist, reveal hidden items using Ctrl+H to find the original.
+The program is now called **N+1 FM**. If the `NFM` settings folder does not yet exist, the program uses the original folder and can load older sessions. New trash items go into `.NFM-trash`. If only the original trash exists, the trash button opens it. If both exist, reveal hidden items using Ctrl+H to find the original.
 
 This version fixes favorites being written to the wrong profile, Czech characters split at the 64 KiB preview boundary and the embedded Windows terminal waiting for the initial cursor position. Copying uses one 128 KiB buffer for the whole tree and checks bytes read before publishing a copy. The queue of completed images awaiting rendering holds at most two results.
 
@@ -357,7 +357,7 @@ This version fixes favorites being written to the wrong profile, Czech character
 | Listing and sorting 10,000 files | 14 ms | 49 ms |
 | Peak resident memory in stress test | 11.0 MiB | 9.4 MiB |
 
-Windows tests also ran after renaming to NFM, including compatibility checks. Linux results are from a run before the rename.
+Earlier Windows tests covered the previous application identity and data compatibility. Repeat the native Windows release checks for N+1 FM.
 
 Times are indicative results from one run in the test profile on local temporary filesystems. The separate stress test verifies full copied contents and excludes graphical window memory. Run it with `cargo test --locked large_file_and_directory -- --ignored --nocapture`. Allow approximately 256 MiB of free space and 10,000 small files.
 

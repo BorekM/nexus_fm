@@ -1,9 +1,9 @@
-Name: nexus-fm
+Name: n1fm
 Version: @VERSION@
 Release: 1
 Summary: Graphical and terminal file manager
 License: GPL-3.0-only
-URL: https://github.com/BorekM/nexus_fm
+URL: https://github.com/BorekM/n1fm
 BuildArch: x86_64
 AutoReqProv: no
 Requires: glibc >= @GLIBC@
@@ -19,7 +19,7 @@ Requires: python3 >= 3.9, xdg-utils
 %global __os_install_post %{nil}
 
 %description
-Nexus FM is a Czech multi-panel local file manager with a shared GUI and TUI.
+N+1 FM is a Czech multi-panel local file manager with a shared GUI and TUI.
 
 %prep
 %build
@@ -45,12 +45,12 @@ fi
 
 %files
 %defattr(-,root,root,-)
-/usr/bin/nexus
+/usr/bin/n1fm
 /usr/bin/NFM
-/usr/lib/nexus-fm
-/usr/share/nexus-fm
-/usr/share/doc/nexus-fm
-/usr/share/applications/nexus-fm.desktop
-/usr/share/icons/hicolor/*/apps/nexus-fm.*
-/usr/share/kio/servicemenus/nexus-fm.desktop
-/usr/share/nemo/actions/nexus-fm*.nemo_action
+/usr/lib/n1fm
+/usr/share/n1fm
+/usr/share/doc/n1fm
+/usr/share/applications/n1fm.desktop
+/usr/share/icons/hicolor/*/apps/n1fm.*
+/usr/share/kio/servicemenus/n1fm.desktop
+/usr/share/nemo/actions/n1fm*.nemo_action

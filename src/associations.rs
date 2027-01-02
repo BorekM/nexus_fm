@@ -1,4 +1,4 @@
-// Private to NFM. One atomically replaced file per extension lets
+// Private to N+1 FM. One atomically replaced file per extension lets
 // simultaneous GUI and TUI sessions update different extensions independently.
 use crate::{chooser::Program, files::error};
 use std::{

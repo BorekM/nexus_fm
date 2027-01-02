@@ -69,7 +69,7 @@ fn restore() {
 fn run(mut app: App) -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
         return Err(files::error(crate::i18n::text(
-            "Spusť Nexus FM v interaktivním terminálu.",
+            "Spusť N+1 FM v interaktivním terminálu.",
         )));
     }
     let previous = std::panic::take_hook();
@@ -218,11 +218,7 @@ fn start() -> io::Result<()> {
                         "{} {}\n{} [--gui | --tui] [LEFT_FOLDER [RIGHT_FOLDER]]\n\n{}",
                         identity::NAME,
                         identity::VERSION,
-                        if cfg!(target_os = "linux") {
-                            "nexus"
-                        } else {
-                            "NFM"
-                        },
+                        identity::COMMAND,
                         i18n::help()
                     )
                 );
@@ -266,7 +262,7 @@ fn start() -> io::Result<()> {
 }
 fn main() {
     if let Err(e) = start() {
-        eprintln!("Nexus FM – {}", ui::clean(&e.to_string()));
+        eprintln!("N+1 FM – {}", ui::clean(&e.to_string()));
         std::process::exit(1)
     }
 }

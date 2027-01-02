@@ -1,4 +1,4 @@
-//! Bounded reads and atomic replacement for NFM configuration files.
+//! Bounded reads and atomic replacement for N+1 FM configuration files.
 use crate::files::open_regular;
 use std::{
     fs,

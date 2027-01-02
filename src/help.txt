@@ -10,7 +10,7 @@ Ctrl+H          Zobrazit nebo skrýt skryté soubory
 Ctrl+R          Obnovit výpisy
 Alt+T           Terminál (exit ukončí shell)
 F1 nebo ?       Nápověda
-Alt+F1          O aplikaci Nexus FM (také kliknutí na název)
+Alt+F1          O aplikaci N+1 FM (také kliknutí na název)
                 Příkazový řádek: --help, --version, --about
 F11             Nastavení · Relace a předvolby
 q nebo F10      Ukončit správce z hlavní obrazovky
@@ -29,7 +29,7 @@ Home / End      První / poslední
 PgUp / PgDn     O stránku
 Enter           Otevřít složku nebo soubor ve výchozí aplikaci
 Ctrl+O          Otevřít v… (vybrat aplikaci)
-                F2  Vždy používat tento program v NFM
+                F2  Vždy používat tento program v N+1 FM
                     Platí pro stejnou příponu i po restartu.
                 F4  Zrušit uložené přiřazení pro příponu
                 Bez zaškrtnutí platí volba jen jednou.
@@ -43,7 +43,7 @@ Insert          Přepnout označení a přejít dál
 Shift+↑ / ↓     Označit rozsah
 Ctrl+A / Ctrl+I Označit vše / obrátit výběr
 Ctrl+M          Vybrat podle masky, např. *.jpg
-Ctrl+C / Ctrl+X Kopírovat / vyjmout v NFM
+Ctrl+C / Ctrl+X Kopírovat / vyjmout v N+1 FM
 Ctrl+V          Vložit do aktivní složky po potvrzení
 Ctrl+Z          Vrátit přesun, přejmenování či koš po jedné položce
 F2              Přejmenovat jednu položku
@@ -52,7 +52,7 @@ F5 / F6         Kopírovat / přesunout do protějšího panelu
 F7              Nová složka (také Ctrl+Shift+N)
 F8 nebo Delete  Do .NFM-trash po zadání ANO
 F9              Vrátit poslední odložení v této relaci
-Esc             Zrušit výběr a vyčistit schránku NFM
+Esc             Zrušit výběr a vyčistit schránku N+1 FM
 
 ZOBRAZENÍ
 Alt+S           Řadit podle názvu, velikosti nebo data

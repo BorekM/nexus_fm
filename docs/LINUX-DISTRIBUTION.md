@@ -1,4 +1,4 @@
-# Nexus FM distribution for Linux
+# N+1 FM distribution for Linux
 
 **English** | [Čeština](DISTRIBUCE-LINUX.md)
 
@@ -9,66 +9,66 @@ Version 0.9.6 packages target **x86-64 with glibc 2.35 or newer**: for example D
 Debian, Ubuntu, Mint:
 
 ```sh
-sudo apt install ./nexus-fm_0.9.6_amd64.deb
-nexus --version
-nexus --gui
+sudo apt install ./n1fm_0.9.6_amd64.deb
+n1fm --version
+n1fm --gui
 ```
 
 Fedora:
 
 ```sh
-sudo dnf install ./nexus-fm-0.9.6-1.x86_64.rpm
+sudo dnf install ./n1fm-0.9.6-1.x86_64.rpm
 ```
 
 openSUSE:
 
 ```sh
-sudo zypper install ./nexus-fm-0.9.6-1.x86_64.rpm
+sudo zypper install ./n1fm-0.9.6-1.x86_64.rpm
 ```
 
-The package manager installs dependencies, icons, the application menu entry, and the `nexus` and compatible `NFM` commands. Install newer packages with the same command. Remove using `sudo apt remove nexus-fm`, `sudo dnf remove nexus-fm` or `sudo zypper remove nexus-fm`. User settings in `$XDG_CONFIG_HOME/NFM` (usually `~/.config/NFM`) and local `.NFM-trash` folders are preserved. Default file managers and file associations are unchanged.
+The package manager installs dependencies, icons, the application menu entry, and the `n1fm` and compatible `NFM` commands. Install newer packages with the same command. Remove using `sudo apt remove n1fm`, `sudo dnf remove n1fm` or `sudo zypper remove n1fm`. User settings in `$XDG_CONFIG_HOME/NFM` (usually `~/.config/NFM`) and local `.NFM-trash` folders are preserved. Default file managers and file associations are unchanged.
 
 Local packages are not signed with a production distribution key. Builds include `SHA256SUMS`; use `sha256sum -c SHA256SUMS` to verify files from the same trusted source. Publishing a signed RPM repository requires your own distribution key and trust management.
 
 ## AppImage
 
 ```sh
-chmod +x NexusFM-0.9.6-x86_64.AppImage
-./NexusFM-0.9.6-x86_64.AppImage --gui
-./NexusFM-0.9.6-x86_64.AppImage --tui
+chmod +x n1fm-0.9.6-x86_64.AppImage
+./n1fm-0.9.6-x86_64.AppImage --gui
+./n1fm-0.9.6-x86_64.AppImage --tui
 ```
 
 AppImage does not require system installation. For application and user context menus, run:
 
 ```sh
-./NexusFM-0.9.6-x86_64.AppImage --integrate
+./n1fm-0.9.6-x86_64.AppImage --integrate
 # Optionally add Thunar actions:
-./NexusFM-0.9.6-x86_64.AppImage --integrate --thunar
+./n1fm-0.9.6-x86_64.AppImage --integrate --thunar
 ```
 
 Integration points to the actual AppImage file, rather than a temporary mount. Run integration again after moving or renaming the file. On systems without FUSE, the runtime supports execution by extraction:
 
 ```sh
-APPIMAGE_EXTRACT_AND_RUN=1 ./NexusFM-0.9.6-x86_64.AppImage --version
+APPIMAGE_EXTRACT_AND_RUN=1 ./n1fm-0.9.6-x86_64.AppImage --version
 ```
 
 Before deleting the file, remove its menus with the same command using `--unintegrate`.
 
-## Portable TAR.GZ and the nexus command
+## Portable TAR.GZ and the n1fm command
 
 ```sh
-tar -xzf NexusFM-0.9.6-linux-x86_64.tar.gz
-cd NexusFM-0.9.6-linux-x86_64
-./nexus --gui "$HOME" /tmp
-./nexus --tui
-./nexus --integrate
+tar -xzf n1fm-0.9.6-linux-x86_64.tar.gz
+cd n1fm-0.9.6-linux-x86_64
+./n1fm --gui "$HOME" /tmp
+./n1fm --tui
+./n1fm --integrate
 ```
 
-Move the archive contents as a whole. To run `nexus` from any folder, create a symlink in your PATH:
+Move the archive contents as a whole. To run `n1fm` from any folder, create a symlink in your PATH:
 
 ```sh
 mkdir -p "$HOME/.local/bin"
-ln -s -- "$PWD/nexus" "$HOME/.local/bin/nexus"
+ln -s -- "$PWD/n1fm" "$HOME/.local/bin/n1fm"
 ```
 
 `$HOME/.local/bin` must be on your session PATH. The symlink may also point to an AppImage. Without `-f`, the command does not overwrite existing files. After relocating a portable version, update your symlink and rerun `--integrate`.
@@ -77,22 +77,22 @@ ln -s -- "$PWD/nexus" "$HOME/.local/bin/nexus"
 
 | Environment | Integration |
 | --- | --- |
-| Dolphin, KDE Frameworks 5.85+ / Plasma 6 | “Open in Nexus FM” for a local folder; DEB/RPM installs it system-wide |
+| Dolphin, KDE Frameworks 5.85+ / Plasma 6 | “Open in N+1 FM” for a local folder; DEB/RPM installs it system-wide |
 | Nemo, Cinnamon | Selected folder and local folder background; DEB/RPM installs actions system-wide |
-| Nautilus, GNOME Files | `nexus --integrate` adds an action under the user's **Scripts** submenu |
-| Thunar, Xfce | `nexus --integrate --thunar` merges a custom action into `Thunar/uca.xml` |
+| Nautilus, GNOME Files | `n1fm --integrate` adds an action under the user's **Scripts** submenu |
+| Thunar, Xfce | `n1fm --integrate --thunar` merges a custom action into `Thunar/uca.xml` |
 
-Close Thunar before changing its configuration, then reopen it so it cannot overwrite the updated file with an older copy. Other actions are preserved. Integration does not overwrite unrelated existing `.desktop` files; removal keeps user-modified files. Manage menus with `nexus --unintegrate`; if you added user integration, run this before uninstalling a system package.
+Close Thunar before changing its configuration, then reopen it so it cannot overwrite the updated file with an older copy. Other actions are preserved. Integration does not overwrite unrelated existing `.desktop` files; removal keeps user-modified files. Manage menus with `n1fm --unintegrate`; if you added user integration, run this before uninstalling a system package.
 
-`nexus --open-here PATH_OR_FILE_URI` opens a local folder or the parent of a selected file. It supports spaces, accented characters and percent-encoded `file://` URIs. Remote schemes such as `sftp://` and `smb://` are not converted to local paths. Nautilus can pass up to two local items into two panels. The `NFM` binary does not implement these integration options; the `nexus` launcher provides them.
+`n1fm --open-here PATH_OR_FILE_URI` opens a local folder or the parent of a selected file. It supports spaces, accented characters and percent-encoded `file://` URIs. Remote schemes such as `sftp://` and `smb://` are not converted to local paths. Nautilus can pass up to two local items into two panels. The private `n1fm` binary does not implement these integration options; the `n1fm` launcher provides them.
 
 ## Language for integration
 
-Integration commands use the application's saved language. Override it once with `nexus --lang cs --integrate` or `nexus --integrate --lang en`. Reintegrate after changing language to rename the Nautilus script and Thunar action. Desktop entries with localized fields follow the desktop session language. The application itself switches immediately under F11.
+Integration commands use the application's saved language. Override it once with `n1fm --lang cs --integrate` or `n1fm --integrate --lang en`. Reintegrate after changing language to rename the Nautilus script and Thunar action. Desktop entries with localized fields follow the desktop session language. The application itself switches immediately under F11.
 
 ## Runtime dependencies
 
-Graphical mode requires X11 or Wayland and working system OpenGL/EGL drivers. AppImage and TAR.GZ bundle X11, Wayland, xkbcommon and their shared support libraries. They do not bundle glibc or graphics drivers or set `LD_LIBRARY_PATH` globally; private libraries are found using ELF RUNPATH. Bundled library notices and versions are under `usr/share/doc/nexus-fm/notices/linux-libraries/`.
+Graphical mode requires X11 or Wayland and working system OpenGL/EGL drivers. AppImage and TAR.GZ bundle X11, Wayland, xkbcommon and their shared support libraries. They do not bundle glibc or graphics drivers or set `LD_LIBRARY_PATH` globally; private libraries are found using ELF RUNPATH. Bundled library notices and versions are under `usr/share/doc/n1fm/notices/linux-libraries/`.
 
 Portable integration commands require Python 3.9+. Running `--gui` and `--tui` does not require Python. DEB/RPM declares Python as a dependency. Portable packages go into `dist/linux/`, which Git ignores.
 
@@ -110,9 +110,9 @@ python3 scripts/build-linux-packages.py
 
 The script reads the Cargo version, builds the application and checks x86-64 ELF, the version and required glibc symbols. Requirements above 2.35 are rejected. Each format includes complete documentation and licenses. Portable libraries come from the Debian/Ubuntu base, including their copyright files. AppImage tools have pinned versions and SHA-256 in `packaging/linux/tools.json` (appimagetool 1.9.1 and runtime 20251108).
 
-Outputs are `nexus-fm_0.9.6_amd64.deb`, `nexus-fm-0.9.6-1.x86_64.rpm`, `NexusFM-0.9.6-x86_64.AppImage`, `NexusFM-0.9.6-linux-x86_64.tar.gz`, `SHA256SUMS` and `build-info.json`. Supply your own matching binary using `--skip-build --binary PATH`; select formats with `--formats deb rpm` or `tar appimage`.
+Outputs are `n1fm_0.9.6_amd64.deb`, `n1fm-0.9.6-1.x86_64.rpm`, `n1fm-0.9.6-x86_64.AppImage`, `n1fm-0.9.6-linux-x86_64.tar.gz`, `SHA256SUMS` and `build-info.json`. Supply your own matching binary using `--skip-build --binary PATH`; select formats with `--formats deb rpm` or `tar appimage`.
 
-`--source-archive` also prepares original sources, scripts and Cargo libraries in `NexusFM-0.9.6-source.tar.gz` and verifies offline dependency resolution. For public releases, keep corresponding sources available beside binaries following the [release procedure](RELEASING.md); also check the separate AppImage runtime and bundled system library terms.
+`--source-archive` also prepares original sources, scripts and Cargo libraries in `n1fm-0.9.6-source.tar.gz` and verifies offline dependency resolution. For public releases, keep corresponding sources available beside binaries following the [release procedure](RELEASING.md); also check the separate AppImage runtime and bundled system library terms.
 
 ## Verification and CI
 
@@ -124,7 +124,7 @@ sudo apt install xvfb xauth xdotool libgl1-mesa-dri
 python3 tests/linux_packages.py --gui-smoke
 ```
 
-The first test uses isolated XDG folders and also exercises the real GIO parser with paths containing special characters. The second checks DEB/RPM metadata and payloads, RPM file ownership, portable archive relocation, the `nexus` command, checksums and AppImage without FUSE. The graphical test opens the portable program in a separate Xvfb instance and exits using F10.
+The first test uses isolated XDG folders and also exercises the real GIO parser with paths containing special characters. The second checks DEB/RPM metadata and payloads, RPM file ownership, portable archive relocation, the `n1fm` command, checksums and AppImage without FUSE. The graphical test opens the portable program in a separate Xvfb instance and exits using F10.
 
 The GIO parser test requires `gio` (`libglib2.0-bin` on Ubuntu); only this test is skipped if it is unavailable. CI installs it explicitly.
 

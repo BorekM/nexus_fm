@@ -11,15 +11,15 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DOWNLOADS = "https://github.com/BorekM/nexus_fm/releases/download"
+DOWNLOADS = "https://github.com/BorekM/n1fm/releases/download"
 
 
 def artifact_names(version):
     return {
-        "linux-x86_64": [f"nexus-fm_{version}_amd64.deb", f"nexus-fm-{version}-1.x86_64.rpm",
-                         f"NexusFM-{version}-x86_64.AppImage", f"NexusFM-{version}-linux-x86_64.tar.gz",
-                         f"NexusFM-{version}-source.tar.gz"],
-        "windows-x64": [f"NexusFM-{version}-windows-x64-setup.exe", f"NexusFM-{version}-source.zip"],
+        "linux-x86_64": [f"n1fm_{version}_amd64.deb", f"n1fm-{version}-1.x86_64.rpm",
+                         f"n1fm-{version}-x86_64.AppImage", f"n1fm-{version}-linux-x86_64.tar.gz",
+                         f"n1fm-{version}-source.tar.gz"],
+        "windows-x64": [f"n1fm-{version}-windows-x64-setup.exe", f"n1fm-{version}-source.zip"],
     }
 
 
@@ -51,16 +51,16 @@ def release_notes(changelog, version):
     if not match or not match[1].strip():
         raise ValueError("CHANGELOG is missing release notes for " + version)
     downloads = f"{DOWNLOADS}/v{version}"
-    return (f"# Nexus FM {version}\n\n" + match[1].strip() + "\n\n"
+    return (f"# N+1 FM {version}\n\n" + match[1].strip() + "\n\n"
             "## Zdrojový kód\n\n"
             "Odpovídající zdroje tohoto vydání včetně knihoven Cargo, licencí a skriptů sestavení:\n\n"
-            f"- [Windows – zdrojový archiv ZIP]({downloads}/NexusFM-{version}-source.zip)\n"
-            f"- [Linux – zdrojový archiv TAR.GZ]({downloads}/NexusFM-{version}-source.tar.gz)\n\n"
+            f"- [Windows – zdrojový archiv ZIP]({downloads}/n1fm-{version}-source.zip)\n"
+            f"- [Linux – zdrojový archiv TAR.GZ]({downloads}/n1fm-{version}-source.tar.gz)\n\n"
             f"[Kontrolní součty všech balíčků a zdrojů]({downloads}/SHA256SUMS)\n")
 
 
 def validate_source(path, version, root):
-    prefix = f"NexusFM-{version}-source/"
+    prefix = f"n1fm-{version}-source/"
     wanted = ("Cargo.toml", "Cargo.lock", "CHANGELOG.md")
     if path.suffix == ".zip":
         with zipfile.ZipFile(path) as archive:
@@ -80,7 +80,7 @@ def prepare(linux, windows, output, root=ROOT, tag=None):
     if tag is not None and tag != "v" + version:
         raise ValueError("Tag does not match Cargo.toml: " + tag)
     names_by_platform = artifact_names(version)
-    installer = f"NexusFM-{version}-windows-x64-setup.exe"
+    installer = f"n1fm-{version}-windows-x64-setup.exe"
     linux_info = json.loads((linux / "build-info.json").read_text())
     windows_info = json.loads((windows / (installer + ".json")).read_text())
     if linux_info["version"] != version or windows_info["version"] != version:
@@ -110,7 +110,7 @@ def prepare(linux, windows, output, root=ROOT, tag=None):
     if output.exists():
         raise ValueError("Release output already exists; choose an empty destination")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="nexus-release-", dir=output.parent) as tmp:
+    with tempfile.TemporaryDirectory(prefix="n1fm-release-", dir=output.parent) as tmp:
         stage = Path(tmp) / "release"
         stage.mkdir()
         for path, entry in zip(sources, entries):
@@ -120,7 +120,7 @@ def prepare(linux, windows, output, root=ROOT, tag=None):
         for name, info in [("linux-build-info.json", linux_info), ("windows-build-info.json", windows_info)]:
             (stage / name).write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
         (stage / "RELEASE-NOTES.md").write_text(notes, encoding="utf-8")
-        (stage / "release-manifest.json").write_text(json.dumps({"schema": 1, "product": "Nexus FM",
+        (stage / "release-manifest.json").write_text(json.dumps({"schema": 1, "product": "N+1 FM",
             "version": version, "tag": "v" + version, "artifacts": entries}, indent=2) + "\n", encoding="utf-8")
         write_checksums(stage)
         stage.rename(output)
@@ -142,7 +142,7 @@ def export_public(directory, output):
     if output.exists():
         raise ValueError("Public output already exists; choose an empty destination")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="nexus-downloads-", dir=output.parent) as tmp:
+    with tempfile.TemporaryDirectory(prefix="n1fm-downloads-", dir=output.parent) as tmp:
         stage = Path(tmp) / "downloads"
         stage.mkdir()
         for entry in entries:

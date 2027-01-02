@@ -1,18 +1,18 @@
 [package]
-name = "NFM"
+name = "n1fm"
 version = "0.9.9"
 edition = "2021"
 rust-version = "1.88"
-description = "Nexus FM multi-panel file manager for Windows and Linux"
-authors = ["Nexus FM contributors"]
+description = "N+1 FM multi-panel file manager for Windows and Linux"
+authors = ["N+1 FM contributors"]
 license = "GPL-3.0-only"
 readme = "README.md"
-repository = "https://github.com/BorekM/nexus_fm"
-keywords = ["file-manager", "nexus-fm", "gui", "tui"]
+repository = "https://github.com/BorekM/n1fm"
+keywords = ["file-manager", "n1fm", "gui", "tui"]
 categories = ["filesystem", "command-line-utilities", "gui"]
 
 [[bin]]
-name = "NFM"
+name = "n1fm"
 path = "src/main.rs"
 
 [dependencies]

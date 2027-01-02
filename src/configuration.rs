@@ -209,7 +209,7 @@ pub fn prepare(dir: &Path) -> io::Result<Option<PathBuf>> {
         let old = Version::parse(&previous.version).map_err(|_| storage::invalid())?;
         let current = Version::parse(identity::VERSION).map_err(|_| storage::invalid())?;
         if previous.schema == 0 || previous.schema > SCHEMA || old > current {
-            return Err(error(crate::i18n::text("Konfigurace pochází z novější verze. Použij odpovídající Nexus FM nebo obnov zálohu do jiné složky.")));
+            return Err(error(crate::i18n::text("Konfigurace pochází z novější verze. Použij odpovídající N+1 FM nebo obnov zálohu do jiné složky.")));
         }
         if previous.schema == SCHEMA && old == current {
             return Ok(None);

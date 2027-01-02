@@ -2,7 +2,7 @@
 
 **English** | [Čeština](README.cs.md)
 
-Original code, documentation and the new Nexus FM branding are under **GPL-3.0-only**. Copyright (C) 2026–2027 Nexus FM contributors. The complete, unmodified GPL version 3 text is in [LICENSE](../LICENSE). The choice is GPL version 3 only, rather than automatically including later versions. The [SPDX identifier](https://spdx.org/licenses/GPL-3.0-only.html) distinguishes these options.
+Original code, documentation and the new N+1 FM branding are under **GPL-3.0-only**. Copyright (C) 2026–2027 N+1 FM contributors. The complete, unmodified GPL version 3 text is in [LICENSE](../LICENSE). The choice is GPL version 3 only, rather than automatically including later versions. The [SPDX identifier](https://spdx.org/licenses/GPL-3.0-only.html) distinguishes these options.
 
 The program may be redistributed and modified under this license and comes without warranty. When distributing binaries, also provide corresponding sources and build instructions. Distribution terms are set out particularly in GPL section 6; see the project's [release procedure](../docs/RELEASING.md).
 

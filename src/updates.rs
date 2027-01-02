@@ -10,8 +10,8 @@ use std::{
     time::Duration,
 };
 
-pub const RELEASES: &str = "https://github.com/BorekM/nexus_fm/releases";
-const API: &str = "https://api.github.com/repos/BorekM/nexus_fm/releases";
+pub const RELEASES: &str = "https://github.com/BorekM/n1fm/releases";
+const API: &str = "https://api.github.com/repos/BorekM/n1fm/releases";
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct Asset {
@@ -41,15 +41,15 @@ impl Release {
     pub fn message(&self) -> String {
         if self.newer() {
             crate::i18n::format!(
-                "Je dostupný Nexus FM {}. {}",
-                "Nexus FM {} is available. {}",
+                "Je dostupný N+1 FM {}. {}",
+                "N+1 FM {} is available. {}",
                 self.version,
                 self.url()
             )
         } else {
             crate::i18n::format!(
-                "Nexus FM {} je aktuální. Poslední stabilní vydání: {}.",
-                "Nexus FM {} is up to date. Latest stable release: {}.",
+                "N+1 FM {} je aktuální. Poslední stabilní vydání: {}.",
+                "N+1 FM {} is up to date. Latest stable release: {}.",
                 identity::VERSION,
                 self.version
             )
@@ -106,7 +106,7 @@ pub fn fetch(version: Option<&Version>) -> io::Result<Release> {
     let mut response = agent
         .get(&endpoint)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", &format!("NexusFM/{}", identity::VERSION))
+        .header("User-Agent", &format!("n1fm/{}", identity::VERSION))
         .header("X-GitHub-Api-Version", "2022-11-28")
         .call()
         .map_err(|e| match e {
@@ -137,13 +137,13 @@ pub fn fetch(version: Option<&Version>) -> io::Result<Release> {
 
 pub fn asset_version(name: &str) -> io::Result<Version> {
     let patterns = [
-        ("NexusFM-", "-windows-x64-setup.exe"),
-        ("NexusFM-", "-x86_64.AppImage"),
-        ("NexusFM-", "-linux-x86_64.tar.gz"),
-        ("NexusFM-", "-source.tar.gz"),
-        ("NexusFM-", "-source.zip"),
-        ("nexus-fm_", "_amd64.deb"),
-        ("nexus-fm-", "-1.x86_64.rpm"),
+        ("n1fm-", "-windows-x64-setup.exe"),
+        ("n1fm-", "-x86_64.AppImage"),
+        ("n1fm-", "-linux-x86_64.tar.gz"),
+        ("n1fm-", "-source.tar.gz"),
+        ("n1fm-", "-source.zip"),
+        ("n1fm_", "_amd64.deb"),
+        ("n1fm-", "-1.x86_64.rpm"),
     ];
     for (prefix, suffix) in patterns {
         if let Some(v) = name
@@ -154,7 +154,7 @@ pub fn asset_version(name: &str) -> io::Result<Version> {
         }
     }
     Err(error(crate::i18n::text(
-        "Neznámý název distribučního souboru Nexus FM.",
+        "Neznámý název distribučního souboru N+1 FM.",
     )))
 }
 pub fn hash_file(path: &Path) -> io::Result<(u64, String)> {

@@ -41,7 +41,7 @@ jobs:
       - run: python3 tests/linux_packages.py --gui-smoke
       - uses: actions/upload-artifact@v4
         with:
-          name: NexusFM-linux-x86_64
+          name: n1fm-linux-x86_64
           path: dist/linux/
   install:
     needs: build
@@ -71,7 +71,7 @@ jobs:
           fi
       - uses: actions/download-artifact@v4
         with:
-          name: NexusFM-linux-x86_64
+          name: n1fm-linux-x86_64
           path: packages
       - name: Install native package and check public command
         run: |
@@ -80,7 +80,7 @@ jobs:
           cd ..
           if ! command -v apt-get >/dev/null; then
             export GNUPGHOME="$(mktemp -d)"
-            gpg --batch --passphrase '' --quick-generate-key 'Nexus FM CI <ci@example.invalid>' rsa3072 sign 1d
+            gpg --batch --passphrase '' --quick-generate-key 'N+1 FM CI <ci@example.invalid>' rsa3072 sign 1d
             key=$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" { print $10; exit }')
             gpg --armor --export "$key" > "$GNUPGHOME/test-public.asc"
             rpm --import "$GNUPGHOME/test-public.asc"
@@ -94,18 +94,18 @@ jobs:
           else
             zypper --non-interactive install ./packages/*.rpm
           fi
-          nexus --version
-          nexus --about
+          n1fm --version
+          n1fm --about
       - name: Remove package while retaining user settings
         run: |
-          mkdir -p "$HOME/.config/NFM"
+          mkdir -p "$HOME/.config/n1fm"
           printf 'retain my settings\n' > "$HOME/.config/NFM/package-test.txt"
           if command -v apt-get >/dev/null; then
-            apt-get remove -y nexus-fm
+            apt-get remove -y n1fm
           elif command -v dnf >/dev/null; then
-            dnf -y remove nexus-fm
+            dnf -y remove n1fm
           else
-            zypper --non-interactive remove nexus-fm
+            zypper --non-interactive remove n1fm
           fi
           test -f "$HOME/.config/NFM/package-test.txt"
-          test ! -e /usr/bin/nexus
+          test ! -e /usr/bin/n1fm

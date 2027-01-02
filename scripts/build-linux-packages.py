@@ -63,26 +63,26 @@ def copy(source, destination, mode=None):
 
 def stage_system(payload, binary, version):
     usr = payload / "usr"
-    copy(binary, usr / "lib/nexus-fm/NFM", 0o755)
-    copy(LINUX / "nexus", usr / "bin/nexus", 0o755)
-    (usr / "bin/NFM").symlink_to("nexus")
-    copy(LINUX / "integrate.py", usr / "share/nexus-fm/integrate.py", 0o644)
-    copy(LINUX / "nexus-fm.desktop", usr / "share/applications/nexus-fm.desktop", 0o644)
-    for name in ("nexus-fm-dolphin.desktop", "nexus-fm.nemo_action", "nexus-fm-background.nemo_action"):
-        copy(LINUX / name, usr / "share/nexus-fm/integrations" / name, 0o644)
-    copy(LINUX / "nexus-fm-dolphin.desktop", usr / "share/kio/servicemenus/nexus-fm.desktop", 0o644)
-    for name in ("nexus-fm.nemo_action", "nexus-fm-background.nemo_action"):
+    copy(binary, usr / "lib/n1fm/n1fm", 0o755)
+    copy(LINUX / "n1fm", usr / "bin/n1fm", 0o755)
+    (usr / "bin/NFM").symlink_to("n1fm")
+    copy(LINUX / "integrate.py", usr / "share/n1fm/integrate.py", 0o644)
+    copy(LINUX / "n1fm.desktop", usr / "share/applications/n1fm.desktop", 0o644)
+    for name in ("n1fm-dolphin.desktop", "n1fm.nemo_action", "n1fm-background.nemo_action"):
+        copy(LINUX / name, usr / "share/n1fm/integrations" / name, 0o644)
+    copy(LINUX / "n1fm-dolphin.desktop", usr / "share/kio/servicemenus/n1fm.desktop", 0o644)
+    for name in ("n1fm.nemo_action", "n1fm-background.nemo_action"):
         copy(LINUX / name, usr / "share/nemo/actions" / name, 0o644)
     for size in (16, 24, 32, 48, 64, 128, 256, 512):
-        copy(ROOT / f"assets/nexus-fm-{size}.png", usr / f"share/icons/hicolor/{size}x{size}/apps/nexus-fm.png", 0o644)
-    copy(ROOT / "assets/nexus-fm.svg", usr / "share/icons/hicolor/scalable/apps/nexus-fm.svg", 0o644)
-    doc = usr / "share/doc/nexus-fm"
+        copy(ROOT / f"assets/n1fm-{size}.png", usr / f"share/icons/hicolor/{size}x{size}/apps/n1fm.png", 0o644)
+    copy(ROOT / "assets/n1fm.svg", usr / "share/icons/hicolor/scalable/apps/n1fm.svg", 0o644)
+    doc = usr / "share/doc/n1fm"
     for name in ("README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "LICENSE"):
         copy(ROOT / name, doc / name, 0o644)
     for name in ("docs", "notices"):
         shutil.copytree(ROOT / name, doc / name)
     copy(ROOT / "LICENSE", doc / "copyright", 0o644)
-    copy(ROOT / "assets/nexus-fm.svg", doc / "assets/nexus-fm.svg", 0o644)
+    copy(ROOT / "assets/n1fm.svg", doc / "assets/n1fm.svg", 0o644)
     sysroot = Path(capture(["rustc", "--print", "sysroot"]))
     notices = sysroot / "share/doc/rust/COPYRIGHT-library.html"
     if not notices.exists():
@@ -92,7 +92,7 @@ def stage_system(payload, binary, version):
     for path in payload.rglob("*"):
         if path.is_dir():
             path.chmod(0o755)
-    run(["desktop-file-validate", usr / "share/applications/nexus-fm.desktop"])
+    run(["desktop-file-validate", usr / "share/applications/n1fm.desktop"])
 
 
 def build_deb(payload, output, version, glibc):
@@ -103,7 +103,7 @@ def build_deb(payload, output, version, glibc):
     (control / "control").write_text(text)
     for name in ("postinst", "postrm"):
         copy(LINUX / "update-caches.sh", control / name, 0o755)
-    target = output / f"nexus-fm_{version}_amd64.deb"
+    target = output / f"n1fm_{version}_amd64.deb"
     run(["dpkg-deb", "--root-owner-group", "-Zxz", "--build", payload, target])
     shutil.rmtree(control)
     return target
@@ -114,8 +114,8 @@ def build_rpm(payload, work, output, version, glibc):
     for name in ("BUILD", "BUILDROOT", "RPMS", "SOURCES", "SPECS", "SRPMS"):
         (top / name).mkdir(parents=True)
     # RPM expands percent signs, including those in paths.
-    text = (LINUX / "nexus-fm.spec.in").read_text().replace("@VERSION@", version).replace("@GLIBC@", glibc).replace("@PAYLOAD@", shlex.quote(str(payload) + "/.").replace("%", "%%"))
-    spec = top / "SPECS/nexus-fm.spec"
+    text = (LINUX / "n1fm.spec.in").read_text().replace("@VERSION@", version).replace("@GLIBC@", glibc).replace("@PAYLOAD@", shlex.quote(str(payload) + "/.").replace("%", "%%"))
+    spec = top / "SPECS/n1fm.spec"
     spec.write_text(text)
     run(["rpmbuild", "-bb", "--define", "_topdir " + str(top), spec])
     found = list((top / "RPMS").rglob("*.rpm"))
@@ -135,8 +135,8 @@ def bundle_gui(appdir, maximum):
     paths = library_paths()
     pending = list(GUI_LIBRARIES)
     bundled = {}
-    destination = appdir / "usr/lib/nexus-fm/runtime"
-    doc = appdir / "usr/share/doc/nexus-fm/notices/linux-libraries"
+    destination = appdir / "usr/lib/n1fm/runtime"
+    doc = appdir / "usr/share/doc/n1fm/notices/linux-libraries"
     while pending:
         name = pending.pop()
         if name in bundled or HOST_LIBRARIES.match(name):
@@ -163,20 +163,20 @@ def bundle_gui(appdir, maximum):
         bundled[name] = {"package": package, "version": capture(["dpkg-query", "-W", "-f=${Version}", package]), "sha256": sha256(target)}
         pending.extend(re.findall(r"\(NEEDED\).*\[(.*?)\]", capture(["readelf", "-d", origin])))
     # RUNPATH is private to the application. Do not contaminate external programs' LD_LIBRARY_PATH.
-    run(["patchelf", "--set-rpath", "$ORIGIN/runtime", appdir / "usr/lib/nexus-fm/NFM"])
+    run(["patchelf", "--set-rpath", "$ORIGIN/runtime", appdir / "usr/lib/n1fm/n1fm"])
     (doc / "manifest.json").write_text(json.dumps(bundled, indent=2) + "\n")
 
 
 def portable_tree(payload, work, maximum):
-    appdir = work / "NexusFM.AppDir"
+    appdir = work / "n1fm.AppDir"
     shutil.copytree(payload, appdir, symlinks=True)
     bundle_gui(appdir, maximum)
     copy(LINUX / "AppRun", appdir / "AppRun", 0o755)
-    copy(LINUX / "nexus-fm.desktop", appdir / "nexus-fm.desktop", 0o644)
-    copy(ROOT / "assets/nexus-fm-256.png", appdir / "nexus-fm.png", 0o644)
-    (appdir / ".DirIcon").symlink_to("nexus-fm.png")
-    for name in ("nexus", "NFM"):
-        (appdir / name).symlink_to("usr/bin/nexus")
+    copy(LINUX / "n1fm.desktop", appdir / "n1fm.desktop", 0o644)
+    copy(ROOT / "assets/n1fm-256.png", appdir / "n1fm.png", 0o644)
+    (appdir / ".DirIcon").symlink_to("n1fm.png")
+    for name in ("n1fm", "NFM"):
+        (appdir / name).symlink_to("usr/bin/n1fm")
     return appdir
 
 
@@ -200,7 +200,7 @@ def fetch_tools(cache):
 
 def build_appimage(appdir, output, version, cache):
     tools = fetch_tools(cache)
-    target = output / f"NexusFM-{version}-x86_64.AppImage"
+    target = output / f"n1fm-{version}-x86_64.AppImage"
     run([tools["appimagetool"], "--runtime-file", tools["runtime"],
          "--mksquashfs-opt=-processors", "--mksquashfs-opt=2", appdir, target],
         env=dict(os.environ, ARCH="x86_64", APPIMAGE_EXTRACT_AND_RUN="1", VERSION=version))
@@ -219,7 +219,7 @@ def archive_tree(tree, target, name):
 
 
 def source_archive(work, output, version):
-    source = work / f"NexusFM-{version}-source"
+    source = work / f"n1fm-{version}-source"
     source.mkdir()
     for name in ("Cargo.toml", "Cargo.lock", "build.rs", "src", "assets", "scripts", "packaging", ".cargo", ".github", ".gitattributes", "tests", "docs", "README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "LICENSE", "notices"):
         origin = ROOT / name
@@ -231,7 +231,7 @@ def source_archive(work, output, version):
     with (source / ".cargo/config.toml").open("a") as config:
         config.write("\n" + vendor + "\n")
     run(["cargo", "metadata", "--locked", "--offline", "--format-version", "1", "--filter-platform", "x86_64-unknown-linux-gnu"], cwd=source, stdout=subprocess.DEVNULL)
-    return archive_tree(source, output / f"NexusFM-{version}-source.tar.gz", source.name)
+    return archive_tree(source, output / f"n1fm-{version}-source.tar.gz", source.name)
 
 
 def main():
@@ -247,21 +247,21 @@ def main():
     if platform.system() != "Linux" or platform.machine() != "x86_64":
         parser.error("Sestavení vyžaduje Linux x86-64.")
     metadata = json.loads(capture(["cargo", "metadata", "--no-deps", "--locked", "--format-version", "1"], cwd=ROOT))
-    package = next(p for p in metadata["packages"] if p["name"] == "NFM")
+    package = next(p for p in metadata["packages"] if p["name"] == "n1fm")
     version = package["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         parser.error("Balíčky vyžadují číselnou verzi major.minor.patch.")
     if not args.skip_build:
         run(["cargo", "build", "--release", "--locked"], cwd=ROOT)
     target_dir = Path(os.environ.get("CARGO_TARGET_DIR", str(ROOT / "target")))
-    binary = (args.binary or target_dir / "release/NFM").resolve(strict=True)
+    binary = (args.binary or target_dir / "release/n1fm").resolve(strict=True)
     required = check_elf(binary, args.max_glibc)
-    if capture([binary, "--version"]) != "Nexus FM " + version:
+    if capture([binary, "--version"]) != "N+1 FM " + version:
         raise ValueError("Verze binárky neodpovídá Cargo.toml.")
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     (ROOT / "target").mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="nexus-linux-packages-", dir="/tmp") as temporary:
+    with tempfile.TemporaryDirectory(prefix="n1fm-linux-packages-", dir="/tmp") as temporary:
         work = Path(temporary)
         payload = work / "payload"
         stage_system(payload, binary, version)
@@ -273,7 +273,7 @@ def main():
         if {"appimage", "tar"}.intersection(args.formats):
             appdir = portable_tree(payload, work, args.max_glibc)
             if "tar" in args.formats:
-                artifacts.append(archive_tree(appdir, output / f"NexusFM-{version}-linux-x86_64.tar.gz", f"NexusFM-{version}-linux-x86_64"))
+                artifacts.append(archive_tree(appdir, output / f"n1fm-{version}-linux-x86_64.tar.gz", f"n1fm-{version}-linux-x86_64"))
             if "appimage" in args.formats:
                 artifacts.append(build_appimage(appdir, output, version, args.tool_cache.resolve()))
         if args.source_archive:

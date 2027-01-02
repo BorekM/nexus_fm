@@ -1,4 +1,4 @@
-# Aktualizace a distribuce Nexus FM 0.9.6
+# Aktualizace a distribuce N+1 FM 0.9.6
 
 [English](UPDATES.md) | **Čeština**
 
@@ -9,26 +9,26 @@ V okně i v terminálu otevři **F11 → Aktualizace → Zkontrolovat novou verz
 Volba **Upozorňovat na aktualizace** je ve výchozím stavu vypnutá. Po zapnutí aplikace od příštího spuštění jednou zkontroluje stabilní vydání a novou verzi oznámí ve stavovém řádku. Chyba sítě nebrání práci a neotevírá chybový dialog; výsledek najdeš v sekci Aktualizace. Volba je místní, nepřenáší se exportovaným profilem `.nfm`.
 
 ```sh
-nexus --check-update
-# Windows: .\NFM.exe --check-update
+n1fm --check-update
+# Windows: .\n1fm.exe --check-update
 ```
 
-Kontrola používá veřejné GitHub API repozitáře `BorekM/nexus_fm` přes HTTPS s ověřováním certifikátů. Požadavek obsahuje název a verzi programu v User-Agent, neposílá cesty ani obsah konfigurace. Platí běžné síťové údaje požadavku, například IP adresa, a limity GitHub API. Odpověď je omezená na 512 KiB a požadavek na 15 sekund. Koncepty vydání a předběžné verze se nenabízejí. Chybějící vydání, limit požadavků nebo neplatná odpověď znamenají nedokončenou kontrolu.
+Kontrola používá veřejné GitHub API repozitáře `BorekM/n1fm` přes HTTPS s ověřováním certifikátů. Požadavek obsahuje název a verzi programu v User-Agent, neposílá cesty ani obsah konfigurace. Platí běžné síťové údaje požadavku, například IP adresa, a limity GitHub API. Odpověď je omezená na 512 KiB a požadavek na 15 sekund. Koncepty vydání a předběžné verze se nenabízejí. Chybějící vydání, limit požadavků nebo neplatná odpověď znamenají nedokončenou kontrolu.
 
 Aplikace aktualizaci nestahuje ani sama neinstaluje. Před instalací zavři všechna její okna. Ve Windows spusť novější instalátor; u DEB/RPM použij správce balíčků. AppImage nahraď novým souborem, TAR.GZ rozbal do nové složky. Při změně cesty obnov příkazový odkaz a uživatelskou integraci podle [linuxové příručky](DISTRIBUCE-LINUX.md).
 
 ## Ověření staženého souboru
 
 ```sh
-nexus --verify-download ./NexusFM-0.9.6-x86_64.AppImage
-nexus --verify-download ./nexus-fm_0.9.6_amd64.deb
+n1fm --verify-download ./n1fm-0.9.6-x86_64.AppImage
+n1fm --verify-download ./n1fm_0.9.6_amd64.deb
 # Windows:
-# .\NFM.exe --verify-download .\NexusFM-0.9.6-windows-x64-setup.exe
+# .\n1fm.exe --verify-download .\n1fm-0.9.6-windows-x64-setup.exe
 ```
 
 Ponech původní jméno souboru. Podle něj program vybere konkrétní stabilní vydání a ověří přesnou velikost i SHA-256 proti údaji `digest` v GitHub API. Soubory pouze čte. Neznámé jméno, chybějící součet, nesprávná verze nebo neshoda znamenají neúspěch a nenulový návratový kód. Příkaz funguje až pro **zveřejněné vydání** s nahranou přílohou a SHA-256 údajem; místní sestavení a neveřejný koncept tímto způsobem ověřit nelze.
 
-Veřejné přílohy vydání obsahují instalační a přenosné balíčky, oba odpovídající zdrojové archivy a `SHA256SUMS`. Tento soubor zahrnuje pouze veřejné balíčky a zdroje. `release-manifest.json`, záznamy sestavení a soubor s poznámkami vydání zůstávají v úplném artifactu `NexusFM-release` v GitHub Actions. Poznámky se zobrazují přímo v popisu releasu spolu s odkazy na zdroje. Celou staženou složku veřejných příloh ze stejného důvěryhodného vydání lze ověřit bez sítě:
+Veřejné přílohy vydání obsahují instalační a přenosné balíčky, oba odpovídající zdrojové archivy a `SHA256SUMS`. Tento soubor zahrnuje pouze veřejné balíčky a zdroje. `release-manifest.json`, záznamy sestavení a soubor s poznámkami vydání zůstávají v úplném artifactu `n1fm-release` v GitHub Actions. Poznámky se zobrazují přímo v popisu releasu spolu s odkazy na zdroje. Celou staženou složku veřejných příloh ze stejného důvěryhodného vydání lze ověřit bez sítě:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -51,7 +51,7 @@ Poškozené předvolby při prvním převodu, neúspěšná záloha nebo soubě�
 Ruční záloha je dostupná přes **F11 → Profily → Zálohovat konfiguraci** nebo:
 
 ```sh
-nexus --backup-config
+n1fm --backup-config
 ```
 
 Příkaz vypíše skutečnou cestu k vytvořené záloze. Ruční záloha zachycuje aktuálně uložené soubory; pro poslední polohu panelů nejprve program běžně ukonči. Zálohy obsahují osobní cesty a mohou obsahovat přiřazené programy, proto je nesdílej veřejně. Starší zálohy se automaticky nemažou.
@@ -68,6 +68,6 @@ Workflow [Release Windows and Linux](../.github/workflows/release.yml) spouští
 
 Po úspěchu všech částí skript `scripts/prepare-release.py` ověří verze, kontrolní součty sestavení, odpovídající zdroje a poznámky v CHANGELOG. Vytvoří úplnou složku vydání pro CI. Před vytvořením konceptu se z ní exportuje pouze sedm veřejných balíčků včetně obou zdrojových archivů a nový `SHA256SUMS`. Chybějící platforma, zdrojový archiv nebo neshoda vytvoření zastaví. Existující složky ani již existující GitHub Release se nepřepisují.
 
-Ruční spuštění workflow připraví pouze artifact `NexusFM-release`. Push tagu `v0.9.6` odpovídajícího `Cargo.toml` navíc založí **koncept** GitHub Release se všemi přílohami. Koncept po nativním ověření a případném podepsání zveřejňuje správce repozitáře; do té doby ho veřejná kontrola aktualizací nenabízí. Podpisové certifikáty nejsou potřebné pro nepodepsané zkušební sestavení.
+Ruční spuštění workflow připraví pouze artifact `n1fm-release`. Push tagu `v0.9.6` odpovídajícího `Cargo.toml` navíc založí **koncept** GitHub Release se všemi přílohami. Koncept po nativním ověření a případném podepsání zveřejňuje správce repozitáře; do té doby ho veřejná kontrola aktualizací nenabízí. Podpisové certifikáty nejsou potřebné pro nepodepsané zkušební sestavení.
 
 Lokální sestavení a úprava workflow nevytvářejí tag a nic neposílají na GitHub. Přesný postup a požadované kontroly jsou v [postupu vydání](VYDANI.md).

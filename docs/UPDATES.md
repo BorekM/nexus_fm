@@ -1,4 +1,4 @@
-# Updates and distribution in Nexus FM 0.9.6
+# Updates and distribution in N+1 FM 0.9.6
 
 **English** | [Čeština](AKTUALIZACE.md)
 
@@ -9,26 +9,26 @@ In the window or terminal, open **F11 → Updates → Check for a new version**.
 **Notify about updates** is disabled by default. Once enabled, the application checks stable releases once on the next launch and announces a new version in the status bar. Network errors do not interrupt work or open error dialogs; results appear in Updates. This is a local option and is not included in exported `.nfm` profiles.
 
 ```sh
-nexus --check-update
-# Windows: .\NFM.exe --check-update
+n1fm --check-update
+# Windows: .\n1fm.exe --check-update
 ```
 
-The check uses the public GitHub API for `BorekM/nexus_fm` over HTTPS with certificate validation. The User-Agent contains the program name and version; paths and configuration contents are not sent. Normal request metadata, such as your IP address, and GitHub API limits apply. Responses are limited to 512 KiB and requests to 15 seconds. Drafts and prereleases are excluded. A missing release, rate limit or invalid response means the check was not completed.
+The check uses the public GitHub API for `BorekM/n1fm` over HTTPS with certificate validation. The User-Agent contains the program name and version; paths and configuration contents are not sent. Normal request metadata, such as your IP address, and GitHub API limits apply. Responses are limited to 512 KiB and requests to 15 seconds. Drafts and prereleases are excluded. A missing release, rate limit or invalid response means the check was not completed.
 
 The application does not download or install updates itself. Close all windows before installation. On Windows, run the newer installer; for DEB/RPM, use your package manager. Replace an AppImage with the new file and extract TAR.GZ into a new folder. If its path changes, update the command symlink and user integration following the [Linux guide](LINUX-DISTRIBUTION.md).
 
 ## Verifying a downloaded file
 
 ```sh
-nexus --verify-download ./NexusFM-0.9.6-x86_64.AppImage
-nexus --verify-download ./nexus-fm_0.9.6_amd64.deb
+n1fm --verify-download ./n1fm-0.9.6-x86_64.AppImage
+n1fm --verify-download ./n1fm_0.9.6_amd64.deb
 # Windows:
-# .\NFM.exe --verify-download .\NexusFM-0.9.6-windows-x64-setup.exe
+# .\n1fm.exe --verify-download .\n1fm-0.9.6-windows-x64-setup.exe
 ```
 
 Keep the original filename. It identifies the stable release used to verify the exact size and SHA-256 against the GitHub API `digest`. Files are only read. An unknown name, missing checksum, wrong version or mismatch causes failure and a nonzero exit code. This works only for a **published release** with the uploaded asset and SHA-256 metadata; it cannot verify local builds or private drafts.
 
-Public release assets contain installer and portable packages, both corresponding source archives and `SHA256SUMS`. The checksum file covers only public packages and sources. `release-manifest.json`, build records and the release notes file remain in the complete `NexusFM-release` GitHub Actions artifact. Notes appear in the release description with source links. You can verify a whole downloaded folder of public assets from the same trusted release offline:
+Public release assets contain installer and portable packages, both corresponding source archives and `SHA256SUMS`. The checksum file covers only public packages and sources. `release-manifest.json`, build records and the release notes file remain in the complete `n1fm-release` GitHub Actions artifact. Notes appear in the release description with source links. You can verify a whole downloaded folder of public assets from the same trusted release offline:
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -51,7 +51,7 @@ Corrupt preferences during the first conversion, a failed backup or concurrent m
 Manual backups are available under **F11 → Profiles → Back up configuration** or:
 
 ```sh
-nexus --backup-config
+n1fm --backup-config
 ```
 
 The command prints the actual backup path. Manual backups capture currently saved files; exit the application normally first to capture the latest panel positions. Backups contain personal paths and may contain associated programs, so do not share them publicly. Old backups are not removed automatically.
@@ -68,6 +68,6 @@ The [Release Windows and Linux workflow](../.github/workflows/release.yml) runs 
 
 After all stages succeed, `scripts/prepare-release.py` verifies versions, build checksums, corresponding sources and CHANGELOG notes. It creates a complete release folder for CI. Before creating a draft, it exports only the seven public packages, including both source archives, and a new `SHA256SUMS`. A missing platform, source archive or mismatch stops creation. Existing folders and GitHub Releases are not overwritten.
 
-A manual workflow run prepares only the `NexusFM-release` artifact. Pushing a `v0.9.6` tag matching `Cargo.toml` also creates a **draft** GitHub Release with all assets. The repository maintainer publishes the draft after native testing and any signing; public update checks exclude it until then. Signing certificates are not needed for unsigned test builds.
+A manual workflow run prepares only the `n1fm-release` artifact. Pushing a `v0.9.6` tag matching `Cargo.toml` also creates a **draft** GitHub Release with all assets. The repository maintainer publishes the draft after native testing and any signing; public update checks exclude it until then. Signing certificates are not needed for unsigned test builds.
 
 Building locally and editing workflows do not create tags or send anything to GitHub. See the [release procedure](RELEASING.md) for exact steps and required checks.

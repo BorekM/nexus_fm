@@ -1,13 +1,13 @@
-Package: nexus-fm
+Package: n1fm
 Version: @VERSION@
 Section: utils
 Priority: optional
 Architecture: amd64
-Maintainer: Nexus FM contributors <noreply@github.com>
-Homepage: https://github.com/BorekM/nexus_fm
+Maintainer: N+1 FM contributors <noreply@github.com>
+Homepage: https://github.com/BorekM/n1fm
 Installed-Size: @SIZE@
 Depends: libc6 (>= @GLIBC@), libgcc-s1, libx11-6, libx11-xcb1, libxcursor1, libxrandr2, libxi6, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libgl1, libegl1, python3 (>= 3.9), xdg-utils
 Recommends: hicolor-icon-theme, desktop-file-utils
-Description: Nexus FM graphical and terminal file manager
+Description: N+1 FM graphical and terminal file manager
  Czech multi-panel manager for local files, with tabs, previews,
  keyboard shortcuts and shared graphical/terminal settings.

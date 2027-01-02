@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "NFM"
+name = "n1fm"
 version = "0.9.9"
 dependencies = [
  "chrono",

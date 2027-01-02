@@ -14,13 +14,13 @@
 
 [Setup]
 AppId={{8E73292D-4EB4-4708-AE86-498B8AD53891}
-AppName=Nexus FM
+AppName=N+1 FM
 AppVersion={#AppVersion}
-AppPublisher=Nexus FM contributors
-AppPublisherURL=https://github.com/BorekM/nexus_fm
-AppSupportURL=https://github.com/BorekM/nexus_fm/issues
-DefaultDirName={localappdata}\Programs\Nexus FM
-DefaultGroupName=Nexus FM
+AppPublisher=N+1 FM contributors
+AppPublisherURL=https://github.com/BorekM/n1fm
+AppSupportURL=https://github.com/BorekM/n1fm/issues
+DefaultDirName={localappdata}\Programs\N+1 FM
+DefaultGroupName=N+1 FM
 DisableDirPage=no
 DisableProgramGroupPage=yes
 UsePreviousAppDir=yes
@@ -31,25 +31,25 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir={#OutputDir}
-OutputBaseFilename=NexusFM-{#AppVersion}-windows-x64-setup
-SetupIconFile={#PayloadDir}\assets\nexus-fm.ico
-UninstallDisplayIcon={app}\NFM.exe
-UninstallDisplayName=Nexus FM
+OutputBaseFilename=n1fm-{#AppVersion}-windows-x64-setup
+SetupIconFile={#PayloadDir}\assets\n1fm.ico
+UninstallDisplayIcon={app}\n1fm.exe
+UninstallDisplayName=N+1 FM
 VersionInfoVersion={#AppVersion}.0
-VersionInfoProductName=Nexus FM
+VersionInfoProductName=N+1 FM
 LicenseFile={#PayloadDir}\LICENSE
 WizardStyle=modern dynamic
 Compression=lzma2
 SolidCompression=yes
 ChangesEnvironment=yes
 ChangesAssociations=yes
-AppMutex=Local\NexusFM.Running
-SetupMutex=Local\NexusFM.Setup
+AppMutex=Local\n1fm.Running
+SetupMutex=Local\n1fm.Setup
 CloseApplications=no
 RestartApplications=no
 Uninstallable=yes
 #ifdef SignedBuild
-SignTool=nexusfm
+SignTool=n1fm
 SignedUninstaller=yes
 SignedUninstallerDir={#SignCacheDir}
 #endif
@@ -60,22 +60,22 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
 czech.DesktopTask=Vytvořit zástupce na ploše
-czech.PathTask=Přidat Nexus FM do uživatelské proměnné PATH
-czech.ContextTask=Přidat „Otevřít v Nexus FM“ do nabídky složek v Průzkumníku
-czech.OpenHere=Otevřít v Nexus FM
-czech.LaunchTask=Spustit Nexus FM
+czech.PathTask=Přidat N+1 FM do uživatelské proměnné PATH
+czech.ContextTask=Přidat „Otevřít v N+1 FM“ do nabídky složek v Průzkumníku
+czech.OpenHere=Otevřít v N+1 FM
+czech.LaunchTask=Spustit N+1 FM
 czech.InvalidPath=Pro přidání do PATH vyber adresář bez středníku.
 czech.MoveInstall=Pro změnu instalačního adresáře nejprve odinstaluj původní verzi. Uživatelská nastavení zůstanou zachována.
-czech.Downgrade=Je nainstalována novější verze Nexus FM. Starší verzi nelze nainstalovat přes ni.
+czech.Downgrade=Je nainstalována novější verze N+1 FM. Starší verzi nelze nainstalovat přes ni.
 czech.PathFailure=Nelze upravit uživatelskou proměnnou PATH.
 english.DesktopTask=Create a desktop shortcut
-english.PathTask=Add Nexus FM to the user PATH
-english.ContextTask=Add "Open in Nexus FM" to Explorer folder menus
-english.OpenHere=Open in Nexus FM
-english.LaunchTask=Launch Nexus FM
-english.InvalidPath=To add Nexus FM to PATH, choose a directory without a semicolon.
+english.PathTask=Add N+1 FM to the user PATH
+english.ContextTask=Add "Open in N+1 FM" to Explorer folder menus
+english.OpenHere=Open in N+1 FM
+english.LaunchTask=Launch N+1 FM
+english.InvalidPath=To add N+1 FM to PATH, choose a directory without a semicolon.
 english.MoveInstall=To change the installation directory, uninstall the previous version first. User settings will be preserved.
-english.Downgrade=A newer Nexus FM version is installed. It cannot be replaced with this older version.
+english.Downgrade=A newer N+1 FM version is installed. It cannot be replaced with this older version.
 english.PathFailure=The user PATH could not be updated.
 
 [Tasks]
@@ -87,29 +87,29 @@ Name: "contextmenu"; Description: "{cm:ContextTask}"
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\Nexus FM"; Filename: "{app}\NFM.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"
-Name: "{userdesktop}\Nexus FM"; Filename: "{app}\NFM.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"; Tasks: desktopicon
+Name: "{group}\N+1 FM"; Filename: "{app}\n1fm.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"
+Name: "{userdesktop}\N+1 FM"; Filename: "{app}\n1fm.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Nexus FM\Installer"; ValueType: string; ValueName: "InstallDir"; ValueData: "{app}"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Nexus FM\Installer"; ValueType: string; ValueName: "Version"; ValueData: "{#AppVersion}"
-Root: HKCU; Subkey: "Software\Classes\Directory\shell\NexusFM.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\Directory\shell\NexusFM.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\NFM.exe"",0"; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Directory\shell\NexusFM.Open"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Directory\shell\NexusFM.Open\command"; ValueType: string; ValueData: """{app}\NFM.exe"" --gui -- ""%1\."""; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\NexusFM.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\NexusFM.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\NFM.exe"",0"; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\NexusFM.Open\command"; ValueType: string; ValueData: """{app}\NFM.exe"" --gui -- ""%V\."""; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Drive\shell\NexusFM.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\Drive\shell\NexusFM.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\NFM.exe"",0"; Tasks: contextmenu
-Root: HKCU; Subkey: "Software\Classes\Drive\shell\NexusFM.Open\command"; ValueType: string; ValueData: """{app}\NFM.exe"" --gui -- ""%1\."""; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\N+1 FM\Installer"; ValueType: string; ValueName: "InstallDir"; ValueData: "{app}"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\N+1 FM\Installer"; ValueType: string; ValueName: "Version"; ValueData: "{#AppVersion}"
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\n1fm.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\n1fm.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\n1fm.exe"",0"; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\n1fm.Open"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Single"; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Directory\shell\n1fm.Open\command"; ValueType: string; ValueData: """{app}\n1fm.exe"" --gui -- ""%1\."""; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\n1fm.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\n1fm.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\n1fm.exe"",0"; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Directory\Background\shell\n1fm.Open\command"; ValueType: string; ValueData: """{app}\n1fm.exe"" --gui -- ""%V\."""; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Drive\shell\n1fm.Open"; ValueType: string; ValueData: "{cm:OpenHere}"; Tasks: contextmenu; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Drive\shell\n1fm.Open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\n1fm.exe"",0"; Tasks: contextmenu
+Root: HKCU; Subkey: "Software\Classes\Drive\shell\n1fm.Open\command"; ValueType: string; ValueData: """{app}\n1fm.exe"" --gui -- ""%1\."""; Tasks: contextmenu
 
 [Run]
-Filename: "{app}\NFM.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"; Description: "{cm:LaunchTask}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\n1fm.exe"; Parameters: "--gui"; WorkingDir: "{%USERPROFILE}"; Description: "{cm:LaunchTask}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 const
-  StateKey = 'Software\Nexus FM\Installer';
+  StateKey = 'Software\N+1 FM\Installer';
 
 function ExpandEnvironmentStringsW(Source, Buffer: String; Size: Cardinal): Cardinal;
   external 'ExpandEnvironmentStringsW@kernel32.dll stdcall';
@@ -267,16 +267,16 @@ begin
     if WizardIsTaskSelected('desktopicon') then
       RegWriteDWordValue(HKCU, StateKey, 'DesktopOwned', 1)
     else if RegQueryDWordValue(HKCU, StateKey, 'DesktopOwned', Owned) then begin
-      if Owned = 1 then DeleteFile(ExpandConstant('{userdesktop}\Nexus FM.lnk'));
+      if Owned = 1 then DeleteFile(ExpandConstant('{userdesktop}\N+1 FM.lnk'));
       RegDeleteValue(HKCU, StateKey, 'DesktopOwned');
     end;
     if WizardIsTaskSelected('contextmenu') then
       RegWriteDWordValue(HKCU, StateKey, 'ContextOwned', 1)
     else if RegQueryDWordValue(HKCU, StateKey, 'ContextOwned', Owned) then begin
       if Owned = 1 then begin
-        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Directory\shell\NexusFM.Open');
-        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Directory\Background\shell\NexusFM.Open');
-        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Drive\shell\NexusFM.Open');
+        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Directory\shell\n1fm.Open');
+        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Directory\Background\shell\n1fm.Open');
+        RegDeleteKeyIncludingSubkeys(HKCU, 'Software\Classes\Drive\shell\n1fm.Open');
       end;
       RegDeleteValue(HKCU, StateKey, 'ContextOwned');
     end;

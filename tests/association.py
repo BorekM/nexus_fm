@@ -13,7 +13,7 @@ import tempfile
 import termios
 import time
 
-binary = Path(sys.argv[1] if len(sys.argv)>1 else 'target/release/NFM').resolve()
+binary = Path(sys.argv[1] if len(sys.argv)>1 else 'target/release/n1fm').resolve()
 with tempfile.TemporaryDirectory() as root:
     home = Path(root).resolve()
     apps = home / "data/applications"

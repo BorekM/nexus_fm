@@ -25,7 +25,7 @@ fn conpty_copy_and_exit() {
             ..Default::default()
         })
         .unwrap();
-    let mut cmd = CommandBuilder::new(env!("CARGO_BIN_EXE_NFM"));
+    let mut cmd = CommandBuilder::new(env!("CARGO_BIN_EXE_n1fm"));
     cmd.arg("--lang");
     cmd.arg("cs");
     cmd.arg("--tui");

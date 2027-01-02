@@ -1,0 +1,11 @@
+[Nemo Action]
+Name=Open in N+1 FM
+Name[cs]=Otevřít v N+1 FM
+Comment=Open the selected folder in N+1 FM
+Exec=n1fm --open-here %U
+Icon-Name=n1fm
+Selection=s
+Extensions=dir;
+UriScheme=file
+Quote=double
+Dependencies=n1fm;

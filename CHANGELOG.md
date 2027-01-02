@@ -1,4 +1,4 @@
-# Nexus FM changelog
+# N+1 FM changelog
 
 **English** | [Čeština](CHANGELOG.cs.md)
 
@@ -30,7 +30,7 @@
 ## [0.9.4]
 
 - Linux x86-64 distribution: DEB, RPM, AppImage and portable TAR.GZ requiring glibc 2.35 or newer.
-- `nexus` command, application menu integration and Dolphin, Nemo, Nautilus and Thunar context menus.
+- `n1fm` command, application menu integration and Dolphin, Nemo, Nautilus and Thunar context menus.
 - Package checks and GUI smoke tests in Xvfb.
 
 ## [0.9.3]
@@ -41,7 +41,7 @@
 
 ## [0.9.2]
 
-- Nexus FM identity, Windows and Linux icons, About dialog and shared version metadata.
+- N+1 FM identity, Windows and Linux icons, About dialog and shared version metadata.
 - GPL-3.0-only for original code, dependency license inventory and Czech user guide.
 
 This history does not retrospectively detail older changes.

@@ -428,8 +428,8 @@ impl App {
                         &format!(".{ext}"),
                         app,
                         &crate::i18n::format!(
-                            "{app}  ·  Enter zruší přiřazení v Nexus FM.",
-                            "{app}  ·  Enter removes the association in Nexus FM."
+                            "{app}  ·  Enter zruší přiřazení v N+1 FM.",
+                            "{app}  ·  Enter removes the association in N+1 FM."
                         ),
                     )
                 }
@@ -767,7 +767,7 @@ impl App {
         }
         if Prefs::load(Some(&dir)).is_ok_and(|stored| stored != self.prefs) {
             return Err(error(crate::i18n::text(
-                "Nastavení změnilo jiné okno. Spusť Nexus FM znovu.",
+                "Nastavení změnilo jiné okno. Spusť N+1 FM znovu.",
             )));
         }
         p.save(&dir)?;

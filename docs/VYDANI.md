@@ -1,4 +1,4 @@
-# Sestavení a vydání Nexus FM
+# Sestavení a vydání N+1 FM
 
 [English](RELEASING.md) | **Čeština**
 
@@ -50,11 +50,11 @@ Pro MSVC je potřeba Rust a Visual Studio Build Tools s Windows SDK. `build.rs` 
 
 ```powershell
 cargo build --release --locked
-.\target\release\NFM.exe --version
-.\target\release\NFM.exe --about
+.\target\release\n1fm.exe --version
+.\target\release\n1fm.exe --about
 ```
 
-V Průzkumníku ověř ikonu EXE a ve vlastnostech podrobnosti **ProductName = Nexus FM**, **FileVersion podle Cargo.toml**, **OriginalFilename = NFM.exe**. Spusť GUI a ověř ikonu okna, značku a dialog O aplikaci přes kliknutí i Alt+F1. Tyto nativní kontroly nelze nahradit testy egui bez okna.
+V Průzkumníku ověř ikonu EXE a ve vlastnostech podrobnosti **ProductName = N+1 FM**, **FileVersion podle Cargo.toml**, **OriginalFilename = n1fm.exe**. Spusť GUI a ověř ikonu okna, značku a dialog O aplikaci přes kliknutí i Alt+F1. Tyto nativní kontroly nelze nahradit testy egui bez okna.
 
 Pro instalátor potřebuješ PowerShell 7 a Inno Setup 7. Sestavení, testy a přípravu podpisů popisuje [Instalátor pro Windows](INSTALATOR-WINDOWS.md):
 
@@ -76,7 +76,7 @@ python3 tests/linux_integration.py
 python3 tests/linux_packages.py --gui-smoke
 ```
 
-Skript vytvoří DEB, RPM, AppImage a TAR.GZ v `dist/linux/`. Ve všech variantách poskytuje příkaz `nexus`; binárka `NFM` zůstává v soukromé složce aplikace. Ověř ikonu nabídky i okna a přiřazení běžícího okna na X11 a Waylandu (`app_id` / `StartupWMClass` je `nexus-fm`). Přenosné formáty přibalují knihovny běžných grafických protokolů a jejich oznámení, systémové grafické ovladače a glibc se nepřibalují.
+Skript vytvoří DEB, RPM, AppImage a TAR.GZ v `dist/linux/`. Ve všech variantách poskytuje příkaz `n1fm`; binárka `n1fm` zůstává v soukromé složce aplikace. Ověř ikonu nabídky i okna a přiřazení běžícího okna na X11 a Waylandu (`app_id` / `StartupWMClass` je `n1fm`). Přenosné formáty přibalují knihovny běžných grafických protokolů a jejich oznámení, systémové grafické ovladače a glibc se nepřibalují.
 
 Skript ověřuje minimální glibc z povinných ELF verzí (`Flags: none` v `readelf --version-info`); nepovinné slabé odkazy novější minimum neurčují. Přibalené knihovny kontroluje stejným způsobem. Výsledek a kontrolní součty jsou v `build-info.json` a `SHA256SUMS`.
 
@@ -93,9 +93,9 @@ python3 scripts/prepare-release.py --verify dist/release-public
 
 Workflow `Release Windows and Linux` při ručním běhu připraví pouze úplný artifact. Tag po úspěšných testech navíc exportuje veřejné přílohy a vytvoří koncept GitHub Release. Zveřejnění konceptu je samostatný krok. Podmínkou je shoda tagu s Cargo.toml, oba platformní výstupy a odpovídající zdroje.
 
-Do GitHub Release se přikládá pouze obsah `dist/release-public/`: Windows instalátor, Linux DEB, RPM, AppImage a TAR.GZ, zdrojové archivy ZIP a TAR.GZ a `SHA256SUMS`. Veřejné součty zahrnují přesně těchto sedm balíčků. Export ověřuje úplnost seznamu včetně obou zdrojových archivů a shodu velikostí i součtů s manifestem sestavení. Interní JSON soubory a `RELEASE-NOTES.md` zůstávají v úplném CI artifactu `NexusFM-release`; soubor s poznámkami se použije pouze jako text popisu vydání.
+Do GitHub Release se přikládá pouze obsah `dist/release-public/`: Windows instalátor, Linux DEB, RPM, AppImage a TAR.GZ, zdrojové archivy ZIP a TAR.GZ a `SHA256SUMS`. Veřejné součty zahrnují přesně těchto sedm balíčků. Export ověřuje úplnost seznamu včetně obou zdrojových archivů a shodu velikostí i součtů s manifestem sestavení. Interní JSON soubory a `RELEASE-NOTES.md` zůstávají v úplném CI artifactu `n1fm-release`; soubor s poznámkami se použije pouze jako text popisu vydání.
 
-Vedle `NFM` nebo `NFM.exe` přibal `README.md`, `README.cs.md`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `docs/`, `LICENSE`, celé `notices/` a platformní ikony. Zkontroluj oznámení standardní knihovny podle **skutečně použitého Rust toolchainu**: zdroj je v jeho `share/doc/rust/COPYRIGHT-library.html`. MinGW texty platí pro příslušný toolchain; při distribuci runtime DLL doplň jejich konkrétní oznámení. MSVC sestavení nevydávej s tvrzením, že obsahuje MinGW runtime.
+Vedle `n1fm` nebo `n1fm.exe` přibal `README.md`, `README.cs.md`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `docs/`, `LICENSE`, celé `notices/` a platformní ikony. Zkontroluj oznámení standardní knihovny podle **skutečně použitého Rust toolchainu**: zdroj je v jeho `share/doc/rust/COPYRIGHT-library.html`. MinGW texty platí pro příslušný toolchain; při distribuci runtime DLL doplň jejich konkrétní oznámení. MSVC sestavení nevydávej s tvrzením, že obsahuje MinGW runtime.
 
 Ke stažení binárního balíčku nabídni ze stejného místa také archiv odpovídajících zdrojů včetně použitých závislostí, licencí a skriptů pro sestavení. Závislosti lze připravit příkazem `cargo vendor --locked vendor` a konfigurací zdrojů, kterou příkaz vypíše. Konfiguraci připoj k `.cargo/config.toml` ve **zdrojovém balíčku**; zachovej jeho dosavadní nastavení. Z takto připravené kopie ověř `cargo build --release --locked --offline`.
 

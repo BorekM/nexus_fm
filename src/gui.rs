@@ -18,9 +18,9 @@ use std::{
 };
 
 fn logo() -> eg::IconData {
-    let image = image::load_from_memory(include_bytes!("../assets/nexus-fm-256.png"))
+    let image = image::load_from_memory(include_bytes!("../assets/n1fm-256.png"))
         .expect(crate::i18n::text(
-            "Přibalená ikona Nexus FM musí být platný PNG",
+            "Přibalená ikona N+1 FM musí být platný PNG",
         ))
         .into_rgba8();
     eg::IconData {
@@ -33,7 +33,7 @@ pub fn run(app: App) -> io::Result<()> {
     let opts = eframe::NativeOptions {
         viewport: eg::ViewportBuilder::default()
             .with_icon(logo())
-            .with_app_id("nexus-fm")
+            .with_app_id("n1fm")
             .with_inner_size([1410., 868.])
             .with_min_inner_size([840., 510.]),
         ..Default::default()
@@ -1160,7 +1160,7 @@ impl Desktop {
         let logo = self.logo.get_or_insert_with(|| {
             let icon = logo();
             ui.ctx().load_texture(
-                "nexus-fm-logo",
+                "n1fm-logo",
                 eg::ColorImage::from_rgba_unmultiplied(
                     [icon.width as usize, icon.height as usize],
                     &icon.rgba,
@@ -1177,7 +1177,7 @@ impl Desktop {
         txt(
             ui,
             r(61., 0., 105., top),
-            crate::identity::NAME,
+            crate::identity::WORDMARK,
             20.,
             t.ink,
             L,
@@ -1185,7 +1185,7 @@ impl Desktop {
         if hit(
             ui,
             r(16., 11., 147., 40.),
-            crate::i18n::text("O aplikaci Nexus FM"),
+            crate::i18n::text("O aplikaci N+1 FM"),
         )
         .clicked()
         {
@@ -1702,8 +1702,8 @@ impl Desktop {
                         }
                         let hint = match &p.extension {
                             Some(ext) => crate::i18n::format!(
-                                "F2   ·   pro .{ext} v Nexus FM",
-                                "F2   ·   for .{ext} in Nexus FM"
+                                "F2   ·   pro .{ext} v N+1 FM",
+                                "F2   ·   for .{ext} in N+1 FM"
                             ),
                             None => crate::i18n::text("Soubor nemá příponu").into(),
                         };
@@ -2074,8 +2074,8 @@ impl eframe::App for Desktop {
             eprintln!(
                 "{}",
                 crate::i18n::format!(
-                    "Nexus FM – Relaci se nepodařilo uložit. {e}",
-                    "Nexus FM – Could not save the session. {e}"
+                    "N+1 FM – Relaci se nepodařilo uložit. {e}",
+                    "N+1 FM – Could not save the session. {e}"
                 )
             );
         }

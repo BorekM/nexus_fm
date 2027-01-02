@@ -55,9 +55,9 @@ def update_changelog(text, version, notes):
 
 
 def readme_version(text):
-    match = re.search(r"(?m)^# Nexus FM (" + VERSION + r")[ \t]*\r?$", text)
+    match = re.search(r"(?m)^# N\+1 FM (" + VERSION + r")[ \t]*\r?$", text)
     if not match:
-        raise ValueError("V README.md chybí titulek # Nexus FM VERZE.")
+        raise ValueError("V README.md chybí titulek # N+1 FM VERZE.")
     return match
 
 
@@ -67,7 +67,7 @@ def check(root, expected=None):
         raise ValueError(f"Očekávaná verze {expected} neodpovídá Cargo.toml ({version}).")
     lock_bytes = (root / "Cargo.lock").read_bytes()
     packages = re.split(r"(?m)^\[\[package\]\][^\n]*\n", lock_bytes.decode("utf-8"))[1:]
-    own = [entry for entry in packages if re.search(r'(?m)^name = "NFM"\r?$', entry)]
+    own = [entry for entry in packages if re.search(r'(?m)^name = "n1fm"\r?$', entry)]
     if len(own) != 1 or not re.search(r'(?m)^version = "' + re.escape(version) + r'"\r?$', own[0]):
         raise ValueError("Cargo.lock neodpovídá verzi aplikace. Spusť scripts/prepare-version.py.")
     inventory = json.loads((root / "notices/dependencies.json").read_text(encoding="utf-8"))

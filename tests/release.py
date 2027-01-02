@@ -17,7 +17,7 @@ spec.loader.exec_module(release)
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="nexus-release-test-")
+        self.temporary = tempfile.TemporaryDirectory(prefix="n1fm-release-test-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         for name in ("Cargo.toml", "Cargo.lock", "CHANGELOG.md"):
@@ -30,27 +30,27 @@ class ReleaseTests(unittest.TestCase):
         self.linux.mkdir()
         self.windows.mkdir()
         v = self.version
-        names = [f"nexus-fm_{v}_amd64.deb", f"nexus-fm-{v}-1.x86_64.rpm",
-                 f"NexusFM-{v}-x86_64.AppImage", f"NexusFM-{v}-linux-x86_64.tar.gz"]
+        names = [f"n1fm_{v}_amd64.deb", f"n1fm-{v}-1.x86_64.rpm",
+                 f"n1fm-{v}-x86_64.AppImage", f"n1fm-{v}-linux-x86_64.tar.gz"]
         for name in names:
             (self.linux / name).write_bytes((name + " test binary").encode())
-        archive_name = f"NexusFM-{v}-source.tar.gz"
+        archive_name = f"n1fm-{v}-source.tar.gz"
         with tarfile.open(self.linux / archive_name, "w:gz") as archive:
             for name in ("Cargo.toml", "Cargo.lock", "CHANGELOG.md"):
                 data = (self.root / name).read_bytes()
-                info = tarfile.TarInfo(f"NexusFM-{v}-source/{name}")
+                info = tarfile.TarInfo(f"n1fm-{v}-source/{name}")
                 info.size = len(data)
                 archive.addfile(info, io.BytesIO(data))
         names.append(archive_name)
         self.info = {"version": v, "artifacts": {name: {"sha256": release.digest(self.linux / name),
             "bytes": (self.linux / name).stat().st_size} for name in names}}
         (self.linux / "build-info.json").write_text(json.dumps(self.info))
-        exe = self.windows / f"NexusFM-{v}-windows-x64-setup.exe"
+        exe = self.windows / f"n1fm-{v}-windows-x64-setup.exe"
         exe.write_bytes(b"test installer")
         (self.windows / (exe.name + ".json")).write_text(json.dumps({"version": v, "sha256": release.digest(exe)}))
-        with zipfile.ZipFile(self.windows / f"NexusFM-{v}-source.zip", "w") as archive:
+        with zipfile.ZipFile(self.windows / f"n1fm-{v}-source.zip", "w") as archive:
             for name in ("Cargo.toml", "Cargo.lock", "CHANGELOG.md"):
-                archive.write(self.root / name, f"NexusFM-{v}-source/{name}")
+                archive.write(self.root / name, f"n1fm-{v}-source/{name}")
 
     def prepare(self, **kwargs):
         return release.prepare(self.linux, self.windows, self.output, root=self.root, **kwargs)
@@ -61,7 +61,7 @@ class ReleaseTests(unittest.TestCase):
         manifest = json.loads((self.output / "release-manifest.json").read_text())
         self.assertEqual(len(manifest["artifacts"]), 7)
         self.assertEqual(manifest["version"], self.version)
-        self.assertIn("Nexus FM " + self.version, (self.output / "RELEASE-NOTES.md").read_text(encoding="utf-8"))
+        self.assertIn("N+1 FM " + self.version, (self.output / "RELEASE-NOTES.md").read_text(encoding="utf-8"))
         with self.assertRaises(ValueError):
             self.prepare()
 
@@ -69,7 +69,7 @@ class ReleaseTests(unittest.TestCase):
         self.prepare()
         release.export_public(self.output, self.public)
         expected = set(self.info["artifacts"]) | {
-            f"NexusFM-{self.version}-windows-x64-setup.exe", f"NexusFM-{self.version}-source.zip"}
+            f"n1fm-{self.version}-windows-x64-setup.exe", f"n1fm-{self.version}-source.zip"}
         self.assertEqual({path.name for path in self.public.iterdir()}, expected | {"SHA256SUMS"})
         sums = (self.public / "SHA256SUMS").read_text(encoding="ascii").splitlines()
         self.assertEqual({line.split("  ")[1] for line in sums}, expected)
@@ -93,7 +93,7 @@ class ReleaseTests(unittest.TestCase):
         for extension in ("zip", "tar.gz"):
             with self.subTest(extension=extension):
                 changed = dict(manifest, artifacts=[entry for entry in manifest["artifacts"]
-                    if entry["name"] != f"NexusFM-{self.version}-source.{extension}"])
+                    if entry["name"] != f"n1fm-{self.version}-source.{extension}"])
                 manifest_path.write_text(json.dumps(changed))
                 release.write_checksums(self.output)
                 with self.assertRaises(ValueError):

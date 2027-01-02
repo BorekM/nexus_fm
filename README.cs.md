@@ -1,15 +1,15 @@
-# Nexus FM 0.9.9
+# N+1 FM 0.9.9
 
 [English](README.md) | **Čeština**
 
-<img src="assets/nexus-fm.svg" width="96" height="96" alt="Logo Nexus FM">
+<img src="assets/n1fm.svg" width="96" height="96" alt="Logo N+1 FM">
 
 Český vícepanelový správce místních souborů pro Windows a Linux. Jeden program nabízí grafické okno i režim pro terminál. Obě rozhraní používají společné souborové operace a většinu klávesových zkratek.
 Vytvořen s AI.
 
 [Rychlá uživatelská příručka](docs/UZIVATELSKA-PRIRUCKA.md) · [Licence](LICENSE) · [Přehled licencí knihoven](notices/README.cs.md) · [Identita a ikony](docs/IDENTITA.md) · [Postup vydání](docs/VYDANI.md)
 
-Zobrazovaný název je **Nexus FM**. Na Linuxu se aplikace spouští příkazem **`nexus`**, pro kompatibilitu zůstává také `NFM`. Vnitřní binárka a program Windows mají stále název `NFM` / `NFM.exe`; stejné zůstávají názvy nastavení a pracovních souborů.
+Oficiální název je **N+1 FM**, grafický zápis **N+1FM** a plný název **N+1 File Manager**. Výslovnost: **En plus jedna ef em**. Na Windows spouštěj **`n1fm.exe`**, na Linuxu **`n1fm`**; terminálový režim zapne **`n1fm --tui`**. Repozitář GitHub a Rust crate se jmenují **`n1fm`**. Dosavadní nastavení a pracovní soubory zůstávají kompatibilní.
 
 ## Jazyk
 
@@ -31,9 +31,9 @@ Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zá
 
 - [x] DEB pro Debian, Ubuntu a Mint, RPM pro Fedoru a openSUSE.
 - [x] AppImage a přenosný TAR.GZ pro Linux x86-64 s glibc 2.35 nebo novější.
-- [x] Položka Nexus FM v nabídce aplikací a příkaz `nexus`.
+- [x] Položka N+1 FM v nabídce aplikací a příkaz `n1fm`.
 - [x] Kontextové nabídky Dolphin a Nemo; uživatelská integrace Nautilu a Thunaru.
-- [x] Správa integrace pomocí `nexus --integrate`, volitelně `--thunar`, a `nexus --unintegrate`.
+- [x] Správa integrace pomocí `n1fm --integrate`, volitelně `--thunar`, a `n1fm --unintegrate`.
 
 [Instalace, podporovaná prostředí a sestavení Linux balíčků](docs/DISTRIBUCE-LINUX.md). Výstupy sestavení jsou v `dist/linux/` včetně kontrolních součtů. Instalace DEB/RPM zachová nastavení a nemění výchozí správce souborů.
 
@@ -43,7 +43,7 @@ Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zá
 - [x] Instalace pro aktuálního uživatele bez požadavku na administrátorská práva.
 - [x] Zástupce v nabídce Start a volitelně na ploše.
 - [x] Volitelné přidání do uživatelského PATH.
-- [x] Volitelná kontextová nabídka **Otevřít v Nexus FM** pro složky, disky a pozadí Průzkumníka.
+- [x] Volitelná kontextová nabídka **Otevřít v N+1 FM** pro složky, disky a pozadí Průzkumníka.
 - [x] Aktualizace se zachováním nastavení a ochrana před přepsáním běžící aplikace.
 - [x] Odinstalátor se zachováním uživatelských dat.
 - [x] Příprava podepisování aplikace, instalátoru a odinstalátoru přes Windows SDK SignTool.
@@ -52,9 +52,9 @@ Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zá
 
 ## 0.9.2 – Identita aplikace
 
-- [x] Logo Nexus FM a společná ikona okna i záhlaví.
+- [x] Logo N+1 FM a společná ikona okna i záhlaví.
 - [x] Ikony Windows ICO a Linux SVG/PNG včetně souboru `.desktop`.
-- [x] Dialog **O aplikaci Nexus FM** přes Alt+F1, kliknutí na značku nebo paletu příkazů. Pro příkazový řádek slouží `--about`.
+- [x] Dialog **O aplikaci N+1 FM** přes Alt+F1, kliknutí na značku nebo paletu příkazů. Pro příkazový řádek slouží `--about`.
 - [x] Vlastní kód, dokumentace a nové logo pod licencí **GPL-3.0-only**, úplný text v `LICENSE`.
 - [x] Inventář a kontrola deklarovaných licencí používaných knihoven pro Linux a Windows; postup a rozsah v `notices/README.md`.
 - [x] Verze 0.9.2, společný zobrazovaný název a metadata Windows odvozená z Cargo.toml.
@@ -62,7 +62,7 @@ Ve **F11 → Aktualizace** zkontroluješ vydání a otevřeš jeho stránku. Zá
 
 Nativní ověření ikony a vlastností EXE na Windows je součástí [postupu vydání](docs/VYDANI.md). Tato verze nemění formát uložených dat.
 
-Copyright (C) 2026–2027 přispěvatelé Nexus FM. Program můžeš šířit a upravovat podle GPL verze 3. Je poskytován bez záruky. Knihovny a fonty si zachovávají své vlastní licence uvedené v `notices/`.
+Copyright (C) 2026–2027 přispěvatelé N+1 FM. Program můžeš šířit a upravovat podle GPL verze 3. Je poskytován bez záruky. Knihovny a fonty si zachovávají své vlastní licence uvedené v `notices/`.
 
 ## Spuštění
 
@@ -70,33 +70,33 @@ Rozbal archiv pro svůj systém. Hotový program nepotřebuje Rust ani oprávně
 
 ### Windows 10 nebo 11, x64
 
-Spusť `NexusFM-0.9.6-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\Nexus FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení Nexus FM se zachová.
+Spusť `n1fm-0.9.6-windows-x64-setup.exe`. Průvodce předvolí `%LOCALAPPDATA%\Programs\N+1 FM`, dovolí vybrat jiný dostupný adresář a nevyžaduje správce. Zástupce najdeš v nabídce Start; plocha, PATH a nabídka složek jsou volby průvodce. Novější instalátor spouštěj přes existující instalaci. Odinstalaci najdeš v Nastavení Windows → Aplikace; nastavení N+1 FM se zachová.
 
-U přenosného archivu otevřeš grafické okno dvojklikem na NFM.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
+U přenosného archivu otevřeš grafické okno dvojklikem na n1fm.exe. Spolu s ním se může zobrazit konzole, kterou nech otevřenou. V PowerShellu můžeš použít jeden z příkazů
 
 ```powershell
-.\NFM.exe --gui "$HOME" "$HOME"
-.\NFM.exe --tui
+.\n1fm.exe --gui "$HOME" "$HOME"
+.\n1fm.exe --tui
 ```
 
 Program není digitálně podepsaný. Pokud máš vypnutou podporu OpenGL nebo spouštíš program na serveru, použij terminálový režim.
 
 ### Linux, x86-64 s glibc
 
-Pro Debian, Ubuntu a Mint nainstaluj DEB; pro Fedoru nebo openSUSE použij RPM. Po instalaci spusť aplikaci z nabídky nebo příkazem `nexus`. Podrobný postup je v [linuxové příručce](docs/DISTRIBUCE-LINUX.md).
+Pro Debian, Ubuntu a Mint nainstaluj DEB; pro Fedoru nebo openSUSE použij RPM. Po instalaci spusť aplikaci z nabídky nebo příkazem `n1fm`. Podrobný postup je v [linuxové příručce](docs/DISTRIBUCE-LINUX.md).
 
 Přenosný archiv rozbal, otevři v něm terminál a spusť:
 
 ```sh
-./nexus --gui "$HOME" /tmp
-./nexus --tui
+./n1fm --gui "$HOME" /tmp
+./n1fm --tui
 ```
 
-Pro práci přes SSH použij `nexus --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.6 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
+Pro práci přes SSH použij `n1fm --tui`. Grafické okno vyžaduje X11 nebo Wayland a funkční OpenGL. DEB/RPM zajistí knihovny přes správce balíčků; AppImage a TAR.GZ přibalují společné knihovny X11, Wayland a xkbcommon. Grafické ovladače zůstávají systémové. Bez parametrů program zvolí grafické rozhraní, pokud je nastavená proměnná DISPLAY nebo WAYLAND_DISPLAY, jinak terminálový režim. Balíčky 0.9.6 vyžadují glibc 2.35 nebo novější; nejsou určeny pro čistý musl.
 
 ### Volba složek a režimu
 
-Bez zadaných cest se obnoví poslední relace, případně výchozí složky. Při prvním spuštění se otevře aktuální složka. S jedním argumentem se oba otevřou v zadané složce. Můžeš také uvést dvě různé existující složky. Například `.\NFM.exe --gui "C:\Prace" "D:\Zalohy"`. K dispozici jsou i přepínače `--help`, `--version` a `--about`. Pro terminál použij alespoň 54 sloupců a 11 řádků.
+Bez zadaných cest se obnoví poslední relace, případně výchozí složky. Při prvním spuštění se otevře aktuální složka. S jedním argumentem se oba otevřou v zadané složce. Můžeš také uvést dvě různé existující složky. Například `.\n1fm.exe --gui "C:\Prace" "D:\Zalohy"`. K dispozici jsou i přepínače `--help`, `--version` a `--about`. Pro terminál použij alespoň 54 sloupců a 11 řádků.
 
 ## Otevřít v…
 
@@ -106,7 +106,7 @@ Bez zadaných cest se obnoví poslední relace, případně výchozí složky. P
 
 **Enter a dvojklik** příště použijí uložený program pro stejnou příponu ve všech složkách. Rozhoduje poslední přípona bez ohledu na velikost písmen. Například .txt a .TXT se počítají stejně, u souboru archiv.tar.gz rozhoduje .gz. Soubory bez přípony lze otevřít v jiném programu pouze jednorázově.
 
-Přiřazení platí jen v NFM a zůstane uložené i po restartu. Okno i terminál sdílejí podsložku associations v nastavení uživatele. Výchozí aplikace operačního systému se nezmění. Uloženou aplikaci uvidíš na prvním místě. Pro změnu znovu použij **Ctrl+O**, zaškrtni políčko a vyber jiný program. Pro návrat k systémové volbě stiskni v nabídce **F4** nebo klikni na **Zrušit přiřazení**. Tím se soubor neotevře.
+Přiřazení platí jen v N+1 FM a zůstane uložené i po restartu. Okno i terminál sdílejí podsložku associations v nastavení uživatele. Výchozí aplikace operačního systému se nezmění. Uloženou aplikaci uvidíš na prvním místě. Pro změnu znovu použij **Ctrl+O**, zaškrtni políčko a vyber jiný program. Pro návrat k systémové volbě stiskni v nabídce **F4** nebo klikni na **Zrušit přiřazení**. Tím se soubor neotevře.
 
 Na Windows nabídka zobrazuje programy registrované pro příponu. Položka **Další aplikace ve Windows…** otevře systémový dialog pro jednorázový výběr. Na Linuxu se aplikace vyhledávají pomocí gio a souborů .desktop. V obou systémech můžeš zadat úplnou cestu k programu bez uvozovek a parametrů, i když obsahuje mezery. Vybraný soubor se předá jako jediný argument.
 
@@ -117,12 +117,12 @@ V terminálu otevře kontextovou nabídku také Alt s pravým tlačítkem myši,
 - **Alt+B** přesune ovládání do postranního panelu v grafickém okně i v terminálu. Skrytý panel se ukáže dočasně. V malém terminálu překryje část výpisu. **Ctrl+B** dál přepíná jeho trvalé zobrazení.
 - Šipkami ↑ a ↓ vyber umístění. Home a End přejdou na začátek a konec, PgUp a PgDn přeskočí několik řádků. Enter otevře vybranou složku v aktivním panelu. Položka Oblíbené otevře výběr uložených cest. Esc, Tab, → nebo opětovné Alt+B vrátí ovládání ke stejnému výběru souborů.
 - Pokud terminál zachytí Alt+B, stiskni Ctrl+K nebo F12, vyhledej příkaz „Přejít do postranního panelu“ a potvrď ho. Když je v okně aktivní příkazový řádek, nejprve se vrať do správce pomocí Alt+T.
-- **Enter** a dvojklik otevřou vybraný soubor v uložené aplikaci pro danou příponu, jinak ve výchozí aplikaci systému. Složky se stále otevírají přímo ve správci. Při vícenásobném výběru se otevře jen položka pod kurzorem. U spustitelných souborů může systém program spustit. Pro rychlý náhled souboru v NFM použij **F3** nebo **mezerník**.
-- Pro systémové přiřazení se na Windows používá ShellExecuteW a na Linuxu xdg-open. Pokud tento nástroj chybí, zkusí se gio open. Při práci přes SSH se aplikace spouští na počítači, kde běží NFM. Grafické aplikace potřebují přístup ke grafickému prostředí. Otevření souboru nemění jeho přiřazení.
+- **Enter** a dvojklik otevřou vybraný soubor v uložené aplikaci pro danou příponu, jinak ve výchozí aplikaci systému. Složky se stále otevírají přímo ve správci. Při vícenásobném výběru se otevře jen položka pod kurzorem. U spustitelných souborů může systém program spustit. Pro rychlý náhled souboru v N+1 FM použij **F3** nebo **mezerník**.
+- Pro systémové přiřazení se na Windows používá ShellExecuteW a na Linuxu xdg-open. Pokud tento nástroj chybí, zkusí se gio open. Při práci přes SSH se aplikace spouští na počítači, kde běží N+1 FM. Grafické aplikace potřebují přístup ke grafickému prostředí. Otevření souboru nemění jeho přiřazení.
 
 ## Terminálové rozhraní
 
-Ve složce s rozbaleným programem spusť v PowerShellu `.\NFM.exe --tui` nebo v Linuxu `./NFM --tui`. Oba režimy jsou součástí jednoho programu.
+Ve složce s rozbaleným programem spusť v PowerShellu `.\n1fm.exe --tui` nebo v Linuxu `./n1fm --tui`. Oba režimy jsou součástí jednoho programu.
 
 - Stiskni **3** a pohybuj se šipkami. Vedle výpisu uvidíš obsah složky, začátek textu nebo obrázek vykreslený barevnými znaky. Mezerník otevře větší náhled, Esc jej zavře a **2** vrátí dva panely. **1** zobrazí jediný panel a **4** čtyři panely. Při výšce pod 18 řádků se ze čtyř zobrazuje jen aktivní panel.
 - Záložky v každém panelu mají názvy. Ctrl+T vytvoří další, Alt+N a Alt+P mezi nimi přepínají. Ctrl+W záložku zavře a Alt+R ji obnoví.
@@ -170,7 +170,7 @@ Ctrl+H          Zobrazit nebo skrýt skryté soubory
 Ctrl+R          Obnovit výpisy
 Alt+T           Terminál (exit ukončí shell)
 F1 nebo ?       Nápověda
-Alt+F1          O aplikaci Nexus FM (také kliknutí na název)
+Alt+F1          O aplikaci N+1 FM (také kliknutí na název)
                 Příkazový řádek: --help, --version, --about
 F11             Nastavení · Relace a předvolby
 q nebo F10      Ukončit správce z hlavní obrazovky
@@ -189,7 +189,7 @@ Home / End      První / poslední
 PgUp / PgDn     O stránku
 Enter           Otevřít složku nebo soubor ve výchozí aplikaci
 Ctrl+O          Otevřít v… (vybrat aplikaci)
-                F2  Vždy používat tento program v NFM
+                F2  Vždy používat tento program v N+1 FM
                     Platí pro stejnou příponu i po restartu.
                 F4  Zrušit uložené přiřazení pro příponu
                 Bez zaškrtnutí platí volba jen jednou.
@@ -203,7 +203,7 @@ Insert          Přepnout označení a přejít dál
 Shift+↑ / ↓     Označit rozsah
 Ctrl+A / Ctrl+I Označit vše / obrátit výběr
 Ctrl+M          Vybrat podle masky, např. *.jpg
-Ctrl+C / Ctrl+X Kopírovat / vyjmout v NFM
+Ctrl+C / Ctrl+X Kopírovat / vyjmout v N+1 FM
 Ctrl+V          Vložit do aktivní složky po potvrzení
 Ctrl+Z          Vrátit přesun, přejmenování či koš po jedné položce
 F2              Přejmenovat jednu položku
@@ -212,7 +212,7 @@ F5 / F6         Kopírovat / přesunout do protějšího panelu
 F7              Nová složka (také Ctrl+Shift+N)
 F8 nebo Delete  Do .NFM-trash po zadání ANO
 F9              Vrátit poslední odložení v této relaci
-Esc             Zrušit výběr a vyčistit schránku NFM
+Esc             Zrušit výběr a vyčistit schránku N+1 FM
 
 ZOBRAZENÍ
 Alt+S           Řadit podle názvu, velikosti nebo data
@@ -328,7 +328,7 @@ Tím přidáš alternativy pro hledání, výběr podle masky a zobrazení skryt
 ## Co se děje s daty
 
 - Nejdřív vyzkoušej operace na kopiích. Program nezamyká zdroj proti změnám jinými procesy. Pracuj v důvěryhodných složkách a během kopírování obsah neměň.
-- Ctrl+C, Ctrl+X a Ctrl+V pracují s interní schránkou souborů NFM. Vyjmutí přesune položky až po potvrzení vložení. Při hromadném kopírování a přesunu se předem ověří cílová jména. Při další chybě během dávky zůstávají dokončené položky na místě.
+- Ctrl+C, Ctrl+X a Ctrl+V pracují s interní schránkou souborů N+1 FM. Vyjmutí přesune položky až po potvrzení vložení. Při hromadném kopírování a přesunu se předem ověří cílová jména. Při další chybě během dávky zůstávají dokončené položky na místě.
 - Ctrl+Z vrací přesun, přejmenování nebo odložení do koše vždy po jedné položce a pouze v aktuálním spuštění. Kopírování ani vytvoření souboru nevrací. Historie používá cesty, proto ji nepoužívej po výměně souborů jiným programem.
 - F8 přesune položku do podsložky `.NFM-trash` ve stejné složce. Tento koš je oddělený od systémového koše a zabírá místo na disku. Po ukončení můžeš pomocí Ctrl+H zobrazit a otevřít `.NFM-trash`, vybrat složku s číselným identifikátorem a přesunout položku zpět klávesou F6. Automatické vyprazdňování není zapnuté.
 - Kopie se nejprve ukládá do `.NFM-part-…` v cílové složce. Po chybě nebo přerušení tam může zůstat pracovní kopie. Hotová kopie získá zvolené jméno až po úspěšném dokončení. Během operace je dostupné jen zrušení, které se projeví po dokončení aktuálního čtení či zápisu.
@@ -338,7 +338,7 @@ Tím přidáš alternativy pro hledání, výběr podle masky a zobrazení skryt
 
 ## 0.9.1 – Stabilizace a kontrola kódu
 
-Program se nyní jmenuje **NFM**. Pokud ještě neexistuje složka nastavení `NFM`, program použije původní složku a načte i starší relaci. Nové soubory odkládá do `.NFM-trash`. Pokud existuje jen původní koš, otevře ho i tlačítko koše. Jsou-li ve složce oba, původní koš najdeš po zobrazení skrytých položek přes Ctrl+H.
+Program se nyní jmenuje **N+1 FM**. Pokud ještě neexistuje složka nastavení `NFM`, program použije původní složku a načte i starší relaci. Nové soubory odkládá do `.NFM-trash`. Pokud existuje jen původní koš, otevře ho i tlačítko koše. Jsou-li ve složce oba, původní koš najdeš po zobrazení skrytých položek přes Ctrl+H.
 
 Verze opravuje zápis oblíbených do nesprávného profilu, rozdělení českého znaku na hranici 64 KiB náhledu a čekání vestavěného terminálu Windows na úvodní polohu kurzoru. Kopírování používá jeden 128KiB blok pro celý strom a kontroluje počet přečtených bajtů před zveřejněním kopie. Fronta hotových obrázků čekajících na vykreslení pojme nejvýše dva výsledky.
 
@@ -351,7 +351,7 @@ Verze opravuje zápis oblíbených do nesprávného profilu, rozdělení české
 | Výpis a řazení 10 000 souborů | 14 ms | 49 ms |
 | Špičková rezidentní paměť zátěžového testu | 11,0 MiB | 9,4 MiB |
 
-Na Windows proběhly testy i po přejmenování na NFM včetně kontroly zpětné kompatibility. Výsledky pro Linux pocházejí z běhu před přejmenováním.
+Dřívější testy Windows pokrývaly původní identitu a kompatibilitu dat. Pro N+1 FM zopakuj nativní kontroly vydání Windows.
 
 Časy jsou orientační výsledky jednoho běhu v testovacím profilu na místních dočasných souborových systémech. Zátěžový test běží samostatně, ověřuje celý obsah kopie a nezahrnuje paměť grafického okna. Spustíš ho příkazem `cargo test --locked large_file_and_directory -- --ignored --nocapture`. Počítej s přibližně 256 MiB volného místa a 10 000 malými soubory.
 

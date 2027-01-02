@@ -52,19 +52,19 @@ def extract_rpm(package, destination):
 
 
 def check_tree(tree, version, env):
-    launcher = tree / "usr/bin/nexus"
-    assert capture([launcher, "--version"], env=env) == "Nexus FM " + version
-    assert capture([tree / "usr/bin/NFM", "--version"], env=env) == "Nexus FM " + version
-    assert (tree / "usr/share/doc/nexus-fm/LICENSE").is_file()
-    assert (tree / "usr/share/doc/nexus-fm/notices/crates.txt").is_file()
-    assert (tree / "usr/share/doc/nexus-fm/docs/DISTRIBUCE-LINUX.md").is_file()
+    launcher = tree / "usr/bin/n1fm"
+    assert capture([launcher, "--version"], env=env) == "N+1 FM " + version
+    assert capture([tree / "usr/bin/NFM", "--version"], env=env) == "N+1 FM " + version
+    assert (tree / "usr/share/doc/n1fm/LICENSE").is_file()
+    assert (tree / "usr/share/doc/n1fm/notices/crates.txt").is_file()
+    assert (tree / "usr/share/doc/n1fm/docs/DISTRIBUCE-LINUX.md").is_file()
     for name in ("README.md", "README.cs.md", "CHANGELOG.md", "CHANGELOG.cs.md", "docs/USER-GUIDE.md"):
-        assert (tree / "usr/share/doc/nexus-fm" / name).is_file()
-    desktop = tree / "usr/share/applications/nexus-fm.desktop"
+        assert (tree / "usr/share/doc/n1fm" / name).is_file()
+    desktop = tree / "usr/share/applications/n1fm.desktop"
     subprocess.run(["desktop-file-validate", str(desktop)], check=True)
-    assert "Exec=nexus --gui" in desktop.read_text()
-    assert (tree / "usr/share/kio/servicemenus/nexus-fm.desktop").is_file()
-    assert (tree / "usr/share/nemo/actions/nexus-fm.nemo_action").is_file()
+    assert "Exec=n1fm --gui" in desktop.read_text()
+    assert (tree / "usr/share/kio/servicemenus/n1fm.desktop").is_file()
+    assert (tree / "usr/share/nemo/actions/n1fm.nemo_action").is_file()
 
 
 def gui_smoke(launcher, directory, env):
@@ -83,7 +83,7 @@ def gui_smoke(launcher, directory, env):
             app = subprocess.Popen([str(launcher), "--gui", str(directory)], env=gui_env, stdout=log, stderr=log)
             deadline = time.monotonic() + 20
             while time.monotonic() < deadline:
-                result = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", "^Nexus FM$"],
+                result = subprocess.run(["xdotool", "search", "--onlyvisible", "--name", r"^N\+1 FM$"],
                                         env=gui_env, capture_output=True, text=True)
                 if result.returncode == 0:
                     window = result.stdout.splitlines()[0]
@@ -115,39 +115,39 @@ def main():
     for name, metadata in info["artifacts"].items():
         assert Path(name).name == name
         assert hashlib.sha256((dist / name).read_bytes()).hexdigest() == metadata["sha256"]
-    with tempfile.TemporaryDirectory(prefix="nexus-package-test-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="n1fm-package-test-") as temporary:
         work = Path(temporary)
         env = dict(os.environ, XDG_CONFIG_HOME=str(work / "config"), XDG_DATA_HOME=str(work / "data"))
-        deb = dist / f"nexus-fm_{version}_amd64.deb"
+        deb = dist / f"n1fm_{version}_amd64.deb"
         fields = capture(["dpkg-deb", "-f", deb, "Package", "Version", "Architecture", "Depends"])
-        assert "nexus-fm" in fields and version in fields and "amd64" in fields
+        assert "n1fm" in fields and version in fields and "amd64" in fields
         assert "libc6 (>= " in fields and "python3" in fields
         deb_root = work / "deb"
         subprocess.run(["dpkg-deb", "-x", str(deb), str(deb_root)], check=True)
         check_tree(deb_root, version, env)
         print("PASS: DEB metadata and extracted launcher")
-        rpm = dist / f"nexus-fm-{version}-1.x86_64.rpm"
-        assert capture(["rpm", "-qp", "--qf", "%{NAME} %{VERSION} %{ARCH}", rpm]) == f"nexus-fm {version} x86_64"
+        rpm = dist / f"n1fm-{version}-1.x86_64.rpm"
+        assert capture(["rpm", "-qp", "--qf", "%{NAME} %{VERSION} %{ARCH}", rpm]) == f"n1fm {version} x86_64"
         owners = capture(["rpm", "-qp", "--qf", "[%{FILEUSERNAME}:%{FILEGROUPNAME}\n]", rpm]).splitlines()
         assert owners and set(owners) == {"root:root"}
         rpm_root = work / "rpm"
         extract_rpm(rpm, rpm_root)
         check_tree(rpm_root, version, env)
         print("PASS: RPM metadata, ownership and extracted launcher")
-        portable = dist / f"NexusFM-{version}-linux-x86_64.tar.gz"
+        portable = dist / f"n1fm-{version}-linux-x86_64.tar.gz"
         with tarfile.open(portable) as archive:
             assert all(not Path(m.name).is_absolute() and ".." not in Path(m.name).parts for m in archive.getmembers())
         subprocess.run(["tar", "-xzf", str(portable), "-C", str(work)], check=True)
-        tree = work / f"NexusFM-{version}-linux-x86_64"
+        tree = work / f"n1fm-{version}-linux-x86_64"
         check_tree(tree, version, env)
-        assert capture([tree / "nexus", "--version"], env=env) == "Nexus FM " + version
-        print("PASS: TAR.GZ relocation and nexus command")
-        appimage = dist / f"NexusFM-{version}-x86_64.AppImage"
+        assert capture([tree / "n1fm", "--version"], env=env) == "N+1 FM " + version
+        print("PASS: TAR.GZ relocation and n1fm command")
+        appimage = dist / f"n1fm-{version}-x86_64.AppImage"
         assert appimage.read_bytes()[8:11] == b"AI\x02"
-        assert capture([appimage, "--version"], env=dict(env, APPIMAGE_EXTRACT_AND_RUN="1")) == "Nexus FM " + version
+        assert capture([appimage, "--version"], env=dict(env, APPIMAGE_EXTRACT_AND_RUN="1")) == "N+1 FM " + version
         print("PASS: AppImage extraction-and-run without FUSE")
         if args.gui_smoke:
-            gui_smoke(tree / "nexus", work, env)
+            gui_smoke(tree / "n1fm", work, env)
             print("PASS: portable X11 GUI, software OpenGL, clean F10 exit")
 
 

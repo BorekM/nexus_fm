@@ -11,7 +11,7 @@ fn branding_opens_about_and_closes_without_changing_panels() {
     d.click(85., 30.);
     assert_eq!(
         d.desktop.app.view.as_ref().unwrap().title,
-        "O aplikaci Nexus FM"
+        "O aplikaci N+1 FM"
     );
     d.key(Key::Escape);
     assert!(d.desktop.app.view.is_none());

@@ -1,10 +1,10 @@
-# Nexus FM – uživatelská příručka
+# N+1 FM – uživatelská příručka
 
 [English](USER-GUIDE.md) | **Čeština**
 
 **F11 → Aktualizace** nabízí ruční kontrolu verze, odkaz na vydání a volitelné upozornění při spuštění. Upozornění je zpočátku vypnuté. **F11 → Profily → Zálohovat konfiguraci** vytvoří ruční zálohu; před migrací do nové verze vzniká záloha automaticky. [Podrobný postup včetně ověření stažených souborů a obnovy](AKTUALIZACE.md).
 
-Nexus FM spravuje místní soubory v jednom až čtyřech panelech. Stejný program umí grafické okno i terminál a sdílí mezi nimi nastavení. Nejdřív si operace vyzkoušej ve složce s kopiemi souborů.
+N+1 FM spravuje místní soubory v jednom až čtyřech panelech. Stejný program umí grafické okno i terminál a sdílí mezi nimi nastavení. Nejdřív si operace vyzkoušej ve složce s kopiemi souborů.
 
 ## Jazyk
 
@@ -12,20 +12,20 @@ Výchozí jazyk je angličtina. Přes **F11 → General → Language / Jazyk** z
 
 ## Spuštění
 
-Na Windows spusť instalační EXE. Bez administrátorských práv nainstaluje Nexus FM pro tvůj účet. Můžeš změnit cílovou složku a zapnout zástupce na ploše, uživatelský PATH nebo nabídku **Otevřít v Nexus FM**. Start zástupce vznikne automaticky. V systému Windows 11 může být kontextová nabídka pod **Zobrazit další možnosti**. [Podrobnosti instalace a aktualizací](INSTALATOR-WINDOWS.md).
+Na Windows spusť instalační EXE. Bez administrátorských práv nainstaluje N+1 FM pro tvůj účet. Můžeš změnit cílovou složku a zapnout zástupce na ploše, uživatelský PATH nebo nabídku **Otevřít v N+1 FM**. Start zástupce vznikne automaticky. V systému Windows 11 může být kontextová nabídka pod **Zobrazit další možnosti**. [Podrobnosti instalace a aktualizací](INSTALATOR-WINDOWS.md).
 
-Pokud používáš přenosný archiv, rozbal ho a spusť `NFM.exe`. V PowerShellu:
+Pokud používáš přenosný archiv, rozbal ho a spusť `n1fm.exe`. V PowerShellu:
 
 ```powershell
-.\NFM.exe --gui "$HOME" "$HOME"
-.\NFM.exe --tui
+.\n1fm.exe --gui "$HOME" "$HOME"
+.\n1fm.exe --tui
 ```
 
-Na Linuxu nainstaluj DEB nebo RPM a spusť `nexus`. Přenosný archiv pro x86-64 s glibc 2.35+ lze spustit přímo po rozbalení:
+Na Linuxu nainstaluj DEB nebo RPM a spusť `n1fm`. Přenosný archiv pro x86-64 s glibc 2.35+ lze spustit přímo po rozbalení:
 
 ```sh
-./nexus --gui "$HOME" /tmp
-./nexus --tui
+./n1fm --gui "$HOME" /tmp
+./n1fm --tui
 ```
 
 Grafický režim potřebuje OpenGL a X11 nebo Wayland. Bez grafického prostředí použij `--tui`. Program nepotřebuje oprávnění správce. Bez cest obnoví poslední relaci; jedna cesta otevře stejnou složku v obou panelech, dvě cesty otevřou každou zvlášť. `--help` zobrazí klávesy, `--version` verzi a `--about` údaje o aplikaci a licenci.
@@ -55,7 +55,7 @@ Grafický režim potřebuje OpenGL a X11 nebo Wayland. Bez grafického prostřed
 | Nápověda / O aplikaci | F1 / Alt+F1 |
 | Ukončit | F10 nebo q na hlavní obrazovce |
 
-V paletě Ctrl+K zadej `>O aplikaci` pro údaje o verzi a licenci. Stejný dialog otevře kliknutí na značku Nexus FM vlevo nahoře. Zkratky platí na hlavní obrazovce. Pokud klávesu zachytí terminál nebo správce oken, vyhledej příkaz v paletě.
+V paletě Ctrl+K zadej `>O aplikaci` pro údaje o verzi a licenci. Stejný dialog otevře kliknutí na značku N+1 FM vlevo nahoře. Zkratky platí na hlavní obrazovce. Pokud klávesu zachytí terminál nebo správce oken, vyhledej příkaz v paletě.
 
 **Alt+T** otevře shell. V grafickém okně se vrátíš k souborům kliknutím na panel; Alt+T shell skryje. V terminálovém režimu napiš `exit` pro návrat do správce.
 
@@ -73,9 +73,9 @@ Při problému s obnovou spusť program s explicitními cestami a přes F11 vypn
 
 ## Nabídka aplikací a kontextové nabídky Linuxu
 
-DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `nexus` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./nexus --integrate`; u AppImage použij `./NexusFM-0.9.6-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
+DEB/RPM přidává aplikaci do nabídky a poskytuje příkaz `n1fm` i nabídky složek v Dolphinu a Nemu. U přenosného archivu spusť `./n1fm --integrate`; u AppImage použij `./n1fm-0.9.6-x86_64.AppImage --integrate`. V Nautilu se akce objeví v podnabídce **Skripty**. Thunar přidáš volbou `--integrate --thunar`; před změnou ho zavři a poté znovu otevři.
 
-Uživatelskou integraci odebere `nexus --unintegrate` (u přenosné verze příslušná cesta k programu). Změněné soubory ponechá. Nastavení aplikace a cizí akce Thunaru zůstanou zachované. [Podrobný postup pro každý formát](DISTRIBUCE-LINUX.md).
+Uživatelskou integraci odebere `n1fm --unintegrate` (u přenosné verze příslušná cesta k programu). Změněné soubory ponechá. Nastavení aplikace a cizí akce Thunaru zůstanou zachované. [Podrobný postup pro každý formát](DISTRIBUCE-LINUX.md).
 
 ## Řešení problémů a hlášení chyb
 
@@ -84,6 +84,6 @@ Uživatelskou integraci odebere `nexus --unintegrate` (u přenosné verze přís
 - Při chybě kopírování zkontroluj volné místo, oprávnění a existenci cíle. Přerušená kopie může zanechat pracovní soubor `.NFM-part-…`.
 - Náhledy podporují text UTF-8 a JPEG, PNG, WebP, GIF; PDF a kancelářské dokumenty se otevírají externě.
 
-Chybu nahlas v [repozitáři Nexus FM](https://github.com/BorekM/nexus_fm/issues). Přilož výstup `NFM --version`, systém, režim GUI/TUI, kroky k zopakování a přesné chybové hlášení. Soukromé cesty a názvy souborů před zveřejněním nahraď příkladem.
+Chybu nahlas v [repozitáři N+1 FM](https://github.com/BorekM/n1fm/issues). Přilož výstup `n1fm --version`, systém, režim GUI/TUI, kroky k zopakování a přesné chybové hlášení. Soukromé cesty a názvy souborů před zveřejněním nahraď příkladem.
 
 Úplný přehled funkcí, omezení kopírování a ukládání dat je v [README](../README.cs.md). Podmínky použití jsou v [LICENSE](../LICENSE), licence knihoven a fontů v [notices](../notices/README.cs.md).

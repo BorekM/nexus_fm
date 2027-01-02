@@ -32,18 +32,18 @@ fn stable_versions_are_compared_numerically() {
 #[test]
 fn distribution_names_cannot_choose_arbitrary_endpoints() {
     for name in [
-        "NexusFM-0.9.6-windows-x64-setup.exe",
-        "NexusFM-0.9.6-x86_64.AppImage",
-        "NexusFM-0.9.6-linux-x86_64.tar.gz",
-        "nexus-fm_0.9.6_amd64.deb",
-        "nexus-fm-0.9.6-1.x86_64.rpm",
+        "n1fm-0.9.6-windows-x64-setup.exe",
+        "n1fm-0.9.6-x86_64.AppImage",
+        "n1fm-0.9.6-linux-x86_64.tar.gz",
+        "n1fm_0.9.6_amd64.deb",
+        "n1fm-0.9.6-1.x86_64.rpm",
     ] {
         assert_eq!(asset_version(name).unwrap(), Version::new(0, 9, 6));
     }
     for name in [
         "../fake.exe",
-        "NexusFM-../latest-x86_64.AppImage",
-        "NexusFM-0.9.6-rc.1-source.zip",
+        "n1fm-../latest-x86_64.AppImage",
+        "n1fm-0.9.6-rc.1-source.zip",
     ] {
         assert!(asset_version(name).is_err());
     }
@@ -51,7 +51,7 @@ fn distribution_names_cannot_choose_arbitrary_endpoints() {
 #[test]
 fn digest_and_size_are_both_required_and_tampering_is_rejected() {
     let f = Fixture::new();
-    let path = f.0.join("NexusFM-0.9.6-x86_64.AppImage");
+    let path = f.0.join("n1fm-0.9.6-x86_64.AppImage");
     fs::write(&path, b"abc").unwrap();
     let mut r = release("0.9.6");
     r.assets.push(Asset {

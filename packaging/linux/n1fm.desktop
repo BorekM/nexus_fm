@@ -1,20 +1,20 @@
 [Desktop Entry]
 Type=Application
-Name=Nexus FM
+Name=N+1 FM
 GenericName=File Manager
 GenericName[cs]=Správce souborů
 Comment=Manage local files in graphical or terminal mode
 Comment[cs]=Správa místních souborů v okně i terminálu
-Exec=nexus --gui
-TryExec=nexus
-Icon=nexus-fm
+Exec=n1fm --gui
+TryExec=n1fm
+Icon=n1fm
 Terminal=false
 Categories=System;FileTools;FileManager;
 Keywords=files;folders;panels;soubory;složky;
-StartupWMClass=nexus-fm
+StartupWMClass=n1fm
 Actions=OpenHere;
 
 [Desktop Action OpenHere]
-Name=Open here in Nexus FM
-Name[cs]=Otevřít zde v Nexus FM
-Exec=nexus --open-here %u
+Name=Open here in N+1 FM
+Name[cs]=Otevřít zde v N+1 FM
+Exec=n1fm --open-here %u

@@ -22,8 +22,8 @@ Push-Location $repoRoot
 try {
     $metadata = cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { throw 'Cannot read Cargo package metadata.' }
-    $package = @($metadata.packages | Where-Object name -EQ 'NFM')
-    if ($package.Count -ne 1) { throw 'Expected exactly one NFM package.' }
+    $package = @($metadata.packages | Where-Object name -EQ 'n1fm')
+    if ($package.Count -ne 1) { throw 'Expected exactly one n1fm package.' }
     $version = $package[0].version
     if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'The installer requires a numeric major.minor.patch version.' }
 
@@ -32,15 +32,15 @@ try {
             --config "target.x86_64-pc-windows-msvc.rustflags=['-C','target-feature=+crt-static']"
         if ($LASTEXITCODE -ne 0) { throw 'Windows MSVC release build failed.' }
     }
-    if (-not $BinaryPath) { $BinaryPath = 'target/x86_64-pc-windows-msvc/release/NFM.exe' }
+    if (-not $BinaryPath) { $BinaryPath = 'target/x86_64-pc-windows-msvc/release/n1fm.exe' }
     $binary = [IO.Path]::GetFullPath($BinaryPath, $repoRoot)
     $binaryInfo = (Get-Item -LiteralPath $binary).VersionInfo
-    if ($binaryInfo.ProductName -ne 'Nexus FM' -or $binaryInfo.FileVersion -ne $version) {
-        throw 'NFM.exe identity/version does not match Cargo.toml. Rebuild before packaging.'
+    if ($binaryInfo.ProductName -ne 'N+1 FM' -or $binaryInfo.FileVersion -ne $version) {
+        throw 'n1fm.exe identity/version does not match Cargo.toml. Rebuild before packaging.'
     }
     $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($binary))
     try {
-        if ($reader.ReadUInt16() -ne 0x5A4D) { throw 'NFM.exe is not a PE executable.' }
+        if ($reader.ReadUInt16() -ne 0x5A4D) { throw 'n1fm.exe is not a PE executable.' }
         $reader.BaseStream.Position = 0x3c
         $peOffset = $reader.ReadUInt32()
         $reader.BaseStream.Position = $peOffset
@@ -66,7 +66,7 @@ try {
     if (-not $IsccPath) { throw 'Install Inno Setup 7 or supply -IsccPath.' }
     $IsccPath = (Resolve-Path -LiteralPath $IsccPath).Path
     New-Item -ItemType Directory -Path $stage, $compiled, $signCache, $output -Force | Out-Null
-    Copy-Item -LiteralPath $binary -Destination (Join-Path $stage 'NFM.exe')
+    Copy-Item -LiteralPath $binary -Destination (Join-Path $stage 'n1fm.exe')
     foreach ($name in @('README.md', 'README.cs.md', 'CHANGELOG.md', 'CHANGELOG.cs.md', 'LICENSE', 'docs', 'notices')) {
         Copy-Item -LiteralPath (Join-Path $repoRoot $name) -Destination $stage -Recurse
     }
@@ -77,7 +77,7 @@ try {
     Copy-Item -LiteralPath $compilerLicense -Destination (Join-Path $stage 'notices/InnoSetup.txt') -Force
     $compilerVersion = (Get-Item -LiteralPath $IsccPath).VersionInfo.ProductVersion
     $assets = New-Item -ItemType Directory -Path (Join-Path $stage 'assets')
-    Get-ChildItem -LiteralPath (Join-Path $repoRoot 'assets') -Filter 'nexus-fm*' |
+    Get-ChildItem -LiteralPath (Join-Path $repoRoot 'assets') -Filter 'n1fm*' |
         Where-Object Extension -In @('.ico', '.svg', '.png') |
         Copy-Item -Destination $assets.FullName
 
@@ -97,16 +97,16 @@ try {
     $compilerArgs = @("/DAppVersion=$version", "/DPayloadDir=$stage", "/DOutputDir=$compiled")
     if ($Sign) {
         $signScript = Join-Path $repoRoot 'packaging/windows/Sign.ps1'
-        & $signScript -FilePath (Join-Path $stage 'NFM.exe')
+        & $signScript -FilePath (Join-Path $stage 'n1fm.exe')
         $pwsh = (Get-Command pwsh.exe).Source.Replace('$', '$$')
         $escapedScript = $signScript.Replace('$', '$$')
         $hook = '$q' + $pwsh + '$q -NoProfile -File $q' + $escapedScript + '$q -FilePath $f'
-        $compilerArgs += @('/DSignedBuild=1', "/DSignCacheDir=$signCache", "/Snexusfm=$hook")
+        $compilerArgs += @('/DSignedBuild=1', "/DSignCacheDir=$signCache", "/Sn1fm=$hook")
     }
-    $compilerArgs += (Join-Path $repoRoot 'packaging/windows/nexus-fm.iss')
+    $compilerArgs += (Join-Path $repoRoot 'packaging/windows/n1fm.iss')
     & $IsccPath @compilerArgs
     if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compilation failed.' }
-    $fileName = "NexusFM-$version-windows-x64-setup.exe"
+    $fileName = "n1fm-$version-windows-x64-setup.exe"
     $generated = Join-Path $compiled $fileName
     if ($Sign -and (Get-AuthenticodeSignature -LiteralPath $generated).Status -ne 'Valid') {
         throw 'The final installer signature is not valid.'
@@ -117,7 +117,7 @@ try {
     "$hash  $([IO.Path]::GetFileName($installer))" |
         Set-Content -LiteralPath "$installer.sha256" -Encoding ascii
     [ordered]@{
-        product = 'Nexus FM'; version = $version; architecture = 'x64'
+        product = 'N+1 FM'; version = $version; architecture = 'x64'
         signed = [bool]$Sign; sha256 = $hash; rust = $toolchain; installer_compiler = $compilerVersion
     } | ConvertTo-Json | Set-Content -LiteralPath "$installer.json" -Encoding utf8NoBOM
     Write-Output "Installer: $installer"

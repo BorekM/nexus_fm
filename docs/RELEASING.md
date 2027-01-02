@@ -1,4 +1,4 @@
-# Building and releasing Nexus FM
+# Building and releasing N+1 FM
 
 **English** | [Čeština](VYDANI.md)
 
@@ -50,11 +50,11 @@ MSVC requires Rust and Visual Studio Build Tools with Windows SDK. `build.rs` fi
 
 ```powershell
 cargo build --release --locked
-.\target\release\NFM.exe --version
-.\target\release\NFM.exe --about
+.\target\release\n1fm.exe --version
+.\target\release\n1fm.exe --about
 ```
 
-In Explorer, verify the EXE icon and property details: **ProductName = Nexus FM**, **FileVersion from Cargo.toml**, **OriginalFilename = NFM.exe**. Run the GUI and verify the window icon, logo and About dialog using both clicking and Alt+F1. Windowless egui tests cannot replace these native checks.
+In Explorer, verify the EXE icon and property details: **ProductName = N+1 FM**, **FileVersion from Cargo.toml**, **OriginalFilename = n1fm.exe**. Run the GUI and verify the window icon, logo and About dialog using both clicking and Alt+F1. Windowless egui tests cannot replace these native checks.
 
 The installer needs PowerShell 7 and Inno Setup 7. The [Windows installer guide](WINDOWS-INSTALLER.md) describes building, tests and signing preparation:
 
@@ -76,7 +76,7 @@ python3 tests/linux_integration.py
 python3 tests/linux_packages.py --gui-smoke
 ```
 
-The script creates DEB, RPM, AppImage and TAR.GZ in `dist/linux/`. All variants provide `nexus`; `NFM` remains in a private application folder. Verify menu and window icons and running window association on X11 and Wayland (`app_id` / `StartupWMClass` is `nexus-fm`). Portable formats bundle common graphical protocol libraries and their notices, but not system graphics drivers or glibc.
+The script creates DEB, RPM, AppImage and TAR.GZ in `dist/linux/`. All variants provide `n1fm`; the `n1fm` binary is stored in a private application folder. Verify menu and window icons and running window association on X11 and Wayland (`app_id` / `StartupWMClass` is `n1fm`). Portable formats bundle common graphical protocol libraries and their notices, but not system graphics drivers or glibc.
 
 The script checks minimum glibc from required ELF versions (`Flags: none` in `readelf --version-info`); optional weak references do not set a newer minimum. Bundled libraries undergo the same check. Results and checksums are in `build-info.json` and `SHA256SUMS`.
 
@@ -93,9 +93,9 @@ python3 scripts/prepare-release.py --verify dist/release-public
 
 A manual `Release Windows and Linux` workflow run prepares only a complete artifact. After successful tests, a tag also exports public assets and creates a draft GitHub Release. Publishing the draft is a separate step. The tag must match Cargo.toml, and both platform outputs and corresponding sources are required.
 
-Attach only `dist/release-public/` contents to GitHub Release: Windows installer, Linux DEB, RPM, AppImage and TAR.GZ, source ZIP and TAR.GZ archives, and `SHA256SUMS`. Public checksums cover exactly these seven packages. Export checks completeness, including both source archives, and sizes and checksums against the build manifest. Internal JSON files and `RELEASE-NOTES.md` remain in the full `NexusFM-release` CI artifact; the notes file is used only for the release description.
+Attach only `dist/release-public/` contents to GitHub Release: Windows installer, Linux DEB, RPM, AppImage and TAR.GZ, source ZIP and TAR.GZ archives, and `SHA256SUMS`. Public checksums cover exactly these seven packages. Export checks completeness, including both source archives, and sizes and checksums against the build manifest. Internal JSON files and `RELEASE-NOTES.md` remain in the full `n1fm-release` CI artifact; the notes file is used only for the release description.
 
-Include `README.md`, `README.cs.md`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `docs/`, `LICENSE`, all of `notices/` and platform icons beside `NFM` or `NFM.exe`. Verify standard library notices against the **actual Rust toolchain used**: its source is `share/doc/rust/COPYRIGHT-library.html`. MinGW texts apply to that toolchain; include specific notices for any distributed runtime DLLs. Do not describe an MSVC build as containing the MinGW runtime.
+Include `README.md`, `README.cs.md`, `CHANGELOG.md`, `CHANGELOG.cs.md`, `docs/`, `LICENSE`, all of `notices/` and platform icons beside `n1fm` or `n1fm.exe`. Verify standard library notices against the **actual Rust toolchain used**: its source is `share/doc/rust/COPYRIGHT-library.html`. MinGW texts apply to that toolchain; include specific notices for any distributed runtime DLLs. Do not describe an MSVC build as containing the MinGW runtime.
 
 Offer corresponding source archives from the same download location as binaries, including dependencies, licenses and build scripts. Prepare dependencies using `cargo vendor --locked vendor` and its printed source configuration. Append that configuration to `.cargo/config.toml` in the **source package**, preserving its existing settings. Verify `cargo build --release --locked --offline` from the prepared copy.
 

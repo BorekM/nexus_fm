@@ -12,13 +12,13 @@ pub struct Running(HANDLE);
 
 impl Running {
     pub fn new() -> io::Result<Self> {
-        // Keep this name in sync with AppMutex in packaging/windows/nexus-fm.iss.
-        unsafe { CreateMutexW(None, false, w!("Local\\NexusFM.Running")) }
+        // Keep this name in sync with AppMutex in packaging/windows/n1fm.iss.
+        unsafe { CreateMutexW(None, false, w!("Local\\n1fm.Running")) }
             .map(Self)
             .map_err(|error| {
                 io::Error::other(crate::i18n::format!(
-                    "Nelze zaregistrovat běžící Nexus FM: {error}",
-                    "Cannot register the running Nexus FM instance: {error}"
+                    "Nelze zaregistrovat běžící N+1 FM: {error}",
+                    "Cannot register the running N+1 FM instance: {error}"
                 ))
             })
     }

@@ -161,7 +161,7 @@ fn draw_at_minimum_size() {
         let mut out = Vec::new();
         ui::draw(&mut out, &mut app, w, h).unwrap();
         if w >= 54 {
-            assert!(String::from_utf8_lossy(&out).contains(crate::identity::NAME))
+            assert!(String::from_utf8_lossy(&out).contains(crate::identity::WORDMARK))
         }
     }
 }
@@ -175,7 +175,7 @@ fn about_dialog_preserves_session_and_can_be_found_in_palette() {
     assert_eq!(app.choices().len(), 1);
     press(&mut app, Enter);
     let view = app.view.as_ref().unwrap();
-    assert_eq!(view.title, "O aplikaci Nexus FM");
+    assert_eq!(view.title, "O aplikaci N+1 FM");
     assert!(view
         .lines
         .iter()
@@ -184,7 +184,7 @@ fn about_dialog_preserves_session_and_can_be_found_in_palette() {
     assert!(view.file.is_none());
     let mut screen = Vec::new();
     ui::draw(&mut screen, &mut app, 80, 24).unwrap();
-    assert!(String::from_utf8_lossy(&screen).contains("O aplikaci Nexus FM"));
+    assert!(String::from_utf8_lossy(&screen).contains("O aplikaci N+1 FM"));
     press(&mut app, Esc);
     assert!(app.view.is_none());
     assert_eq!(app.pane().path, path);

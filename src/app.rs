@@ -368,7 +368,7 @@ pub const COMMANDS: &[(&str, &str)] = &[
     ("Řazení podle názvu, velikosti nebo data", "Alt+S"),
     ("Předchozí záložka", "Ctrl+Shift+Tab"),
     ("Nápověda", "F1"),
-    ("O aplikaci Nexus FM", crate::identity::ABOUT_KEY),
+    ("O aplikaci N+1 FM", crate::identity::ABOUT_KEY),
     ("Nastavení · Relace a předvolby", crate::shortcuts::SETTINGS),
     ("Paleta příkazů", "Ctrl+K"),
     ("Zpět", "Alt+Left"),
@@ -378,8 +378,8 @@ pub const COMMANDS: &[(&str, &str)] = &[
     ("Předchozí panel", "Shift+Tab"),
     ("Označit položku", "Insert"),
     ("Náhled souboru", "F3"),
-    ("Ukončit Nexus FM", "F10"),
-    ("Ukončit Nexus FM (další zkratka)", "Q"),
+    ("Ukončit N+1 FM", "F10"),
+    ("Ukončit N+1 FM (další zkratka)", "Q"),
     ("Do koše (další zkratka)", "Delete"),
     ("Nová složka (další zkratka)", "Ctrl+Shift+N"),
     ("Hledat soubor (další zkratka)", "/"),
@@ -1279,7 +1279,7 @@ impl App {
                 let (sources, cut) = self
                     .clip
                     .clone()
-                    .ok_or_else(|| error(crate::i18n::text("Schránka Nexus FM je prázdná.")))?;
+                    .ok_or_else(|| error(crate::i18n::text("Schránka N+1 FM je prázdná.")))?;
                 let dest = p.path.clone();
                 self.make_prompt(if cut { Move } else { Copy }, sources, dest, true)?
             }
@@ -1427,7 +1427,7 @@ impl App {
             }
             crate::identity::ABOUT_KEY => {
                 self.view = Some(View {
-                    title: crate::i18n::text("O aplikaci Nexus FM").into(),
+                    title: crate::i18n::text("O aplikaci N+1 FM").into(),
                     lines: crate::identity::about(),
                     offset: 0,
                     file: None,

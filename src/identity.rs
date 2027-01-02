@@ -1,5 +1,9 @@
-//! Public identity. Keep storage names and the executable `NFM` stable.
-pub const NAME: &str = "Nexus FM";
+//! Public identity. Persisted storage identifiers remain backward compatible.
+pub const NAME: &str = "N+1 FM";
+pub const WORDMARK: &str = "N+1FM";
+pub const FULL_NAME: &str = "N+1 File Manager";
+pub const PRONUNCIATION: &str = "En plus jedna ef em";
+pub const COMMAND: &str = "n1fm";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const LICENSE: &str = env!("CARGO_PKG_LICENSE");
 pub const ABOUT_KEY: &str = "Alt+F1";
@@ -7,6 +11,11 @@ pub const ABOUT_KEY: &str = "Alt+F1";
 pub fn about() -> Vec<String> {
     [
         format!("{NAME} {VERSION}"),
+        FULL_NAME.into(),
+        crate::i18n::format!(
+            "Výslovnost: {PRONUNCIATION}",
+            "Pronunciation: {PRONUNCIATION}"
+        ),
         crate::i18n::text("Správce souborů pro Windows a Linux").into(),
         crate::i18n::text("Grafické i terminálové rozhraní v jednom programu.").into(),
         String::new(),
@@ -14,7 +23,7 @@ pub fn about() -> Vec<String> {
             "Licence vlastního kódu: {LICENSE}",
             "License for original code: {LICENSE}"
         ),
-        crate::i18n::text("Copyright (C) 2026–2027 přispěvatelé Nexus FM").into(),
+        crate::i18n::text("Copyright (C) 2026–2027 přispěvatelé N+1 FM").into(),
         crate::i18n::text("Program můžeš šířit a upravovat podle GPL verze 3.").into(),
         crate::i18n::text("Program je poskytován bez záruky.").into(),
         crate::i18n::text("Úplné podmínky jsou v souboru LICENSE.").into(),

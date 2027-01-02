@@ -1,0 +1,10 @@
+[Nemo Action]
+Name=Open here in N+1 FM
+Name[cs]=Otevřít zde v N+1 FM
+Exec=n1fm --gui -- %P
+Icon-Name=n1fm
+Selection=none
+Extensions=any;
+UriScheme=file
+Quote=double
+Dependencies=n1fm;

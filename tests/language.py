@@ -12,8 +12,8 @@ import tempfile
 import termios
 import time
 
-binary = Path(sys.argv[1] if len(sys.argv) > 1 else "target/release/NFM").resolve()
-with tempfile.TemporaryDirectory(prefix="nexus-language-") as temporary:
+binary = Path(sys.argv[1] if len(sys.argv) > 1 else "target/release/n1fm").resolve()
+with tempfile.TemporaryDirectory(prefix="n1fm-language-") as temporary:
     root = Path(temporary)
     folder = root / "česká složka"
     folder.mkdir()

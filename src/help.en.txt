@@ -10,7 +10,7 @@ Ctrl+H          Show or hide hidden files
 Ctrl+R          Refresh listings
 Alt+T           Terminal (exit ends the shell)
 F1 or ?         Help
-Alt+F1          About Nexus FM (also click the title)
+Alt+F1          About N+1 FM (also click the title)
                 Command line: --help, --version, --about
 F11             Settings · Session and preferences
 q or F10        Quit from the main screen
@@ -29,7 +29,7 @@ Home / End      First / last
 PgUp / PgDn     One page
 Enter           Open a folder or file in the default application
 Ctrl+O          Open with… (choose an application)
-                F2  Always use this program in NFM
+                F2  Always use this program in N+1 FM
                     Applies to the same extension after restarting.
                 F4  Remove the saved association for the extension
                 Without the checkbox, applies only once.
@@ -43,7 +43,7 @@ Insert          Toggle selection and move on
 Shift+↑ / ↓     Select a range
 Ctrl+A / Ctrl+I Select all / invert selection
 Ctrl+M          Select by pattern, e.g. *.jpg
-Ctrl+C / Ctrl+X Copy / cut in NFM
+Ctrl+C / Ctrl+X Copy / cut in N+1 FM
 Ctrl+V          Paste into the active folder after confirmation
 Ctrl+Z          Undo move, rename or trash, one item at a time
 F2              Rename one item
@@ -52,7 +52,7 @@ F5 / F6         Copy / move to the opposite panel
 F7              New folder (also Ctrl+Shift+N)
 F8 or Delete    Move to .NFM-trash after typing YES
 F9              Restore the last trashed item in this session
-Esc             Clear selection and the NFM clipboard
+Esc             Clear selection and the N+1 FM clipboard
 
 VIEW
 Alt+S           Sort by name, size or date

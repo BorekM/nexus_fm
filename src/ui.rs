@@ -963,13 +963,17 @@ impl Screen {
             return out.flush();
         }
         let title = if w >= 86 {
-            concat!("  Nexus FM   ", env!("CARGO_PKG_VERSION"), "  ")
+            format!(
+                "  {}   {}  ",
+                crate::identity::WORDMARK,
+                crate::identity::VERSION
+            )
         } else {
-            "  Nexus FM  "
+            format!("  {}  ", crate::identity::WORDMARK)
         };
         let brand = title.len();
         block(out, 0, 0, w, t.muted, t.side, "")?;
-        block(out, 0, 0, brand, t.bg, t.accent, title)?;
+        block(out, 0, 0, brand, t.bg, t.accent, &title)?;
         self.hit(0, 0, brand, Target::Key(crate::identity::ABOUT_KEY));
         let palette = app.shortcuts.label("Ctrl+K");
         let text = if w >= 132 {

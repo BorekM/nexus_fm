@@ -11,7 +11,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace NexusInstallerTests {
+namespace N1fmInstallerTests {
     public static class Paths {
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
         private static extern uint GetLongPathNameW(string path, StringBuilder buffer, uint size);
@@ -29,21 +29,21 @@ namespace NexusInstallerTests {
 }
 '@
 $installer = (Resolve-Path -LiteralPath $InstallerPath).Path
-$state = 'HKCU:\Software\Nexus FM\Installer'
+$state = 'HKCU:\Software\N+1 FM\Installer'
 $appId = '{8E73292D-4EB4-4708-AE86-498B8AD53891}_is1'
 $uninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$appId"
 $config = Join-Path $env:APPDATA 'NFM'
 $legacy = Join-Path $env:APPDATA 'nexus-fm'
-$desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Nexus FM.lnk'
-$start = Join-Path ([Environment]::GetFolderPath('Programs')) 'Nexus FM/Nexus FM.lnk'
+$desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'N+1 FM.lnk'
+$start = Join-Path ([Environment]::GetFolderPath('Programs')) 'N+1 FM/N+1 FM.lnk'
 $menus = @('Directory', 'Directory\Background', 'Drive') | ForEach-Object {
-    "HKCU:\Software\Classes\$_\shell\NexusFM.Open"
+    "HKCU:\Software\Classes\$_\shell\n1fm.Open"
 }
 foreach ($path in @($state, $uninstallKey, $config, $legacy, $desktop, (Split-Path $start)) + $menus) {
     if (Test-Path -LiteralPath $path) { throw "Refusing to overwrite an existing user installation: $path" }
 }
-$root = Join-Path $env:TEMP "Nexus installer test $([guid]::NewGuid().ToString('N'))"
-$installDir = Join-Path $root 'Nexus FM žluťoučký'
+$root = Join-Path $env:TEMP "n1fm installer test $([guid]::NewGuid().ToString('N'))"
+$installDir = Join-Path $root 'N+1 FM žluťoučký'
 $environmentKey = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Environment')
 $hadPath = $environmentKey.GetValueNames() -contains 'Path'
 $originalPath = $environmentKey.GetValue('Path', '', [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames)
@@ -82,16 +82,16 @@ try {
     $settings = Join-Path $config 'favorites.txt'
     $sentinel = "C:\Moje data\žluťoučký`n"
     [IO.File]::WriteAllText($settings, $sentinel)
-    $baseline = '%USERPROFILE%\Nexus test sentinel;;' + $originalPath
+    $baseline = '%USERPROFILE%\n1fm test sentinel;;' + $originalPath
     $environmentKey.SetValue('Path', $baseline, [Microsoft.Win32.RegistryValueKind]::ExpandString)
 
-    $mutex = [Threading.Mutex]::new($false, 'Local\NexusFM.Running')
+    $mutex = [Threading.Mutex]::new($false, 'Local\n1fm.Running')
     try { Invoke-Setup -ExpectFailure } finally { $mutex.Dispose() }
     Assert-True (-not (Test-Path -LiteralPath $state)) 'A running application did not block Setup.'
 
     Invoke-Setup -Extra @('/TASKS="desktopicon,addpath,contextmenu"')
-    $exe = Join-Path $installDir 'NFM.exe'
-    Assert-True (Test-Path -LiteralPath $exe) 'NFM.exe was not installed.'
+    $exe = Join-Path $installDir 'n1fm.exe'
+    Assert-True (Test-Path -LiteralPath $exe) 'n1fm.exe was not installed.'
     Assert-True (Test-Path -LiteralPath (Join-Path $installDir 'LICENSE')) 'Missing license.'
     Assert-True (Test-Path -LiteralPath (Join-Path $installDir 'docs/UZIVATELSKA-PRIRUCKA.md')) 'Missing documentation.'
     foreach ($document in @('README.md', 'README.cs.md', 'CHANGELOG.md', 'CHANGELOG.cs.md', 'docs/USER-GUIDE.md')) {
@@ -105,7 +105,7 @@ try {
     # Read the Unicode target from the Shell property store. The runner's TEMP
     # can use RUNNER~1 while the Shell returns runneradmin: expand 8.3 aliases
     # before comparing, without weakening checks for the file or its arguments.
-    $expectedTarget = [NexusInstallerTests.Paths]::LongPath($exe)
+    $expectedTarget = [N1fmInstallerTests.Paths]::LongPath($exe)
     $shell = New-Object -ComObject Shell.Application
     foreach ($shortcutPath in @($start, $desktop)) {
         $folder = $shell.NameSpace((Split-Path -LiteralPath $shortcutPath))
@@ -116,7 +116,7 @@ try {
         $arguments = $item.GetLink.Arguments
         $sameTarget = -not [string]::IsNullOrWhiteSpace($target) -and
             (Test-Path -LiteralPath $target -PathType Leaf) -and
-            [string]::Equals([NexusInstallerTests.Paths]::LongPath($target), $expectedTarget, [StringComparison]::OrdinalIgnoreCase)
+            [string]::Equals([N1fmInstallerTests.Paths]::LongPath($target), $expectedTarget, [StringComparison]::OrdinalIgnoreCase)
         Assert-True $sameTarget "Incorrect shortcut target in '${shortcutPath}': expected '$exe' (long form '$expectedTarget'), got '$target'."
         Assert-True ($arguments -eq '--gui') "Incorrect shortcut arguments in '${shortcutPath}': expected '--gui', got '$arguments'."
     }
@@ -127,7 +127,7 @@ try {
     }
     Assert-True (-not (Test-Path -LiteralPath "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$appId")) 'Machine installation was created.'
     $version = & $exe --version
-    Assert-True ($LASTEXITCODE -eq 0 -and $version -match '^Nexus FM \d+\.\d+\.\d+$') 'Installed executable failed.'
+    Assert-True ($LASTEXITCODE -eq 0 -and $version -match '^N\+1 FM \d+\.\d+\.\d+$') 'Installed executable failed.'
 
     $extra = ';C:\Unrelated added after install'
     $environmentKey.SetValue('Path', (User-Path) + $extra, [Microsoft.Win32.RegistryValueKind]::ExpandString)

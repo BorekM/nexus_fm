@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "cargo_lock_sha256": "a211adba82363dbe3a6ab6d516b0de677e03995e53bbe081ae01e8bd334bb9a8",
+  "cargo_lock_sha256": "54004e00f1c3c7b7c6eae002e05e20c02b6ac1ea2841d151892ae42f41d33a41",
   "features": "default (includes the dependencies of --no-default-features)",
   "targets": [
     "x86_64-unknown-linux-gnu",

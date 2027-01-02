@@ -1,7 +1,7 @@
 use std::{env, fs, path::PathBuf, process::Command};
 
 fn main() {
-    println!("cargo:rerun-if-changed=assets/nexus-fm.ico");
+    println!("cargo:rerun-if-changed=assets/n1fm.ico");
     println!("cargo:rerun-if-changed=Cargo.toml");
     println!("cargo:rerun-if-env-changed=RC");
     println!("cargo:rerun-if-env-changed=WINDRES");
@@ -10,13 +10,13 @@ fn main() {
     }
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let icon = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap())
-        .join("assets/nexus-fm.ico")
+        .join("assets/n1fm.ico")
         .display()
         .to_string()
         .replace('\\', "/");
     let version = env::var("CARGO_PKG_VERSION").unwrap();
     let numbers = version.split('.').collect::<Vec<_>>().join(",");
-    let rc = out.join("nexus-fm.rc");
+    let rc = out.join("n1fm.rc");
     fs::write(
         &rc,
         format!(
@@ -35,13 +35,13 @@ BEGIN
   BEGIN
     BLOCK "040904b0"
     BEGIN
-      VALUE "FileDescription", "Nexus FM\0"
+      VALUE "FileDescription", "N+1 FM\0"
       VALUE "FileVersion", "{version}\0"
-      VALUE "InternalName", "NFM\0"
-      VALUE "OriginalFilename", "NFM.exe\0"
-      VALUE "ProductName", "Nexus FM\0"
+      VALUE "InternalName", "n1fm\0"
+      VALUE "OriginalFilename", "n1fm.exe\0"
+      VALUE "ProductName", "N+1 FM\0"
       VALUE "ProductVersion", "{version}\0"
-      VALUE "LegalCopyright", "Copyright (C) 2026-2027 Nexus FM contributors\0"
+      VALUE "LegalCopyright", "Copyright (C) 2026-2027 N+1 FM contributors\0"
       VALUE "Comments", "GPL-3.0-only\0"
     END
   END
@@ -56,7 +56,7 @@ END
     .expect("Nelze vytvořit prostředky Windows");
 
     let msvc = env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc");
-    let resource = out.join(if msvc { "nexus-fm.res" } else { "nexus-fm.o" });
+    let resource = out.join(if msvc { "n1fm.res" } else { "n1fm.o" });
     let mut compiler = if msvc {
         Command::new(env::var_os("RC").map(PathBuf::from).unwrap_or_else(find_rc))
     } else {
@@ -91,7 +91,7 @@ END
         status.success(),
         "Kompilace ikony a metadat Windows selhala"
     );
-    println!("cargo:rustc-link-arg-bin=NFM={}", resource.display());
+    println!("cargo:rustc-link-arg-bin=n1fm={}", resource.display());
 }
 
 fn find_rc() -> PathBuf {

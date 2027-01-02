@@ -20,22 +20,22 @@ spec.loader.exec_module(version_tool)
 
 class VersionTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory(prefix="nexus-version-test-")
+        temporary = tempfile.TemporaryDirectory(prefix="n1fm-version-test-")
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         for directory in ("src", "scripts", "notices", "dep/src"):
             (self.root / directory).mkdir(parents=True)
         (self.root / "Cargo.toml").write_text(
-            '[package]\nname = "NFM"\nversion = "1.0.0" # keep comment\nedition = "2021"\n'
+            '[package]\nname = "n1fm"\nversion = "1.0.0" # keep comment\nedition = "2021"\n'
             '[dependencies]\nfixture-dep = { path = "dep", version = "2.0.0" }\n')
         (self.root / "Cargo.lock").write_text(
-            'version = 3\n\n[[package]]\nname = "NFM"\nversion = "1.0.0"\n'
+            'version = 3\n\n[[package]]\nname = "n1fm"\nversion = "1.0.0"\n'
             'dependencies = ["fixture-dep"]\n\n[[package]]\nname = "fixture-dep"\nversion = "2.0.0"\n')
         (self.root / "src/main.rs").write_text('fn main() {}\n')
         (self.root / "dep/Cargo.toml").write_text(
             '[package]\nname = "fixture-dep"\nversion = "2.0.0"\nedition = "2021"\n')
         (self.root / "dep/src/lib.rs").write_text('pub fn fixture() {}\n')
-        (self.root / "README.md").write_text('# Nexus FM 1.0.0\n\n## 0.9.0 - History\n')
+        (self.root / "README.md").write_text('# N+1 FM 1.0.0\n\n## 0.9.0 - History\n')
         shutil.copyfile(self.root / "README.md", self.root / "README.cs.md")
         self.history = '# History\n\n## [1.0.0]\n\n- Previous release.\n'
         (self.root / "CHANGELOG.md").write_text(self.history)
@@ -64,7 +64,7 @@ class VersionTests(unittest.TestCase):
         changelog = (self.root / "CHANGELOG.md").read_text(encoding="utf-8")
         self.assertIn('## [1.0.1]\n\n- New release.\n\n## [1.0.0]', changelog)
         self.assertTrue(changelog.endswith(self.history.split('## [1.0.0]')[1]))
-        self.assertEqual((self.root / "README.md").read_text(encoding="utf-8"), '# Nexus FM 1.0.1\n\n## 0.9.0 - History\n')
+        self.assertEqual((self.root / "README.md").read_text(encoding="utf-8"), '# N+1 FM 1.0.1\n\n## 0.9.0 - History\n')
         self.assertEqual((self.root / "notices/crates.txt").read_text(encoding="utf-8"), 'Preserve existing notices.\n')
         before = self.snapshot()
         self.prepare()
@@ -79,9 +79,9 @@ class VersionTests(unittest.TestCase):
                              notes_cs="- České změny.")
         self.assertIn("- English changes.", (self.root / "CHANGELOG.md").read_text(encoding="utf-8"))
         self.assertIn("- České změny.", (self.root / "CHANGELOG.cs.md").read_text(encoding="utf-8"))
-        self.assertTrue((self.root / "README.cs.md").read_text(encoding="utf-8").startswith("# Nexus FM 1.0.1"))
+        self.assertTrue((self.root / "README.cs.md").read_text(encoding="utf-8").startswith("# N+1 FM 1.0.1"))
         self.assertEqual(version_tool.check(self.root), "1.0.1")
-        (self.root / "README.cs.md").write_text("# Nexus FM 0.9.9\n")
+        (self.root / "README.cs.md").write_text("# N+1 FM 0.9.9\n")
         with self.assertRaises(ValueError):
             version_tool.check(self.root)
 
@@ -126,7 +126,7 @@ class VersionTests(unittest.TestCase):
         for filename, data in (
             ("Cargo.lock", valid["Cargo.lock"].replace(b'version = "1.0.0"', b'version = "0.9.9"')),
             ("notices/dependencies.json", b'{"cargo_lock_sha256": "stale"}\n'),
-            ("README.md", b'# Nexus FM 0.9.9\n'),
+            ("README.md", b'# N+1 FM 0.9.9\n'),
             ("CHANGELOG.md", b'# History\n\n## [1.0.0]\n\n'),
         ):
             with self.subTest(filename=filename):

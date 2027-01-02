@@ -1,4 +1,4 @@
-# Historie změn Nexus FM
+# Historie změn N+1 FM
 
 [English](CHANGELOG.md) | **Čeština**
 
@@ -30,7 +30,7 @@
 ## [0.9.4]
 
 - Distribuce Linux x86-64: DEB, RPM, AppImage a přenosný TAR.GZ s minimem glibc 2.35.
-- Příkaz `nexus`, integrace do nabídky aplikací a kontextové nabídky Dolphin, Nemo, Nautilus a Thunar.
+- Příkaz `n1fm`, integrace do nabídky aplikací a kontextové nabídky Dolphin, Nemo, Nautilus a Thunar.
 - Kontroly balíčků a zkušební spuštění GUI v Xvfb.
 
 ## [0.9.3]
@@ -41,7 +41,7 @@
 
 ## [0.9.2]
 
-- Identita Nexus FM, ikony Windows a Linux, dialog O aplikaci a společná metadata verze.
+- Identita N+1 FM, ikony Windows a Linux, dialog O aplikaci a společná metadata verze.
 - Licence GPL-3.0-only pro vlastní kód, inventář licencí závislostí a česká uživatelská příručka.
 
 Starší změny tato historie zpětně nerozepisuje.

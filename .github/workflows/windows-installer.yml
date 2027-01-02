@@ -40,12 +40,12 @@ jobs:
           $compiler = Join-Path $env:RUNNER_TEMP 'InnoSetup7'
           $process = Start-Process $download -ArgumentList @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$compiler`"") -PassThru -Wait
           if ($process.ExitCode -ne 0) { throw 'Inno Setup installation failed' }
-          "NEXUS_ISCC=$compiler\ISCC.exe" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "N1FM_ISCC=$compiler\ISCC.exe" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
       - name: Build Windows release
         run: cargo +1.88.0 build --release --locked --target x86_64-pc-windows-msvc --config "target.x86_64-pc-windows-msvc.rustflags=['-C','target-feature=+crt-static']"
       - name: Build installer
         shell: pwsh
-        run: ./scripts/build-windows-installer.ps1 -SkipBuild -IsccPath $env:NEXUS_ISCC
+        run: ./scripts/build-windows-installer.ps1 -SkipBuild -IsccPath $env:N1FM_ISCC
       - name: Test installation and uninstall
         shell: pwsh
         run: |
@@ -57,7 +57,7 @@ jobs:
         run: |
           $repo = $PWD.Path
           $version = (cargo metadata --no-deps --format-version 1 --locked | ConvertFrom-Json).packages[0].version
-          $name = "NexusFM-$version-source"
+          $name = "n1fm-$version-source"
           $parent = Join-Path $repo 'target/installer-source'
           $source = New-Item -ItemType Directory -Path (Join-Path $parent $name) -Force
           foreach ($entry in @('Cargo.toml', 'Cargo.lock', 'build.rs', 'src', 'assets', 'scripts', 'packaging', '.cargo', '.github', '.gitattributes', 'tests', 'docs', 'README.md', 'README.cs.md', 'CHANGELOG.md', 'CHANGELOG.cs.md', 'LICENSE', 'notices')) {
@@ -75,11 +75,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Source archive failed' }
       - uses: actions/upload-artifact@v4
         with:
-          name: NexusFM-windows-x64-installer
+          name: n1fm-windows-x64-installer
           path: dist/windows/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: installer-test-logs
-          path: '${{ runner.temp }}/Nexus installer test */*.log'
+          path: '${{ runner.temp }}/n1fm installer test */*.log'
           if-no-files-found: ignore

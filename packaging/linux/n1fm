@@ -3,7 +3,7 @@
 set -eu
 launcher=$(readlink -f -- "$0")
 prefix=$(dirname -- "$(dirname -- "$launcher")")
-binary="$prefix/lib/nexus-fm/NFM"
+binary="$prefix/lib/n1fm/n1fm"
 language=
 language_given=0
 case "${1-}" in
@@ -29,14 +29,14 @@ case "${1-}" in
         else
             "$binary" "$@"
         fi
-        printf '\nLinux: nexus --integrate [--thunar] | --unintegrate | --open-here PATH_OR_FILE_URI\n'
+        printf '\nLinux: n1fm --integrate [--thunar] | --unintegrate | --open-here PATH_OR_FILE_URI\n'
         exit 0
         ;;
     --integrate|--unintegrate|--open-here|--nautilus)
         action=$1
         shift
         if [ -n "$language" ]; then set -- --lang "$language" "$@"; fi
-        exec python3 "$prefix/share/nexus-fm/integrate.py" "$action" \
+        exec python3 "$prefix/share/n1fm/integrate.py" "$action" \
             --launcher "${APPIMAGE:-$launcher}" --prefix "$prefix" "$@"
         ;;
 esac

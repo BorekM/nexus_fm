@@ -2,7 +2,7 @@
 
 [English](README.md) | **Čeština**
 
-Vlastní kód, dokumentace a nová značka Nexus FM jsou pod **GPL-3.0-only**. Copyright (C) 2026–2027 přispěvatelé Nexus FM. Úplný nezměněný text GPL verze 3 je v [LICENSE](../LICENSE). Zvolen je pouze GPL verze 3, nikoliv automaticky novější verze. [Identifikátor SPDX](https://spdx.org/licenses/GPL-3.0-only.html) rozlišuje tyto dvě volby.
+Vlastní kód, dokumentace a nová značka N+1 FM jsou pod **GPL-3.0-only**. Copyright (C) 2026–2027 přispěvatelé N+1 FM. Úplný nezměněný text GPL verze 3 je v [LICENSE](../LICENSE). Zvolen je pouze GPL verze 3, nikoliv automaticky novější verze. [Identifikátor SPDX](https://spdx.org/licenses/GPL-3.0-only.html) rozlišuje tyto dvě volby.
 
 Program lze šířit a upravovat za podmínek této licence a je poskytován bez záruky. Při vydávání binárního balíčku zpřístupni také odpovídající zdroje a postup sestavení. Konkrétní podmínky distribuce stanoví zejména oddíl 6 GPL; postup projektu je v [dokumentu o vydání](../docs/VYDANI.md).
 

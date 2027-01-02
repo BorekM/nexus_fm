@@ -13,7 +13,7 @@ import tempfile
 from urllib.parse import unquote_to_bytes, urlsplit
 import xml.etree.ElementTree as ET
 
-ACTION_ID = "nexus-fm-open-here-v1"
+ACTION_ID = "n1fm-open-here-v1"
 
 
 # Integration commands share the application's saved choice. Desktop formats
@@ -66,7 +66,7 @@ def local_path(value):
             raise ValueError(tr("Podporována jsou pouze místní umístění file://.", "Only local file:// locations are supported."))
         value = os.fsdecode(unquote_to_bytes(uri.path))
     elif "://" in value:
-        raise ValueError(tr("Nexus FM otevírá místní soubory a složky.", "Nexus FM opens local files and folders."))
+        raise ValueError(tr("N+1 FM otevírá místní soubory a složky.", "N+1 FM opens local files and folders."))
     path = Path(value)
     if not path.is_absolute():
         raise ValueError(tr("Umístění musí být absolutní cesta.", "Location must be an absolute path."))
@@ -100,7 +100,7 @@ def digest(data):
 
 def write_atomic(path, data, mode=0o644):
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, temporary = tempfile.mkstemp(prefix=".nexus-fm-", dir=path.parent)
+    fd, temporary = tempfile.mkstemp(prefix=".n1fm-", dir=path.parent)
     try:
         with os.fdopen(fd, "wb") as stream:
             stream.write(data)
@@ -127,7 +127,7 @@ def thunar_action(path, launcher, remove=False):
     if not remove:
         action = ET.SubElement(root, "action")
         for key, value in {
-            "icon": "nexus-fm", "name": tr("Otevřít v Nexus FM", "Open in Nexus FM"),
+            "icon": "n1fm", "name": tr("Otevřít v N+1 FM", "Open in N+1 FM"),
             "unique-id": ACTION_ID, "command": "/usr/bin/env -- " + shlex.quote(str(launcher).replace("%", "%%")) + " --open-here %f",
             "description": tr("Otevřít vybranou místní složku", "Open the selected local folder"), "patterns": "*",
             "directories": "", "startup-notify": "",
@@ -144,7 +144,7 @@ def integrate(prefix, launcher, remove=False, thunar=False):
     config = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")))
     if not data.is_absolute() or not config.is_absolute():
         raise ValueError(tr("XDG_DATA_HOME a XDG_CONFIG_HOME musí být absolutní cesty.", "XDG_DATA_HOME and XDG_CONFIG_HOME must be absolute paths."))
-    state_path = data / "nexus-fm/integration.json"
+    state_path = data / "n1fm/integration.json"
     old = json.loads(state_path.read_text()) if state_path.exists() else {"files": {}}
     if not isinstance(old.get("files"), dict):
         raise ValueError(tr("Neplatný záznam integrace.", "Invalid integration record."))
@@ -152,29 +152,29 @@ def integrate(prefix, launcher, remove=False, thunar=False):
         path = Path(name)
         if not path.is_absolute() or data.resolve() not in path.resolve().parents:
             raise ValueError(tr("Neplatná cesta v záznamu integrace.", "Invalid path in integration record."))
-    source = prefix / "share/nexus-fm/integrations"
+    source = prefix / "share/n1fm/integrations"
     files = {}
     if not remove:
         # GIO checks the executable before expanding %% field codes. Keep its
         # first token fixed so portable paths containing '%' can still launch.
         quoted = "/usr/bin/env -- " + desktop_word(launcher)
-        files[data / "applications/nexus-fm.desktop"] = (
-            (prefix / "share/applications/nexus-fm.desktop").read_text()
-            .replace("Exec=nexus ", "Exec=" + quoted + " ")
-            .replace("TryExec=nexus", "TryExec=" + desktop_value(launcher)), 0o644)
+        files[data / "applications/n1fm.desktop"] = (
+            (prefix / "share/applications/n1fm.desktop").read_text()
+            .replace("Exec=n1fm ", "Exec=" + quoted + " ")
+            .replace("TryExec=n1fm", "TryExec=" + desktop_value(launcher)), 0o644)
         for name, target in [
-            ("nexus-fm-dolphin.desktop", "kio/servicemenus/nexus-fm.desktop"),
-            ("nexus-fm.nemo_action", "nemo/actions/nexus-fm.nemo_action"),
-            ("nexus-fm-background.nemo_action", "nemo/actions/nexus-fm-background.nemo_action"),
+            ("n1fm-dolphin.desktop", "kio/servicemenus/n1fm.desktop"),
+            ("n1fm.nemo_action", "nemo/actions/n1fm.nemo_action"),
+            ("n1fm-background.nemo_action", "nemo/actions/n1fm-background.nemo_action"),
         ]:
-            text = (source / name).read_text().replace("Exec=nexus ", "Exec=" + quoted + " ")
-            text = text.replace("Dependencies=nexus;\n", "")
+            text = (source / name).read_text().replace("Exec=n1fm ", "Exec=" + quoted + " ")
+            text = text.replace("Dependencies=n1fm;\n", "")
             files[data / target] = (text, 0o755 if name.endswith(".desktop") else 0o644)
         # Native script menus are per-user in Nautilus; no writes to other homes.
-        files[data / "nautilus/scripts" / tr("Otevřít v Nexus FM", "Open in Nexus FM")] = (
+        files[data / "nautilus/scripts" / tr("Otevřít v N+1 FM", "Open in N+1 FM")] = (
             "#!/bin/sh\nexec " + shlex.quote(str(launcher)) + " --nautilus\n", 0o755)
-        svg = prefix / "share/icons/hicolor/scalable/apps/nexus-fm.svg"
-        files[data / "icons/hicolor/scalable/apps/nexus-fm.svg"] = (svg.read_text(), 0o644)
+        svg = prefix / "share/icons/hicolor/scalable/apps/n1fm.svg"
+        files[data / "icons/hicolor/scalable/apps/n1fm.svg"] = (svg.read_text(), 0o644)
     # Preflight before writing anything. Do not overwrite another installation's files.
     for path in files:
         if path.is_symlink() or (path.exists() and old["files"].get(str(path)) != digest(path.read_bytes())):
@@ -202,7 +202,7 @@ def integrate(prefix, launcher, remove=False, thunar=False):
                            capture_output=True, text=True)
     if cache.returncode == 0:
         subprocess.run([cache.stdout.strip(), str(data / "applications")], check=False)
-    print(tr("Integrace Nexus FM odebrána.", "Nexus FM integration removed.") if remove else tr("Integrace Nexus FM přidána. Znovu otevři správce souborů.", "Nexus FM integration added. Reopen your file manager."))
+    print(tr("Integrace N+1 FM odebrána.", "N+1 FM integration removed.") if remove else tr("Integrace N+1 FM přidána. Znovu otevři správce souborů.", "N+1 FM integration added. Reopen your file manager."))
 
 
 def main():
@@ -231,5 +231,5 @@ if __name__ == "__main__":
     try:
         main()
     except (ValueError, OSError, ET.ParseError) as error:
-        print("Nexus FM: " + str(error), file=sys.stderr)
+        print("N+1 FM: " + str(error), file=sys.stderr)
         sys.exit(1)
